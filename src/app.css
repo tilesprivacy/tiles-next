@@ -1131,6 +1131,7 @@ html[data-scroll-at-top] .minimal-topbar {
 }
 .minimal-footer {
   position: relative;
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1274,7 +1275,18 @@ html[data-scroll-at-top] .minimal-topbar {
   width: 1rem;
   height: 1rem;
 }
-@media (min-width: 768px) {
+@container (width < 20rem) {
+  .minimal-footer-social {
+    max-width: 12rem;
+  }
+}
+@container (20rem <= width < 23.75rem) {
+  .minimal-footer-social {
+    width: min(22rem, calc(100% + 2rem));
+    column-gap: 0;
+  }
+}
+@container (min-width: 68rem) {
   .minimal-footer-address {
     position: absolute;
     left: 0;
