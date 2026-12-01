@@ -1,7 +1,6 @@
 <script lang="ts">
   import { page } from "$app/state"
   import DownloadTilesCta from "./DownloadTilesCta.svelte"
-  import TilesSocialLinks from "./TilesSocialLinks.svelte"
   import FaGithub from "./icons/FaGithub.svelte"
   import FaDiscord from "./icons/FaDiscord.svelte"
   import SiteSearch from "./SiteSearch.svelte"
@@ -88,9 +87,6 @@
           <a {href} onclick={() => (menuOpen = false)}>{label}</a>
         {/each}
       </nav>
-      <div class="minimal-topbar-menu-social" role="group" aria-label="Social links">
-        <TilesSocialLinks navigation onclick={() => (menuOpen = false)} />
-      </div>
     </div>
   {/if}
 </header>
@@ -113,54 +109,31 @@
     gap: 0.5rem;
   }
 
-  .minimal-topbar-social :global(a),
-  .minimal-topbar-menu-social :global(a) {
+  .minimal-topbar-social :global(a) {
     display: inline-flex;
     flex: none;
     align-items: center;
     justify-content: center;
+    width: 36px;
+    height: 36px;
     border-radius: 6px;
     color: var(--muted-foreground);
     transition: background-color 160ms ease, color 160ms ease;
   }
 
-  .minimal-topbar-social :global(a) {
-    width: 36px;
-    height: 36px;
-  }
-
-  .minimal-topbar-social :global(svg),
-  .minimal-topbar-menu-social :global(svg) {
+  .minimal-topbar-social :global(svg) {
     width: 16px;
     height: 16px;
   }
 
-  .minimal-topbar-social :global(a:hover),
-  .minimal-topbar-menu-social :global(a:hover) {
+  .minimal-topbar-social :global(a:hover) {
     background: var(--muted);
     color: var(--foreground);
   }
 
-  .minimal-topbar-social :global(a:focus-visible),
-  .minimal-topbar-menu-social :global(a:focus-visible) {
+  .minimal-topbar-social :global(a:focus-visible) {
     outline: 2px solid currentColor;
     outline-offset: 2px;
-  }
-
-  .minimal-topbar-menu-social {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0.25rem;
-    flex-shrink: 0;
-    margin-top: auto;
-    padding-top: 1.5rem;
-  }
-
-  .minimal-topbar-menu-social :global(a) {
-    width: 44px;
-    height: 44px;
   }
 
   @media (max-width: 1279px) {
@@ -172,13 +145,6 @@
   @media (max-width: 767px) {
     header.minimal-topbar nav.minimal-topbar-actions {
       gap: 0.5rem;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .minimal-topbar-menu-social {
-      align-self: center;
-      max-width: 15rem;
     }
   }
 
