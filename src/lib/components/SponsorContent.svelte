@@ -6,7 +6,6 @@
   import SocialIcon from "#lib/components/SocialIcon.svelte"
   import SponsorBankTransferPanel from "#lib/components/SponsorBankTransferPanel.svelte"
   import SponsorList from "#lib/components/SponsorList.svelte"
-  import SponsorUsdtDonateButton from "#lib/components/SponsorUsdtDonateButton.svelte"
   import { people } from "#lib/people"
 
   const paymentLinks = [
@@ -14,11 +13,7 @@
     { name: "Wise", href: "https://wise.com/pay/business/tilesprivacytechnologiespvtltd", icon: siWise },
   ]
 
-  let expanded = $state<"usdt" | "bank" | null>(null)
-
-  function toggle(method: "usdt" | "bank") {
-    expanded = expanded === method ? null : method
-  }
+  let bankTransferOpen = $state(false)
 </script>
 
 <div class="minimal-product-page">
@@ -40,7 +35,6 @@
             <a class="minimal-primary-button" href="https://github.com/sponsors/tilesprivacy"
               ><SocialIcon type="github" className="minimal-sponsor-button-icon" />GitHub Sponsors</a
             >
-            <SponsorUsdtDonateButton open={expanded === "usdt"} ontoggle={() => toggle("usdt")} />
             {#each paymentLinks as { name, href, icon } (href)}
               <a class="minimal-secondary-button" {href}>
                 <svg class="minimal-sponsor-button-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -52,15 +46,15 @@
             <button
               type="button"
               class="minimal-secondary-button minimal-wallet-toggle"
-              onclick={() => toggle("bank")}
-              aria-expanded={expanded === "bank"}
+              onclick={() => (bankTransferOpen = !bankTransferOpen)}
+              aria-expanded={bankTransferOpen}
               aria-controls="sponsor-bank-panel"
             >
               <Landmark class="minimal-sponsor-button-icon" aria-hidden="true" />
               Bank Transfers
-              <ChevronDown class="minimal-wallet-toggle-chevron" data-open={expanded === "bank"} aria-hidden="true" />
+              <ChevronDown class="minimal-wallet-toggle-chevron" data-open={bankTransferOpen} aria-hidden="true" />
             </button>
-            <SponsorBankTransferPanel open={expanded === "bank"} />
+            <SponsorBankTransferPanel open={bankTransferOpen} />
           </div>
           <p class="minimal-note">
             Our <a href="/book/finances">finances are open</a>: we
