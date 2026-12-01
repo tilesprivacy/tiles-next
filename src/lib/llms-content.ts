@@ -15,7 +15,7 @@ export const MOZILLA_COHORT_LINES = [
 ]
 
 export const GITHUB_SPONSORS_LINE = "GitHub Sponsors: https://github.com/sponsors/tilesprivacy"
-export const RECURRING_SPONSORSHIP_LINE = "Current recurring sponsorship: $1,320/month."
+export const RECURRING_SPONSORSHIP_LINE = "Current recurring sponsorship: $630/month."
 
 export const MACOS_DOWNLOAD_NOTE =
   "macOS: Canary version includes experimental support for Agent plugins."
