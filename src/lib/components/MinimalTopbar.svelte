@@ -175,6 +175,13 @@
     }
   }
 
+  @media (max-width: 480px) {
+    .minimal-topbar-menu-social {
+      align-self: center;
+      max-width: 15rem;
+    }
+  }
+
   @media (max-width: 382px) {
     header.minimal-topbar nav.minimal-topbar-actions {
       gap: 0.25rem;
