@@ -8,6 +8,7 @@
   import type { CanaryReleaseData } from "#lib/canary-release"
   import { LINUX_CANARY_INSTALL_COMMAND, LINUX_INSTALL_COMMAND, OFFLINE_INSTALLER } from "#lib/download-page-data"
   import { SHOW_OFFLINE_INSTALLER_ON_DOWNLOAD_PAGE } from "#lib/feature-flags"
+  import { DOWNLOAD_PLATFORM_MACOS_LABEL } from "#lib/product-description"
   import {
     downloadButtonIconMotionClasses,
     downloadButtonMotionClasses,
@@ -126,7 +127,7 @@
         <h2 id="macos-heading">
           <Cpu class="minimal-download-platform-icon" aria-hidden="true" />macOS
         </h2>
-        <p>Apple Silicon · macOS 14+ · 16 GB unified memory recommended</p>
+        <p>For {DOWNLOAD_PLATFORM_MACOS_LABEL} · macOS 14 or later · 16 GB unified memory recommended</p>
         <!-- Each installer caption lists its size, checksum link and purpose. -->
         <div class="minimal-download-actions">
           <div class="minimal-download-option">

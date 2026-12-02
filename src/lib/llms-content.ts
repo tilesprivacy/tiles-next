@@ -1,5 +1,6 @@
 import { DISCORD_URL } from "#lib/community-links"
 import { companyDetails } from "#lib/company-details"
+import { DOWNLOAD_PLATFORM_LINUX_LABEL, DOWNLOAD_PLATFORM_MACOS_LABEL } from "#lib/product-description"
 
 // Copy that only the /llms.txt and /llms-full.txt indexes use: page summaries
 // written for language models rather than text lifted from a rendered page.
@@ -59,7 +60,7 @@ export const HOMEPAGE_FULL = [
   "Feature (coming soon): Every chat is a sandbox — resume or share chats as sandboxed environments with friends or agents across devices.",
   "Why Tiles: sensitive knowledge work stays private on your machines, with secure collaboration built in; out-of-the-box on first open without API keys, model or harness selection, sync sessions and work across devices without leaking data to a cloud vendor, share chats publicly or privately without copy-pasting threads elsewhere, sovereignty over your online identity and data with DID and UCAN for local control and ATproto for social features, use models on remote machines as if they were local, Offline Installer bundles the model for air-gapped use.",
   "Use cases: Individuals plan finances, track health notes, and journal privately, run models locally, sync across devices, and share only when they choose. Coworking spaces turn shared compute into private AI infrastructure so members can use local models from their own devices while keeping identity and data private. Researchers review literature, analyze datasets, and run agents in preconfigured, resumable research sandboxes. Enterprises deploy private agentic systems powered by open frontier models, secure users and agents with zero-trust authentication and authorization, simplify team management, and reduce infrastructure and model costs.",
-  "Platform support: Apple Silicon, Linux.",
+  `Platform support: ${DOWNLOAD_PLATFORM_MACOS_LABEL}, ${DOWNLOAD_PLATFORM_LINUX_LABEL}.`,
 ]
 
 export const PLUGINS_FULL = [
