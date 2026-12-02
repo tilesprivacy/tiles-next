@@ -42,6 +42,10 @@
   <div class="minimal-footer-legal">
     <p>© 2026 Tiles Privacy Technologies Pvt. Ltd.</p>
     <address class="minimal-footer-address">WeWork Prestige Atlanta, 80 Feet Rd<br />Koramangala<br />Bengaluru, IN 560034</address>
+    <p class="mx-auto max-w-prose text-pretty text-xs leading-relaxed text-muted-foreground">
+      Apple, the Apple logo, Mac, and macOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions.
+      Tiles Privacy develops Tiles independently, without sponsorship or endorsement from Apple.
+    </p>
   </div>
   <div class="space-y-1">
     <p class="lg:whitespace-nowrap">Embed Tiles into your product with <a href="/book/tilekit">Tilekit</a>.</p>

@@ -1,8 +1,7 @@
 <script lang="ts">
-  import { Check, Copy, Download } from "@lucide/svelte"
+  import { Check, Copy, Cpu, Download } from "@lucide/svelte"
   import CanaryDownloadAction from "#lib/components/CanaryDownloadAction.svelte"
   import InstallerChecksum from "#lib/components/InstallerChecksum.svelte"
-  import FaApple from "#lib/components/icons/FaApple.svelte"
   import FaLinux from "#lib/components/icons/FaLinux.svelte"
   import MinimalTopbar from "#lib/components/MinimalTopbar.svelte"
   import SiteFooter from "#lib/components/SiteFooter.svelte"
@@ -125,7 +124,7 @@
 
       <section class="minimal-download-platform" aria-labelledby="macos-heading">
         <h2 id="macos-heading">
-          <FaApple class="minimal-download-platform-icon" aria-hidden="true" />macOS
+          <Cpu class="minimal-download-platform-icon" aria-hidden="true" />macOS
         </h2>
         <p>Apple Silicon · macOS 14+ · 16 GB unified memory recommended</p>
         <!-- Each installer caption lists its size, checksum link and purpose. -->
