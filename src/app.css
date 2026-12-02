@@ -872,9 +872,6 @@ html[data-scroll-at-top] .minimal-topbar {
   align-items: center;
   gap: 1.625rem;
 }
-.minimal-download-cta [aria-label*="Apple Silicon"] {
-  line-height: 1.5;
-}
 /* Homepage content: shared type scale
    h1 hero title (elsewhere) → section heading → section lede → item title → item body */
 .minimal-copy {
