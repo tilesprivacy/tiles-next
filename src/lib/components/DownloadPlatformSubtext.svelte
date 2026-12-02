@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Cpu } from "@lucide/svelte"
+  import FaApple from "./icons/FaApple.svelte"
   import FaLinux from "./icons/FaLinux.svelte"
   import { DOWNLOAD_PLATFORM_LINUX_LABEL, DOWNLOAD_PLATFORM_MACOS_LABEL, DOWNLOAD_PLATFORM_SUBTEXT } from "#lib/product-description"
 
@@ -28,7 +28,7 @@
 >
   <span class={platformClass}>
     <span class={iconSlotClass} aria-hidden="true">
-      <Cpu class={`${iconClasses[size]} shrink-0`} />
+      <FaApple class={`${iconClasses[size]} shrink-0`} />
     </span>
     For {DOWNLOAD_PLATFORM_MACOS_LABEL}
   </span>
