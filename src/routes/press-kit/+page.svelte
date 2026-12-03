@@ -12,6 +12,7 @@
   import { ownYourAiTalkRecording } from "#lib/own-your-ai-talk"
   import { TILES_PRODUCT_DESCRIPTION } from "#lib/product-description"
   import { DISCORD_URL } from "#lib/community-links"
+  import { COMPANY_ADDRESS } from "#lib/company-details"
 
   const externalLinkClasses =
     "text-foreground underline decoration-current underline-offset-2 transition-colors hover:text-black/80 dark:hover:text-[#E6E6E6]"
@@ -227,8 +228,7 @@
           <a href="tel:+917338014129" class={externalLinkClasses}>+91 7338014129</a>
         </p>
         <address class="not-italic">
-          <span class="font-medium text-foreground">Address:</span> WeWork Prestige Atlanta, 80 Feet Rd,
-          Koramangala, Bengaluru, IN 560034
+          <span class="font-medium text-foreground">Address:</span> {COMPANY_ADDRESS}
         </address>
       </div>
 

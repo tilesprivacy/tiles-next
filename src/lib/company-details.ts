@@ -1,7 +1,15 @@
+export const COMPANY_ADDRESS_LINES = [
+  "WeWork Prestige Atlanta, 80 Feet Rd",
+  "Koramangala",
+  "Bengaluru, Karnataka, IN 560034",
+] as const
+
+export const COMPANY_ADDRESS = COMPANY_ADDRESS_LINES.join(", ")
+
 export const companyDetails = [
   { label: "Legal name", value: "Tiles Privacy Technologies Pvt. Ltd." },
   { label: "Date of incorporation", value: "18 August 2026" },
-  { label: "Address", value: "WeWork Prestige Atlanta, 80 Feet Rd, Koramangala, Bengaluru, IN 560034" },
+  { label: "Address", value: COMPANY_ADDRESS },
   { label: "Phone", value: [{ text: "+91 7338014129", href: "tel:+917338014129" }] },
   {
     label: "Email",

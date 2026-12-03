@@ -3,6 +3,7 @@
   import { onMount } from "svelte"
   import { ArrowLeft } from "@lucide/svelte"
   import { blogArticleProseClass } from "#lib/blog-article-prose-classes"
+  import { COMPANY_ADDRESS_LINES } from "#lib/company-details"
   import { marketingPageArticleTitleClass } from "#lib/marketing-page-title-classes"
   import { getPersonById } from "#lib/people"
   import type { TocItem } from "#lib/toc"
@@ -259,10 +260,9 @@
 
         <div data-blog-print-footer class="mt-0 hidden print:block">
           <p>© 2026 Tiles Privacy Technologies Pvt. Ltd.</p>
-          <p>WeWork Prestige Atlanta, 80 Feet Rd</p>
-          <p>Koramangala</p>
-          <p>Bengaluru 560024</p>
-          <p>India</p>
+          {#each COMPANY_ADDRESS_LINES as line (line)}
+            <p>{line}</p>
+          {/each}
         </div>
       </div>
     </div>

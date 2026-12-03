@@ -7,6 +7,7 @@
   import TangledIcon from "#lib/components/TangledIcon.svelte"
   import { SITE_ORIGIN } from "#lib/absolute-url"
   import { DISCORD_URL } from "#lib/community-links"
+  import { COMPANY_ADDRESS_LINES } from "#lib/company-details"
 
   const bannerAlt = "@tmopsheric — Atmospheric sessions wordmark floating above the clouds"
 
@@ -69,7 +70,9 @@
       <div class="flex flex-col gap-2">
         <p>© 2026 Tiles Privacy Technologies Pvt. Ltd.</p>
         <address class="text-xs not-italic leading-normal text-black/60 md:absolute md:bottom-0 md:left-0 md:text-left">
-          WeWork Prestige Atlanta, 80 Feet Rd<br />Koramangala<br />Bengaluru, IN 560034
+          {#each COMPANY_ADDRESS_LINES as line, index (line)}
+            {#if index > 0}<br />{/if}{line}
+          {/each}
         </address>
       </div>
       <nav aria-label="Social links" class="flex flex-wrap items-center justify-center gap-1 text-black/60 md:absolute md:bottom-0 md:right-0">
