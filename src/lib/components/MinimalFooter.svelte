@@ -1,5 +1,6 @@
 <script lang="ts">
   import { ArrowUpRight } from "@lucide/svelte"
+  import { COMPANY_ADDRESS_LINES } from "#lib/company-details"
   import TilesSocialLinks from "./TilesSocialLinks.svelte"
 </script>
 
@@ -41,7 +42,11 @@
   </div>
   <div class="minimal-footer-legal">
     <p>© 2026 Tiles Privacy Technologies Pvt. Ltd.</p>
-    <address class="minimal-footer-address">WeWork Prestige Atlanta, 80 Feet Rd<br />Koramangala<br />Bengaluru, IN 560034</address>
+    <address class="minimal-footer-address">
+      {#each COMPANY_ADDRESS_LINES as line, index (line)}
+        {#if index > 0}<br />{/if}{line}
+      {/each}
+    </address>
     <p class="mx-auto max-w-prose text-pretty text-xs leading-relaxed text-muted-foreground">
       Apple, the Apple logo, Mac, and macOS are trademarks of Apple Inc., registered in the U.S. and other countries and regions.
       Tiles Privacy develops Tiles independently, without sponsorship or endorsement from Apple.

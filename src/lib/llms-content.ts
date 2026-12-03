@@ -1,5 +1,5 @@
 import { DISCORD_URL } from "#lib/community-links"
-import { companyDetails } from "#lib/company-details"
+import { COMPANY_ADDRESS, companyDetails } from "#lib/company-details"
 import { DOWNLOAD_PLATFORM_LINUX_LABEL, DOWNLOAD_PLATFORM_MACOS_LABEL } from "#lib/product-description"
 
 // Copy that only the /llms.txt and /llms-full.txt indexes use: page summaries
@@ -99,7 +99,7 @@ export const PRESS_KIT_BODY = [
   "Contact:",
   "Press and general inquiries: hello@tiles.run",
   "Phone: +91 7338014129",
-  "Address: WeWork Prestige Atlanta, 80 Feet Rd, Koramangala, Bengaluru, IN 560034",
+  `Address: ${COMPANY_ADDRESS}`,
 ]
 
 export const PRESS_KIT_SCREENSHOTS =
