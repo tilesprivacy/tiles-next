@@ -19,7 +19,25 @@
       target="_blank"
       rel="noopener noreferrer"
     >
-      <span>In partnership with Mozilla Foundation</span>
+      <span>In partnership with</span>
+      <img
+        src="/mozilla-foundation-logo.svg"
+        alt="Mozilla Foundation"
+        width="229"
+        height="48"
+        class="dark:hidden"
+        loading="lazy"
+        decoding="async"
+      />
+      <img
+        src="/mofo-primary-logo-dark-rgb.svg"
+        alt="Mozilla Foundation"
+        width="1189"
+        height="359"
+        class="hidden dark:block"
+        loading="lazy"
+        decoding="async"
+      />
     </a>
   </div>
   <div class="minimal-footer-legal">
