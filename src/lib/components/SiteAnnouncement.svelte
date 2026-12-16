@@ -21,7 +21,7 @@
         <path fill="#F06C13" d="M17.9429 0.226807L24.0877 30.4734H26.2973L32.442 0.226807H17.9429Z" />
         <path fill="#F7EC36" d="M38.3545 8.5556H40.5606V47.7885H29.8062L38.3545 8.5556Z" />
       </svg>
-      Backed by Mozilla Foundation
+      In partnership with Mozilla Foundation
     </span>
     <span class="site-announcement-cta">
       Read the announcement <ArrowRight aria-hidden="true" size="1em" strokeWidth={1.5} />
