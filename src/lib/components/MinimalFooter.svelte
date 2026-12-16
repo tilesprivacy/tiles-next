@@ -19,25 +19,7 @@
       target="_blank"
       rel="noopener noreferrer"
     >
-      <span>Backed by</span>
-      <img
-        src="/mozilla-foundation-logo.svg"
-        alt="Mozilla Foundation"
-        width="229"
-        height="48"
-        class="dark:hidden"
-        loading="lazy"
-        decoding="async"
-      />
-      <img
-        src="/mozilla-foundation-logo-dark.svg"
-        alt="Mozilla Foundation"
-        width="440"
-        height="92"
-        class="hidden dark:block"
-        loading="lazy"
-        decoding="async"
-      />
+      <span>In partnership with Mozilla Foundation</span>
     </a>
   </div>
   <div class="minimal-footer-legal">
