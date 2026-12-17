@@ -4,7 +4,6 @@
   import FaGithub from "#lib/components/icons/FaGithub.svelte"
   import FaXTwitter from "#lib/components/icons/FaXTwitter.svelte"
   import SiHuggingface from "#lib/components/icons/SiHuggingface.svelte"
-  import TangledIcon from "#lib/components/TangledIcon.svelte"
   import { SITE_ORIGIN } from "#lib/absolute-url"
   import { DISCORD_URL } from "#lib/community-links"
   import { COMPANY_ADDRESS_LINES } from "#lib/company-details"
@@ -16,7 +15,6 @@
     { href: "https://bsky.app/profile/tiles.run", label: "Bluesky", Icon: FaBluesky },
     { href: DISCORD_URL, label: "Discord", Icon: FaDiscord },
     { href: "https://github.com/tilesprivacy", label: "GitHub", Icon: FaGithub },
-    { href: "https://tangled.org/tiles.run", label: "Tangled", Icon: TangledIcon },
     { href: "https://huggingface.co/tilesprivacy", label: "Hugging Face", Icon: SiHuggingface },
   ]
 </script>
