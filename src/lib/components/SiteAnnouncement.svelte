@@ -24,7 +24,8 @@
       In partnership with Mozilla Foundation
     </span>
     <span class="site-announcement-cta">
-      Read the announcement <ArrowRight aria-hidden="true" size="1em" strokeWidth={1.5} />
+      <span>Read <span class="max-[480px]:sr-only">the announcement</span></span>
+      <ArrowRight aria-hidden="true" size="1em" strokeWidth={1.5} />
     </span>
   </a>
 </aside>
