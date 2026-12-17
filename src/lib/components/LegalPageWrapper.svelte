@@ -32,11 +32,45 @@
   :global(.legal-page-content .contact-info) {
     color: var(--muted-foreground) !important;
   }
-  :global(.legal-page-content .subprocessor-label) {
-    color: color-mix(in srgb, var(--foreground) 82%, transparent) !important;
+  :global(.legal-page-content .legal-table) {
+    width: 100%;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    text-align: left;
   }
-  :global(.legal-page-content .subprocessor-value) {
-    color: var(--muted-foreground) !important;
+  :global(.legal-table :is(th, td)) {
+    padding: 0.875rem 0.625rem;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+  }
+  :global(.legal-table th) {
+    font-weight: 600;
+    color: var(--foreground);
+  }
+  @media (max-width: 639px) {
+    :global(.legal-table thead) {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    :global(.legal-table tbody tr) {
+      display: grid;
+      gap: 0.75rem;
+      padding-block: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    :global(.legal-table :is(th, td)) {
+      padding: 0;
+      border: 0;
+    }
+    :global(.legal-table td::before) {
+      content: attr(data-label);
+      display: block;
+      font-weight: 500;
+      color: var(--muted-foreground);
+    }
   }
   :global(.legal-page-content a) {
     color: var(--foreground) !important;

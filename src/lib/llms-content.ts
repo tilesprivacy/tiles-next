@@ -24,7 +24,7 @@ export const LINUX_DOWNLOAD_NOTE =
   "Linux: Install the canary version with curl -LsSf https://tiles.run/install.sh | sh -s -- --canary. The offline installer for Linux is a work in progress."
 
 export const REFUND_POLICY_SUMMARY =
-  "Tiles Pro includes a 7-day money-back guarantee on the initial subscription payment."
+  "All paid plans are eligible for a full refund within 30 days of any payment."
 
 export const LLMS_INDEX_OVERVIEW = [
   "Tiles is built by Tiles Privacy, an independent team devoted to user agency. The website focuses on the public alpha, product documentation, plugins, release notes, support, sponsorship, and legal information.",

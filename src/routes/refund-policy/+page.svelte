@@ -2,12 +2,11 @@
   import LegalPageWrapper from "#lib/components/LegalPageWrapper.svelte"
   import PageHeadMeta from "#lib/components/PageHeadMeta.svelte"
   import { LEGAL_LAST_UPDATED } from "#lib/legal-last-updated"
-  import { POLAR_CUSTOMER_PORTAL_URL } from "#lib/pricing-plans"
 </script>
 
 <PageHeadMeta
   title="Refund Policy | Tiles"
-  description="Read the Tiles Refund Policy and 7-day money-back guarantee for Tiles Pro."
+  description="Request a full refund within 30 days of any payment, cancel a subscription or learn about early supporter pricing."
   imageTitle="Refund Policy"
 />
 
@@ -18,64 +17,38 @@
   </div>
 
   <div class="space-y-4">
-    <h2>7-Day Money-Back Guarantee</h2>
     <p>
-      If you are not satisfied with Tiles Pro, you may request a full refund
-      of your initial subscription payment within 7 calendar days of the
-      purchase date. The guarantee covers the full amount paid for that
-      eligible purchase.
+      If a paid plan is not right for you, you can get a full refund within 30 days of any payment, no questions asked.
     </p>
   </div>
 
   <div class="space-y-4">
-    <h2>How to Request a Refund</h2>
+    <h2>How to get a refund</h2>
+    <ol class="list-decimal space-y-2 pl-6">
+      <li>Write to <a class="underline" href="mailto:support@tiles.run">support@tiles.run</a> within 30 days of the payment, from the email address you used at checkout, with the order number on your Polar receipt.</li>
+      <li>Polar Software, Inc., our merchant of record, refunds the full amount to your original payment method. It usually reaches you within 5 to 10 business days, depending on your bank.</li>
+      <li>Your licence key stops working when the refund is issued. Free features keep working.</li>
+    </ol>
+  </div>
+
+  <div class="space-y-4">
+    <h2>Cancelling</h2>
     <p>
-      Email
-      <a class="underline" href="mailto:support@tiles.run">support@tiles.run</a>
-      within the 7-day period. Include the email address used at checkout
-      and your Polar receipt or order number so we can locate the purchase.
-      You do not need to provide a reason, although feedback is welcome.
+      You can cancel at any time from the customer portal link in your Polar receipt. Cancelling stops future renewals, and you keep access until the end of the period you paid for. Cancelling does not refund the current period by itself; ask for a refund within 30 days if you want one.
     </p>
   </div>
 
   <div class="space-y-4">
-    <h2>Refund Processing</h2>
+    <h2>Waitlists and early supporter pricing</h2>
     <p>
-      Approved refunds are returned to the original payment method. Your
-      bank or payment provider may take additional time to show the refund
-      after it has been issued.
-    </p>
-    <p>
-      We will cancel the related subscription and revoke its Tiles Pro
-      license key and hosted benefits. You can continue using the free and
-      local features of Tiles.
+      Joining a waitlist is free, and you are not charged until you choose to subscribe. Early supporter pricing stays with an active subscription. If you get a refund or cancel and subscribe again later, the price at that time applies.
     </p>
   </div>
 
   <div class="space-y-4">
-    <h2>Renewals and Cancellations</h2>
+    <h2>Your rights</h2>
     <p>
-      The 7-day money-back guarantee applies to the initial Tiles Pro
-      subscription payment and does not apply to renewal payments. You can
-      cancel future renewals at any time through the
-      <a class="underline" href={POLAR_CUSTOMER_PORTAL_URL} target="_blank" rel="noopener noreferrer">Polar customer portal</a>.
-      Duplicate or incorrect charges will be reviewed separately.
-    </p>
-  </div>
-
-  <div class="space-y-4">
-    <h2>Fair Use and Legal Rights</h2>
-    <p>
-      We may refuse refund requests involving fraud, abuse, or repeated use
-      of the guarantee. This policy does not limit any refund or cancellation
-      rights available to you under applicable law.
-    </p>
-  </div>
-
-  <div class="space-y-4 pt-4">
-    <p class="contact-info">
-      For questions about this policy, email
-      <a class="underline" href="mailto:support@tiles.run">support@tiles.run</a>.
+      This policy does not limit any refund or consumer rights you have under the law where you live.
     </p>
   </div>
 </LegalPageWrapper>

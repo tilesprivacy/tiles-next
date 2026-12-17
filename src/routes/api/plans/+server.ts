@@ -14,7 +14,7 @@ export function GET() {
       ...card,
       price,
       cadence,
-      ctaLabel: "Subscribe now",
+      ctaLabel,
       url: SHOW_PRICING && plus.kind === "link" ? plus.url : undefined,
     }
   })

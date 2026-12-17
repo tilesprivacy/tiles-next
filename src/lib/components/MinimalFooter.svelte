@@ -13,32 +13,6 @@
       </span>
       <span>Tiles</span>
     </a>
-    <a
-      href="https://www.mozillafoundation.org/en/what-we-do/grantmaking/incubator/human-scale-ai/cohort/"
-      class="minimal-footer-backer"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <span>In partnership with</span>
-      <img
-        src="/mozilla-foundation-logo.svg"
-        alt="Mozilla Foundation"
-        width="229"
-        height="48"
-        class="dark:hidden"
-        loading="lazy"
-        decoding="async"
-      />
-      <img
-        src="/mofo-primary-logo-dark-rgb.svg"
-        alt="Mozilla Foundation"
-        width="1189"
-        height="359"
-        class="hidden dark:block"
-        loading="lazy"
-        decoding="async"
-      />
-    </a>
   </div>
   <div class="minimal-footer-legal">
     <p>© 2026 Tiles Privacy Technologies Pvt. Ltd.</p>
@@ -59,6 +33,7 @@
     <a href="/sub-processors">Subprocessors</a>
     <a href="/terms">Terms</a>
     <a href="/privacy">Privacy</a>
+    <a href="/refund-policy">Refunds</a>
     <a href="/press-kit">Press Kit</a>
     <a class="minimal-footer-status" href="https://status.tiles.run" target="_blank" rel="noopener noreferrer">Status<ArrowUpRight aria-hidden="true" /></a>
   </nav>

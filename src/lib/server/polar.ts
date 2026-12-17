@@ -103,7 +103,8 @@ export function getPolarCheckoutMode(plan: PolarPaidPlanId): PolarCheckoutMode {
 }
 
 export function getPolarCheckoutModes(): Record<PolarPaidPlanId, PolarCheckoutMode> {
-  return { plus: getPolarCheckoutMode("plus"), pro: getPolarCheckoutMode("pro") }
+  // pro is still waitlist-only
+  return { plus: getPolarCheckoutMode("plus"), pro: { kind: "unavailable" } }
 }
 
 /**

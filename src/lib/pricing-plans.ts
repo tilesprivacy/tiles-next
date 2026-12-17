@@ -105,7 +105,7 @@ export const PRICING_PLANS: PricingPlan[] = [
       "Sync across networks with end-to-end encrypted relays",
       "Run local models remotely from your other devices",
     ],
-    ctaLabel: "Join waitlist for Plus",
+    ctaLabel: "Subscribe now",
     highlighted: false,
   },
   {
