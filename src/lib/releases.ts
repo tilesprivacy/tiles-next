@@ -719,6 +719,21 @@ function buildOfflineReleases(): Release[] {
   return publishedNewestFirst(toGithubReleases(fallbackReleases)).map(toRelease)
 }
 
+// GitHub pagination and hidden releases change the row count, not the alpha number.
+function releaseTitle(version: string, name: GithubRelease["name"]): string {
+  const key = normalizeReleaseVersion(version)
+  if (customTitles[key]) return customTitles[key]
+  if (name && normalizeReleaseVersion(name) !== key) return name
+
+  const patch = Number(key.split(".")[2])
+  if (/^0\.5\.\d+$/.test(key)) return `Alpha ${23 + patch}` // 0.5.0 and 0.5.1 share Alpha 24.
+  if (/^0\.4\.\d+$/.test(key)) return `Alpha ${4 + patch}`
+  if (key === "0.3.1") return "Alpha 3"
+  if (key === "0.3.0") return "Alpha 2"
+  if (key === "0.2.0") return "Alpha 1"
+  return version
+}
+
 function toRelease(release: GithubRelease): Release {
   const body = release.body ?? ""
   const version = release.tag_name
@@ -740,7 +755,7 @@ function toRelease(release: GithubRelease): Release {
           timeZone: "UTC",
         })
       : "",
-    title: customTitles[key] || release.name || version,
+    title: releaseTitle(version, release.name),
     sections,
     isPrerelease: release.prerelease,
     githubUrl: release.html_url,
