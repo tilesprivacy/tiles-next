@@ -1,6 +1,6 @@
 import { absoluteUrl } from "#lib/absolute-url"
 import { SHOW_PRICING } from "#lib/feature-flags"
-import { FAQ_TITLE, PRICING_FAQS, PRICING_FOOTNOTE, PRICING_LEGAL, PRICING_PLANS } from "#lib/pricing-plans"
+import { FAQ_TITLE, PRICING_FAQS, PRICING_FOOTNOTES, PRICING_LEGAL, PRICING_PLANS } from "#lib/pricing-plans"
 import { getPolarCheckoutMode } from "#lib/server/polar"
 
 export const prerender = false
@@ -29,7 +29,13 @@ export function GET() {
     title: "Early Supporter Plans",
     description: "Get special pricing and support Tiles’ independent development.",
     plans,
-    footnote: PRICING_FOOTNOTE,
+    footnotes: PRICING_FOOTNOTES.map(({ marker, text, link: action }) => ({
+      marker,
+      text,
+      link: action && link(action),
+    })),
+    // older clients add the first asterisk themselves
+    footnote: PRICING_FOOTNOTES.map(({ marker, text }) => `${marker} ${text}`).join("\n").replace(/^\* /, "") || undefined,
     license: { prompt: "Already have a license key?", ctaLabel: "Enter license key" },
     sponsor: {
       title: "Become a sponsor",

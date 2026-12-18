@@ -9,7 +9,7 @@
   import {
     FAQ_TITLE,
     PRICING_FAQS,
-    PRICING_FOOTNOTE,
+    PRICING_FOOTNOTES,
     PRICING_LEGAL,
     PRICING_PAGE_EARLY_MEMBER_NOTE,
     PRICING_PAGE_TITLE,
@@ -137,7 +137,18 @@
         {/each}
       </div>
 
-      <p class={`mt-5 text-sm leading-6 ${secondaryTextClass}`}>* {PRICING_FOOTNOTE}</p>
+      {#if PRICING_FOOTNOTES.length}
+        <div class={`mt-5 space-y-1 text-sm leading-6 ${secondaryTextClass}`}>
+          {#each PRICING_FOOTNOTES as note (note.marker)}
+            {@const start = note.link ? note.text.indexOf(note.link.label) : -1}
+            {#if note.link && start >= 0}
+              <p>{note.marker} {note.text.slice(0, start)}<a class="underline underline-offset-2" href={note.link.href}>{note.link.label}</a>{note.text.slice(start + note.link.label.length)}</p>
+            {:else}
+              <p>{note.marker} {note.text}</p>
+            {/if}
+          {/each}
+        </div>
+      {/if}
 
       <section class="mt-14 lg:mt-16">
         <div

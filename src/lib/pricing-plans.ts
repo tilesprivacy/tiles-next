@@ -80,13 +80,13 @@ export const PRICING_PLANS: PricingPlan[] = [
     id: "free",
     name: "Free",
     price: "$0",
-    tagline: "Run open models privately on your own hardware.",
+    tagline: "Everything that runs on your hardware and local networks.",
     features: [
       "Run open models locally",
       "Keep your data private",
-      "Local network sync and remote inference*",
+      "Sync and collaborate over LAN or air‑gapped networks*",
       "Share chats publicly or privately on the web",
-      "Extend the agent with plugins",
+      "Extend the agent with plugins**",
     ],
     ctaLabel: "Download for free",
     highlighted: false,
@@ -102,7 +102,6 @@ export const PRICING_PLANS: PricingPlan[] = [
     featuresIntro: "In addition to Free",
     featuresIntroIcon: "sparkle",
     features: [
-      "Activate one license on up to 5 devices",
       "Sync across networks with end-to-end encrypted relays",
       "Run local models remotely from your other devices",
     ],
@@ -222,8 +221,17 @@ export interface PricingFaq {
   link?: { label: string; href: string; external?: boolean }
 }
 
-export const PRICING_FOOTNOTE =
-  "Coming soon to Tiles Free: Local network sync and remote inference between devices on the same network, with automatic discovery via mDNS. We expect both features to roll out over the next few weeks."
+export const PRICING_FOOTNOTES = [
+  {
+    marker: "*",
+    text: "Coming soon to Tiles Free: Local network sync and remote inference between devices on the same network, with automatic discovery via mDNS. We expect both features to roll out over the next few weeks.",
+  },
+  {
+    marker: "**",
+    text: "Plugins are available in Tiles Canary.",
+    link: { label: "Tiles Canary", href: "/download" },
+  },
+]
 
 export const PRICING_FAQS: PricingFaq[] = [
   {
@@ -250,6 +258,10 @@ export const PRICING_FAQS: PricingFaq[] = [
     question: "How do I get access after paying?",
     answer:
       "Tiles Plus ($4/month) and Tiles Pro ($15/month) are delivered as license keys, issued at checkout and sent by email. There is no account to create.",
+  },
+  {
+    question: "How many devices can I activate with one license?",
+    answer: "You can activate one Tiles Plus license on up to 5 devices.",
   },
   {
     question: "How do I manage my subscription?",
