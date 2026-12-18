@@ -104,6 +104,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     features: [
       "Sync across networks with end-to-end encrypted relays",
       "Run local models remotely from your other devices",
+      "Join the private Discord channel for supporters",
     ],
     ctaLabel: "Subscribe now",
     highlighted: false,
