@@ -84,7 +84,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     features: [
       "Run open models locally",
       "Keep your data private",
-      "Sync and collaborate on a LAN or an air-gapped network",
+      "Sync and collaborate on a local network",
       "Share chats publicly or privately on the web",
       "Extend the agent with plugins",
     ],
@@ -102,6 +102,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     featuresIntro: "In addition to Free",
     featuresIntroIcon: "sparkle",
     features: [
+      "Activate one license on up to 5 devices",
       "Sync across networks with end-to-end encrypted relays",
       "Run local models remotely from your other devices",
     ],
@@ -262,4 +263,16 @@ export const PRICING_FAQS: PricingFaq[] = [
     answer: "Yes, sponsorships and donations go directly to the work.",
     link: { label: "Sponsor Tiles", href: "/sponsor" },
   },
+]
+
+export const FAQ_TITLE = "Frequently Asked Questions"
+
+export const PRICING_LEGAL = [
+  "By downloading or subscribing, you agree to the ",
+  { label: "terms", href: "/terms" },
+  ", ",
+  { label: "privacy statement", href: "/privacy" },
+  ", and ",
+  { label: "refund policy", href: "/refund-policy" },
+  ".",
 ]

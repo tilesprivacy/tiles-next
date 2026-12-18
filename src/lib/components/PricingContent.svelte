@@ -7,7 +7,9 @@
     marketingPageTitleClass,
   } from "#lib/marketing-page-title-classes"
   import {
+    FAQ_TITLE,
     PRICING_FAQS,
+    PRICING_LEGAL,
     PRICING_PAGE_EARLY_MEMBER_NOTE,
     PRICING_PAGE_TITLE,
     PRICING_PLANS,
@@ -139,7 +141,7 @@
           class="h-px w-full bg-gradient-to-r from-transparent via-black/10 to-transparent dark:via-white/12"
           aria-hidden="true"
         ></div>
-        <h2 class={`${marketingPageSectionTitleClass} mt-10 lg:mt-12`}>Frequently Asked Questions</h2>
+        <h2 class={`${marketingPageSectionTitleClass} mt-10 lg:mt-12`}>{FAQ_TITLE}</h2>
         <div class="mt-8 border-t border-black/8 divide-y divide-black/8 dark:border-white/10 dark:divide-white/10">
           {#each PRICING_FAQS as faq (faq.question)}
             <!-- Native details, so answers stay reachable with JavaScript off. -->
@@ -174,10 +176,9 @@
       </section>
 
       <p class={`mt-16 text-center text-xs leading-5 lg:mt-20 ${tertiaryTextClass}`}>
-        By downloading or subscribing, you agree to the
-        <a href="/terms" class="underline underline-offset-2">terms</a>,
-        <a href="/privacy" class="underline underline-offset-2">privacy statement</a>, and
-        <a href="/refund-policy" class="underline underline-offset-2">refund policy</a>.
+        {#each PRICING_LEGAL as part}
+          {#if typeof part === "string"}{part}{:else}<a href={part.href} class="underline underline-offset-2">{part.label}</a>{/if}
+        {/each}
       </p>
     </div>
   </main>

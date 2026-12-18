@@ -1,15 +1,20 @@
+import { absoluteUrl } from "#lib/absolute-url"
 import { SHOW_PRICING } from "#lib/feature-flags"
-import { PRICING_PLANS } from "#lib/pricing-plans"
+import { FAQ_TITLE, PRICING_FAQS, PRICING_LEGAL, PRICING_PLANS } from "#lib/pricing-plans"
 import { getPolarCheckoutMode } from "#lib/server/polar"
 
 export const prerender = false
+
+function link({ label, href }: { label: string; href: string }) {
+  return { label, url: href.startsWith("/") ? absoluteUrl(href) : href }
+}
 
 export function GET() {
   const plus = getPolarCheckoutMode("plus")
   const plans = PRICING_PLANS.map(({ id, name, price, cadence, tagline, featuresIntro, features, ctaLabel }) => {
     const card = { id, name, tagline, featuresIntro, features }
-    if (id === "pro") return { ...card, ctaLabel }
-    if (id === "free") return { ...card, price, ctaLabel: "Current plan" }
+    if (id === "pro") return { ...card, availabilityLabel: "Coming soon", ctaLabel }
+    if (id === "free") return { ...card, featuresIntro: "Included in Free", price, ctaLabel: "Current plan" }
     return {
       ...card,
       price,
@@ -20,8 +25,25 @@ export function GET() {
   })
 
   return Response.json({
+    schemaVersion: 1,
     title: "Early Supporter Plans",
     description: "Get special pricing and support Tiles’ independent development.",
     plans,
+    license: { prompt: "Already have a license key?", ctaLabel: "Enter license key" },
+    sponsor: {
+      title: "Become a sponsor",
+      description: "Support a small team building private, local-first AI that preserves user agency.",
+      ctaLabel: "Sponsor us",
+      url: "https://github.com/sponsors/tilesprivacy",
+    },
+    faq: {
+      title: FAQ_TITLE,
+      items: PRICING_FAQS.map(({ question, answer, link: action }) => ({
+        question,
+        answer,
+        link: action && link(action),
+      })),
+    },
+    legal: PRICING_LEGAL.map((part) => typeof part === "string" ? part : link(part)),
   })
 }
