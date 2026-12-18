@@ -28,9 +28,9 @@
       Tiles is a private AI app that runs open models on your own hardware. We offer three plans.
     </p>
     <ul class="list-disc space-y-2 pl-6">
-      <li>Free covers everything that runs on your devices and local networks, plus sharing chats on the web and plugins.</li>
-      <li>Plus adds sync across networks through end-to-end encrypted relays, and remote inference between your own devices.</li>
-      <li>Pro adds cloud models running in confidential compute, PII and secret detection, private web search, and backup and key recovery. Pro is currently waitlist-only.</li>
+      <li><strong>Free</strong> covers everything that runs on your devices and local networks, plus sharing chats on the web and plugins.</li>
+      <li><strong>Plus</strong> adds sync across networks through end-to-end encrypted relays, and remote inference between your own devices.</li>
+      <li><strong>Pro</strong> adds cloud models running in confidential compute, PII and secret detection, private web search, and backup and key recovery. Pro is currently waitlist-only.</li>
     </ul>
     <p>
       Tiles is in early access. Features may change, and some may not work as expected.

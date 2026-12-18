@@ -1,6 +1,6 @@
 import { absoluteUrl } from "#lib/absolute-url"
 import { SHOW_PRICING } from "#lib/feature-flags"
-import { FAQ_TITLE, PRICING_FAQS, PRICING_LEGAL, PRICING_PLANS } from "#lib/pricing-plans"
+import { FAQ_TITLE, PRICING_FAQS, PRICING_FOOTNOTE, PRICING_LEGAL, PRICING_PLANS } from "#lib/pricing-plans"
 import { getPolarCheckoutMode } from "#lib/server/polar"
 
 export const prerender = false
@@ -29,6 +29,7 @@ export function GET() {
     title: "Early Supporter Plans",
     description: "Get special pricing and support Tiles’ independent development.",
     plans,
+    footnote: PRICING_FOOTNOTE,
     license: { prompt: "Already have a license key?", ctaLabel: "Enter license key" },
     sponsor: {
       title: "Become a sponsor",
@@ -41,7 +42,8 @@ export function GET() {
       items: PRICING_FAQS.map(({ question, answer, link: action }) => ({
         question,
         answer,
-        link: action && link(action),
+        // older daemons reject the entire catalog for a new mail destination
+        ...(action && (answer.includes(action.label) ? { inlineLink: link(action) } : { link: link(action) })),
       })),
     },
     legal: PRICING_LEGAL.map((part) => typeof part === "string" ? part : link(part)),

@@ -80,11 +80,11 @@ export const PRICING_PLANS: PricingPlan[] = [
     id: "free",
     name: "Free",
     price: "$0",
-    tagline: "Run models on your hardware and collaborate on local networks.",
+    tagline: "Run open models privately on your own hardware.",
     features: [
       "Run open models locally",
       "Keep your data private",
-      "Sync and collaborate on a local network",
+      "Local network sync and remote inference*",
       "Share chats publicly or privately on the web",
       "Extend the agent with plugins",
     ],
@@ -222,7 +222,16 @@ export interface PricingFaq {
   link?: { label: string; href: string; external?: boolean }
 }
 
+export const PRICING_FOOTNOTE =
+  "Coming soon to Tiles Free: Local network sync and remote inference between devices on the same network, with automatic discovery via mDNS. We expect both features to roll out over the next few weeks."
+
 export const PRICING_FAQS: PricingFaq[] = [
+  {
+    question: "Is Tiles Plus free for open-source contributors?",
+    answer:
+      "Yes. If you’ve made meaningful contributions to open-source projects, you can get Tiles Plus for free. Email hello@tiles.run to request a discount code.",
+    link: { label: "hello@tiles.run", href: "mailto:hello@tiles.run" },
+  },
   {
     question: "Do I need an account?",
     answer: "No. Every local feature works without one.",

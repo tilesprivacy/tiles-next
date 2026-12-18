@@ -119,9 +119,9 @@
   <div class="space-y-4">
     <h2>7. Who we share it with</h2>
     <ul class="list-disc space-y-2 pl-6">
-      <li>Polar sells paid plans as merchant of record, under its own privacy policy.</li>
-      <li>Service providers that help us run Tiles, listed on our <a class="underline" href="/sub-processors">Subprocessors page</a>. They may use data only to provide their service to us.</li>
-      <li>Authorities, when the law requires it. We push back on requests that are not legally valid.</li>
+      <li><strong>Polar</strong> sells paid plans as merchant of record, under its own <a class="underline" href="https://polar.sh/legal/privacy" target="_blank" rel="noopener noreferrer nofollow">privacy policy</a>.</li>
+      <li><strong>Service providers</strong> that help us run Tiles, listed on our <a class="underline" href="/sub-processors">Subprocessors page</a>. They may use data only to provide their service to us.</li>
+      <li><strong>Authorities</strong>, when the law requires it. We push back on requests that are not legally valid.</li>
     </ul>
     <p>
       We do not sell or rent personal data to anyone.

@@ -28,6 +28,9 @@
   :global(.legal-page-content h3) {
     color: var(--foreground) !important;
   }
+  :global(.legal-page-content .last-updated) {
+    font-style: italic;
+  }
   :global(.legal-page-content .last-updated),
   :global(.legal-page-content .contact-info) {
     color: var(--muted-foreground) !important;

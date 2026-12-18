@@ -9,6 +9,7 @@
   import {
     FAQ_TITLE,
     PRICING_FAQS,
+    PRICING_FOOTNOTE,
     PRICING_LEGAL,
     PRICING_PAGE_EARLY_MEMBER_NOTE,
     PRICING_PAGE_TITLE,
@@ -136,6 +137,8 @@
         {/each}
       </div>
 
+      <p class={`mt-5 text-sm leading-6 ${secondaryTextClass}`}>* {PRICING_FOOTNOTE}</p>
+
       <section class="mt-14 lg:mt-16">
         <div
           class="h-px w-full bg-gradient-to-r from-transparent via-black/10 to-transparent dark:via-white/12"
@@ -157,8 +160,13 @@
                 />
               </summary>
               <div class={`-mt-2 pb-5 pr-8 text-pretty text-sm leading-6 ${secondaryTextClass}`}>
-                <p>{faq.answer}</p>
-                {#if faq.link}
+                {#if faq.link && faq.answer.includes(faq.link.label)}
+                  {@const [before, after] = faq.answer.split(faq.link.label)}
+                  <p>{before}<a class="underline underline-offset-2" href={faq.link.href}>{faq.link.label}</a>{after}</p>
+                {:else}
+                  <p>{faq.answer}</p>
+                {/if}
+                {#if faq.link && !faq.answer.includes(faq.link.label)}
                   <a
                     href={faq.link.href}
                     target={faq.link.external ? "_blank" : undefined}
