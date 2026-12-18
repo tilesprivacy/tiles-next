@@ -18,7 +18,7 @@
     type PolarPaidPlanId,
   } from "#lib/pricing-plans"
 
-  let { checkoutModes }: { checkoutModes: Record<PolarPaidPlanId, PolarCheckoutMode> } = $props()
+  let { checkoutModes, waitlist }: { checkoutModes: Record<PolarPaidPlanId, PolarCheckoutMode>; waitlist: boolean } = $props()
 
   // Contrast was measured on the light theme (the worse of the two): secondary
   // 7.7:1, tertiary 4.7:1, icons 3.3:1. Re-measure before dimming any of them.
@@ -89,6 +89,8 @@
             <div>
               {#if plan.id === "free"}
                 <a href="/download" class={filledCtaClass}>{plan.ctaLabel}{@render ctaChevron()}</a>
+              {:else if plan.id === "pro" && waitlist}
+                <a href="/pro/waitlist" class={outlinedCtaClass}>{plan.ctaLabel}{@render ctaChevron()}</a>
               {:else}
                 {@const mode = checkoutModes[plan.id]}
                 {#if mode.kind === "unavailable"}

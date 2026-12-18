@@ -51,6 +51,21 @@ export function buildConfirmationEmail(confirmUrl: string, linkTtlDays: number) 
   }
 }
 
+export function buildProWaitlistEmail(confirmUrl: string, linkTtlDays: number) {
+  const subject = "Confirm your spot on the Tiles Pro waitlist"
+  const content = [
+    heading("Join the Tiles Pro waitlist"),
+    row(paragraph("Hi there,") +
+      paragraph("Confirm your email and we’ll let you know when Tiles Pro opens. Joining the waitlist is free.")),
+    button(confirmUrl, "Confirm my spot"),
+    row(paragraph(`This link expires in ${linkTtlDays} days. If you didn’t request it, you can ignore this email.`)),
+  ].join("")
+  return {
+    subject,
+    html: renderEmailTemplate({ subject, preheader: "One click to confirm your email for Tiles Pro.", content }),
+  }
+}
+
 // Takes no arguments on purpose: never interpolate request input into outbound
 // mail, or anyone can use the endpoint to send their own text from this domain.
 export function buildSubscriptionEmail() {

@@ -9,11 +9,13 @@
   import { theme } from "#lib/theme.svelte"
   import type { TurnstileWidget } from "#lib/turnstile"
 
+  let { waitlist = false, onSent }: { waitlist?: boolean; onSent?: () => void } = $props()
+
   const SNIPER_LINK_SRC = "https://sniperl.ink/v1/sniper-link.js"
   const STATUS_RESET_MS = 5000
   // Empty in local dev, where the form skips Turnstile.
   const siteKey = PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? ""
-  const emailInputId = "newsletter-email-input"
+  const emailInputId = $derived(waitlist ? "waitlist-email-input" : "newsletter-email-input")
 
   let email = $state("")
   let status = $state<"idle" | "loading" | "success" | "error">("idle")
@@ -38,6 +40,7 @@
       .then(({ createTurnstileWidget }) =>
         createTurnstileWidget(container, siteKey, {
           theme: isDark ? "dark" : "light",
+          action: waitlist ? "pro_waitlist" : "subscribe",
           onVisibleChange: (visible) => (challengeVisible = visible),
         }),
       )
@@ -90,6 +93,7 @@
   async function handleSubmit(event: SubmitEvent & { currentTarget: HTMLFormElement }) {
     event.preventDefault()
 
+    if (status === "loading") return
     if (!email) {
       message = "Please enter your email"
       return
@@ -102,7 +106,7 @@
 
     try {
       const turnstileToken = turnstile ? await turnstile.token() : ""
-      const response = await fetch("/api/subscribe", {
+      const response = await fetch(waitlist ? "/api/waitlist/pro" : "/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, website, startedAt, turnstileToken }),
@@ -116,6 +120,10 @@
       if (!response.ok) throw new Error(data.error || data.message || "Failed to subscribe")
 
       status = "success"
+      if (waitlist) {
+        onSent?.()
+        return
+      }
       message = "Welcome! Check your email for confirmation."
       subscriberEmail = email.trim()
       senderEmail = data.senderEmail || ""
@@ -140,20 +148,16 @@
 
   const controlSizeClasses = "!box-border !h-10 !min-h-10 !rounded-sm !py-0"
 
-  const inputClasses = $derived(
-    isDark
-      ? "!bg-[#151515] !border-[#303030] !text-[#E6E6E6] placeholder:!text-[#8A8A8A] focus-visible:!ring-white/20 focus-visible:!border-white/25"
-      : "!bg-white !border-black/15 !text-black placeholder:!text-black/45 focus-visible:!ring-black/10 focus-visible:!border-black/25",
-  )
+  const inputClasses =
+    "!bg-white !border-black/15 !text-black placeholder:!text-black/45 focus-visible:!ring-black/10 focus-visible:!border-black/25 " +
+    "dark:!bg-[#151515] dark:!border-[#303030] dark:!text-[#E6E6E6] dark:placeholder:!text-[#8A8A8A] dark:focus-visible:!ring-white/20 dark:focus-visible:!border-white/25"
 
-  const buttonClasses = $derived(
-    isDark
-      ? "!bg-[var(--sponsor-yellow,#f7ff61)] !text-black hover:!bg-[#e8f24f] focus-visible:!ring-[var(--sponsor-yellow,#f7ff61)]/40"
-      : "!bg-black !text-white hover:!bg-black/90 focus-visible:!ring-black/20",
-  )
+  const buttonClasses =
+    "!bg-black !text-white hover:!bg-black/90 focus-visible:!ring-black/20 " +
+    "dark:!bg-[var(--sponsor-yellow,#f7ff61)] dark:!text-black dark:hover:!bg-[#e8f24f] dark:focus-visible:!ring-[var(--sponsor-yellow,#f7ff61)]/40"
 
   const messageClasses = $derived(
-    status === "error" ? (isDark ? "text-red-300" : "text-red-700") : isDark ? "text-[#B3B3B3]" : "text-black/65",
+    status === "error" ? "text-red-700 dark:text-red-300" : "text-black/65 dark:text-[#B3B3B3]",
   )
 </script>
 
@@ -161,7 +165,7 @@
   bind:this={form}
   onsubmit={handleSubmit}
   onfocusin={() => void ensureWidget()}
-  class="w-full lg:max-w-[24rem]"
+  class={waitlist ? "w-full" : "w-full lg:max-w-[24rem]"}
   data-theme={isDark ? "dark" : "light"}
 >
   <div class="space-y-2.5">
@@ -170,11 +174,12 @@
       Website
       <input name="website" tabindex="-1" autocomplete="off" />
     </label>
-    <label for={emailInputId} class="sr-only">Email address</label>
-    <div class="flex flex-col gap-2 sm:flex-row sm:items-stretch">
+    <label for={emailInputId} class={waitlist ? "block text-sm font-medium" : "sr-only"}>Email address</label>
+    <div class={waitlist ? "flex flex-col gap-3" : "flex flex-col gap-2 sm:flex-row sm:items-stretch"}>
       <Input
         id={emailInputId}
         type="email"
+        required={waitlist}
         autocomplete="email"
         inputmode="email"
         placeholder="your@email.com"
@@ -191,7 +196,7 @@
         disabled={status === "loading"}
         class={cn(
           "text-sm leading-none selection:!bg-blue-500 selection:!text-white",
-          controlSizeClasses,
+          waitlist ? "!h-12 !rounded-[10px]" : controlSizeClasses,
           inputClasses,
         )}
       />
@@ -200,11 +205,15 @@
         disabled={status === "loading" || status === "success"}
         class={cn(
           "w-full px-4 text-sm font-medium leading-none disabled:opacity-50 sm:w-auto",
-          controlSizeClasses,
+          waitlist ? "!h-12 !rounded-[10px]" : controlSizeClasses,
           buttonClasses,
         )}
       >
-        {status === "loading" ? "Subscribing..." : status === "success" ? "Done!" : "Subscribe"}
+        {#if waitlist}
+          {status === "loading" ? "Joining…" : "Join waitlist"}
+        {:else}
+          {status === "loading" ? "Subscribing..." : status === "success" ? "Done!" : "Subscribe"}
+        {/if}
       </Button>
     </div>
     {#if showSniperLink}

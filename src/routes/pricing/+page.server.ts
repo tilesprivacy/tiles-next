@@ -1,5 +1,6 @@
 import { redirect } from "@sveltejs/kit"
 import { SHOW_PRICING } from "#lib/feature-flags"
+import { proWaitlistReady } from "#lib/server/pro-waitlist"
 import { getPolarCheckoutModes } from "#lib/server/polar"
 import type { PageServerLoad } from "./$types"
 
@@ -9,5 +10,5 @@ export const prerender = false
 export const load: PageServerLoad = () => {
   if (!SHOW_PRICING) redirect(307, "/download")
 
-  return { checkoutModes: getPolarCheckoutModes() }
+  return { checkoutModes: getPolarCheckoutModes(), waitlist: proWaitlistReady() }
 }

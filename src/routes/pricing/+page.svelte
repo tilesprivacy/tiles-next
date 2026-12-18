@@ -36,4 +36,4 @@
   <meta name="twitter:image:alt" content={socialImageAlt} />
 </svelte:head>
 
-<PricingContent checkoutModes={data.checkoutModes} />
+<PricingContent checkoutModes={data.checkoutModes} waitlist={data.waitlist} />

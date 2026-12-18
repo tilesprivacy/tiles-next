@@ -1,6 +1,7 @@
 import { absoluteUrl } from "#lib/absolute-url"
 import { SHOW_PRICING } from "#lib/feature-flags"
 import { FAQ_TITLE, PRICING_FAQS, PRICING_FOOTNOTES, PRICING_LEGAL, PRICING_PLANS } from "#lib/pricing-plans"
+import { proWaitlistReady } from "#lib/server/pro-waitlist"
 import { getPolarCheckoutMode } from "#lib/server/polar"
 
 export const prerender = false
@@ -13,7 +14,12 @@ export function GET() {
   const plus = getPolarCheckoutMode("plus")
   const plans = PRICING_PLANS.map(({ id, name, price, cadence, tagline, featuresIntro, features, ctaLabel }) => {
     const card = { id, name, tagline, featuresIntro, features }
-    if (id === "pro") return { ...card, availabilityLabel: "Coming soon", ctaLabel }
+    if (id === "pro") return {
+      ...card,
+      availabilityLabel: "Coming soon",
+      ctaLabel,
+      url: SHOW_PRICING && proWaitlistReady() ? absoluteUrl("/pro/waitlist") : undefined,
+    }
     if (id === "free") return { ...card, featuresIntro: "Included in Free", price, ctaLabel: "Current plan" }
     return {
       ...card,

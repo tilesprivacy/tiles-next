@@ -50,7 +50,7 @@ export function createTurnstileVerifier({
     if (result.success !== true) return false
     if (checkHostname && result.hostname !== hostname) return false
     // Widgets rendered without an action report an empty string.
-    if (result.action && result.action !== action) return false
+    if ((result.action || action === "pro_waitlist") && result.action !== action) return false
     return true
   }
 }

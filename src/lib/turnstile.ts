@@ -23,6 +23,7 @@ export interface TurnstileWidget {
 }
 
 export interface TurnstileOptions {
+  action?: "subscribe" | "pro_waitlist"
   theme: "light" | "dark"
   /** Told when the checkbox appears (true) and goes away again (false). */
   onVisibleChange: (visible: boolean) => void
@@ -31,7 +32,7 @@ export interface TurnstileOptions {
 export async function createTurnstileWidget(
   container: HTMLElement,
   siteKey: string,
-  { theme, onVisibleChange }: TurnstileOptions,
+  { theme, onVisibleChange, action = "subscribe" }: TurnstileOptions,
 ): Promise<TurnstileWidget> {
   await loadScript(TURNSTILE_SRC)
   const api = (window as Window & { turnstile?: TurnstileApi }).turnstile
@@ -62,8 +63,7 @@ export async function createTurnstileWidget(
     // Same width as the email field and button above it.
     size: "flexible",
     theme,
-    // Must match what /api/subscribe expects when it verifies the token.
-    action: "subscribe",
+    action,
     callback: (token: string) => {
       current = token
       finish(token)

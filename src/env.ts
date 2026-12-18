@@ -27,6 +27,9 @@ export const variables = defineEnvVars({
   RESEND_API_KEY: { schema: optional },
   RESEND_FROM_EMAIL: { schema: optional, description: 'Sender, e.g. "newsletter@tiles.run"' },
   RESEND_SEGMENT_ID: { schema: optional, description: "Resend segment that confirmed newsletter subscribers are added to (Contacts > Segments)" },
+  RESEND_PRO_FROM_EMAIL: { schema: optional, description: "Pro waitlist sender, defaults to hello@tiles.run" },
+  RESEND_PRO_WAITLIST_SEGMENT_ID: { schema: optional, description: "Resend segment for confirmed Tiles Pro waitlist signups" },
+  RESEND_PRO_UPDATES_TOPIC_ID: { schema: optional, description: "Private Resend topic for Tiles Pro updates" },
   NEWSLETTER_TOKEN_KEY: { schema: optional, description: "32 random bytes, base64 (openssl rand -base64 32); encrypts confirmation links" },
   TURNSTILE_SECRET_KEY: { schema: optional },
 
