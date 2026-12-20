@@ -31,6 +31,11 @@ export const PRICING_PAGE_EARLY_MEMBER_NOTE =
 export const PRICING_PAGE_DESCRIPTION =
   "Tiles is free. Tiles Pro funds independent development and cloud based services we host for you."
 
+export const PRICING_GUARANTEE = {
+  label: "30-day money-back guarantee",
+  href: "/refund-policy",
+}
+
 /**
  * Shown under the paid action while checkout is not configured, which is the
  * current state: Subscribe renders disabled until Polar credentials are set.
@@ -275,6 +280,12 @@ export const PRICING_FAQS: PricingFaq[] = [
     },
   },
   {
+    question: "How does the money-back guarantee work?",
+    answer:
+      "You can get a full refund within 30 days of any payment, including renewals. Email support@tiles.run from the address you used at checkout and include the order number from your Polar receipt.",
+    link: { label: "support@tiles.run", href: "mailto:support@tiles.run" },
+  },
+  {
     question: "Who handles payments?",
     answer:
       "Polar acts as merchant of record on behalf of Tiles Privacy Technologies Pvt. Ltd. Your card details never reach us.",
@@ -295,6 +306,6 @@ export const PRICING_LEGAL = [
   ", ",
   { label: "privacy statement", href: "/privacy" },
   ", and ",
-  { label: "refund policy", href: "/refund-policy" },
+  { label: "refund policy", href: PRICING_GUARANTEE.href },
   ".",
 ]
