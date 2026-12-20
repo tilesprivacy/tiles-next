@@ -19,9 +19,6 @@
 /** Release that firms up provisional pricing. */
 export const PRICING_BETA_RELEASE = "0.5.0 Private Beta"
 
-/** Scheduled window for that release. */
-export const PRICING_BETA_WINDOW = "the last week of Q3 2026"
-
 export const PRICING_PAGE_TITLE = "Early Supporter Pricing"
 
 /** Why members should join the waitlist early. */
@@ -155,21 +152,14 @@ export interface PricingSuccessCopy {
   title: string
   description: string
   steps: PricingSuccessStep[]
-  footnote: string
 }
 
-/**
- * Success copy for one plan. Steps 1 and 2 are identical everywhere; only the
- * title, the license name, and what the subscription covers change.
- */
 function buildPricingSuccess({
   title,
   licenseName,
-  coverage,
 }: {
   title: string
   licenseName: string
-  coverage: string
 }): PricingSuccessCopy {
   return {
     title,
@@ -192,12 +182,10 @@ function buildPricingSuccess({
       },
       {
         title: "Activate your key",
-        body: `Key activation ships with the ${PRICING_BETA_RELEASE}, scheduled for ${PRICING_BETA_WINDOW}. Your key stays valid until then, and your subscription covers ${coverage} from the day they open.`,
+        body: "Open Settings → Account, select Activate license and paste your key. Key activation is available in Tiles 0.5.3 (Alpha 26) and later.",
         link: null,
       },
     ],
-    footnote:
-      "Need a hand, or bought by mistake? Email support@tiles.run and we will sort it out.",
   }
 }
 
@@ -207,17 +195,14 @@ export const PRICING_SUCCESS: Record<PricingSuccessPlanId, PricingSuccessCopy> =
     plus: buildPricingSuccess({
       title: "You're on Tiles Plus",
       licenseName: "Tiles Plus license",
-      coverage: "sync and collaboration across devices from anywhere",
     }),
     pro: buildPricingSuccess({
       title: "You're on Tiles Pro",
       licenseName: "Tiles Pro license",
-      coverage: "the hosted services",
     }),
     unknown: buildPricingSuccess({
       title: "You're subscribed",
       licenseName: "license",
-      coverage: "your plan's paid features",
     }),
   }
 
@@ -238,6 +223,13 @@ export const PRICING_FOOTNOTES = [
     link: { label: "Tiles Canary", href: "/download" },
   },
 ]
+
+export const PRICING_REFUND_FAQ = {
+  question: "How does the money-back guarantee work?",
+  answer:
+    "You can get a full refund within 30 days of any payment, including renewals. Email support@tiles.run from the address you used at checkout and include the order number from your Polar receipt.",
+  link: { label: "support@tiles.run", href: "mailto:support@tiles.run" },
+}
 
 export const PRICING_FAQS: PricingFaq[] = [
   {
@@ -279,12 +271,7 @@ export const PRICING_FAQS: PricingFaq[] = [
       external: true,
     },
   },
-  {
-    question: "How does the money-back guarantee work?",
-    answer:
-      "You can get a full refund within 30 days of any payment, including renewals. Email support@tiles.run from the address you used at checkout and include the order number from your Polar receipt.",
-    link: { label: "support@tiles.run", href: "mailto:support@tiles.run" },
-  },
+  PRICING_REFUND_FAQ,
   {
     question: "Who handles payments?",
     answer:
