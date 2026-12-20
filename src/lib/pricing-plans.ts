@@ -31,6 +31,11 @@ export const PRICING_PAGE_EARLY_MEMBER_NOTE =
 export const PRICING_PAGE_DESCRIPTION =
   "Tiles is free. Tiles Pro funds independent development and cloud based services we host for you."
 
+export const PRICING_GUARANTEE = {
+  label: "30-day money-back guarantee",
+  href: "/refund-policy",
+}
+
 /**
  * Shown under the paid action while checkout is not configured, which is the
  * current state: Subscribe renders disabled until Polar credentials are set.
@@ -295,6 +300,6 @@ export const PRICING_LEGAL = [
   ", ",
   { label: "privacy statement", href: "/privacy" },
   ", and ",
-  { label: "refund policy", href: "/refund-policy" },
+  { label: "refund policy", href: PRICING_GUARANTEE.href },
   ".",
 ]

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ArrowUpRight, Check, ChevronDown, ChevronRight, Gem, Sparkle } from "@lucide/svelte"
+  import { ArrowUpRight, Check, ChevronDown, ChevronRight, Gem, ShieldCheck, Sparkle } from "@lucide/svelte"
   import PolarSubscribeButton from "./PolarSubscribeButton.svelte"
   import SiteFooter from "./SiteFooter.svelte"
   import {
@@ -10,6 +10,7 @@
     FAQ_TITLE,
     PRICING_FAQS,
     PRICING_FOOTNOTES,
+    PRICING_GUARANTEE,
     PRICING_LEGAL,
     PRICING_PAGE_EARLY_MEMBER_NOTE,
     PRICING_PAGE_TITLE,
@@ -109,6 +110,13 @@
                     trailingIcon={ctaChevron}
                     class={outlinedCtaClass}
                   />
+                  <a
+                    href={PRICING_GUARANTEE.href}
+                    class={`mx-auto mt-2 flex w-fit items-center gap-1.5 text-xs leading-6 underline decoration-current/25 underline-offset-4 transition-colors hover:decoration-current ${secondaryTextClass}`}
+                  >
+                    <ShieldCheck class="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                    {PRICING_GUARANTEE.label}
+                  </a>
                 {/if}
               {/if}
             </div>
