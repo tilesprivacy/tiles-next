@@ -112,9 +112,9 @@
                   />
                   <a
                     href={PRICING_GUARANTEE.href}
-                    class={`mx-auto mt-2 flex w-fit items-center gap-1.5 text-xs leading-6 underline decoration-current/25 underline-offset-4 transition-colors hover:decoration-current ${secondaryTextClass}`}
+                    class="mx-auto mt-1 flex min-h-11 w-fit items-center gap-1.5 rounded-sm text-[0.8125rem] font-medium leading-5 text-green-700 underline decoration-current/40 underline-offset-4 transition-colors hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 sm:mt-2 sm:min-h-6 dark:text-green-400"
                   >
-                    <ShieldCheck class="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                    <ShieldCheck class="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                     {PRICING_GUARANTEE.label}
                   </a>
                 {/if}

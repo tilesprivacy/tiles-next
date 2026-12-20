@@ -280,6 +280,12 @@ export const PRICING_FAQS: PricingFaq[] = [
     },
   },
   {
+    question: "How does the money-back guarantee work?",
+    answer:
+      "You can get a full refund within 30 days of any payment, including renewals. Email support@tiles.run from the address you used at checkout and include the order number from your Polar receipt.",
+    link: { label: "support@tiles.run", href: "mailto:support@tiles.run" },
+  },
+  {
     question: "Who handles payments?",
     answer:
       "Polar acts as merchant of record on behalf of Tiles Privacy Technologies Pvt. Ltd. Your card details never reach us.",
