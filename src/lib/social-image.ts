@@ -10,7 +10,7 @@
  *   names remain available in the Open Graph and Twitter title metadata.
  *
  * Pages with their own artwork stay on it: blog posts use their cover images
- * (`standard-site.ts`), `/pricing` and each plugin have their own card.
+ * (`standard-site.ts`), and plugin details use plugin-specific cards.
  */
 import { SITE_ORIGIN } from "#lib/absolute-url"
 
@@ -52,11 +52,6 @@ export function getSocialImage(title?: string): SocialImage {
 /** The same card, for the `twitter.images` shorthand that takes a bare URL. */
 export function getSocialImageUrl(title?: string): string {
   return getSocialImage(title).url
-}
-
-/** The /pricing card, which shows the plans. */
-export function getPricingSocialImageUrl(): string {
-  return generatedOgImageUrl("pricing.png")
 }
 
 interface PluginSocialImageInput {
