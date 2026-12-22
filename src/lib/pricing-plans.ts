@@ -29,7 +29,7 @@ export const PRICING_PAGE_EARLY_MEMBER_NOTE =
   "Join early to get special pricing and support Tiles’ independent development."
 
 export const PRICING_PAGE_DESCRIPTION =
-  "Run open models locally for free. Get early supporter pricing on Tiles Plus: $4/month for encrypted sync across networks. Join the Tiles Pro waitlist."
+  "Run open models locally for free. Get early supporter pricing on Tiles Plus: $4/month for encrypted sync across online networks. LAN and on-device P2P features remain free. Join the Tiles Pro waitlist."
 
 export const PRICING_GUARANTEE = {
   label: "30-day money-back guarantee",
