@@ -263,7 +263,7 @@ export const PRICING_FAQS: PricingFaq[] = [
   {
     question: "How do I get access after paying?",
     answer:
-      "Tiles Plus ($4/month) and Tiles Pro ($15/month) are delivered as license keys, issued at checkout and sent by email. There is no account to create.",
+      "When you subscribe to Tiles Plus ($4/month), you’ll receive a license key by email after checkout. There is no account to create.",
   },
   {
     question: "How many devices can I activate with one license?",
