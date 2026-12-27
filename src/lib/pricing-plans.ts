@@ -19,9 +19,6 @@
 /** Release that firms up provisional pricing. */
 export const PRICING_BETA_RELEASE = "0.5.0 Private Beta"
 
-/** Scheduled window for that release. */
-export const PRICING_BETA_WINDOW = "the last week of Q3 2026"
-
 export const PRICING_PAGE_TITLE = "Early Supporter Pricing"
 
 /** Why members should join the waitlist early. */
@@ -89,9 +86,9 @@ export const PRICING_PLANS: PricingPlan[] = [
     features: [
       "Run open models locally",
       "Keep your data private",
-      "Sync and collaborate over LAN or air‑gapped networks*",
+      "Sync and collaborate over LAN or air‑gapped networks",
       "Share chats publicly or privately on the web",
-      "Extend the agent with plugins**",
+      "Extend the agent with plugins*",
     ],
     ctaLabel: "Download for free",
     highlighted: false,
@@ -158,18 +155,12 @@ export interface PricingSuccessCopy {
   footnote: string
 }
 
-/**
- * Success copy for one plan. Steps 1 and 2 are identical everywhere; only the
- * title, the license name, and what the subscription covers change.
- */
 function buildPricingSuccess({
   title,
   licenseName,
-  coverage,
 }: {
   title: string
   licenseName: string
-  coverage: string
 }): PricingSuccessCopy {
   return {
     title,
@@ -192,7 +183,7 @@ function buildPricingSuccess({
       },
       {
         title: "Activate your key",
-        body: `Key activation ships with the ${PRICING_BETA_RELEASE}, scheduled for ${PRICING_BETA_WINDOW}. Your key stays valid until then, and your subscription covers ${coverage} from the day they open.`,
+        body: "Open Settings → Account, select Activate license and paste your key. Key activation is available in Tiles 0.5.3 (Alpha 26) and later.",
         link: null,
       },
     ],
@@ -207,17 +198,14 @@ export const PRICING_SUCCESS: Record<PricingSuccessPlanId, PricingSuccessCopy> =
     plus: buildPricingSuccess({
       title: "You're on Tiles Plus",
       licenseName: "Tiles Plus license",
-      coverage: "sync and collaboration across devices from anywhere",
     }),
     pro: buildPricingSuccess({
       title: "You're on Tiles Pro",
       licenseName: "Tiles Pro license",
-      coverage: "the hosted services",
     }),
     unknown: buildPricingSuccess({
       title: "You're subscribed",
       licenseName: "license",
-      coverage: "your plan's paid features",
     }),
   }
 
@@ -230,10 +218,6 @@ export interface PricingFaq {
 export const PRICING_FOOTNOTES = [
   {
     marker: "*",
-    text: "Coming soon to Tiles Free: Local network sync and remote inference between devices on the same network, with automatic discovery via mDNS. We expect both features to roll out over the next few weeks.",
-  },
-  {
-    marker: "**",
     text: "Plugins are available in Tiles Canary.",
     link: { label: "Tiles Canary", href: "/download" },
   },
