@@ -1,5 +1,5 @@
 import { extractSha256Digest, fetchGithubJson } from "#lib/github-json"
-import { FALLBACK_DOWNLOAD_VERSION } from "#lib/download-artifact"
+import { FALLBACK_DOWNLOAD_VERSION, releaseAssetUrl } from "#lib/download-artifact"
 import { OFFLINE_INSTALLER } from "#lib/download-page-data"
 import { normalizeReleaseVersion } from "#lib/release-visibility"
 import fallbackReleases from "#lib/releases-fallback.json"
@@ -672,42 +672,13 @@ function toGithubReleases(data: unknown): GithubRelease[] {
     : []
 }
 
-function parseVersion(version: string): number[] {
-  return normalizeReleaseVersion(version)
-    .split(".")
-    .slice(0, 3)
-    .map((part) => Number(part) || 0)
-}
-
-function compareVersions(a: string, b: string): number {
-  const aParts = parseVersion(a)
-  const bParts = parseVersion(b)
-  for (let i = 0; i < 3; i++) {
-    const difference = (aParts[i] ?? 0) - (bParts[i] ?? 0)
-    if (difference !== 0) return difference
-  }
-  return 0
-}
-
-function releaseFile(name: string, asset?: GithubAsset): ReleaseInstaller {
+function releaseFile(tag: string, asset: GithubAsset): ReleaseInstaller {
   return {
-    name,
-    url: `https://download.tiles.run/${name}`,
-    sizeBytes: asset?.size ?? -1,
-    sha256: extractSha256Digest(asset?.digest),
+    name: asset.name,
+    url: releaseAssetUrl(tag, asset.name),
+    sizeBytes: asset.size ?? -1,
+    sha256: extractSha256Digest(asset.digest),
   }
-}
-
-function extractTarballs(assets: GithubAsset[]): ReleaseTarball[] {
-  return assets.filter((asset) => asset.name.endsWith(".tar.gz")).map((asset) => releaseFile(asset.name, asset))
-}
-
-/** Network installers start at 0.4.3; older releases had none. */
-function extractInstaller(version: string, assets: GithubAsset[]): ReleaseInstaller | undefined {
-  if (compareVersions(version, "0.4.3") < 0) return undefined
-
-  const pkgAsset = assets.find((asset) => asset.name.toLowerCase().endsWith(".pkg"))
-  return releaseFile(pkgAsset?.name ?? `tiles-${normalizeReleaseVersion(version)}-signed.pkg`, pkgAsset)
 }
 
 function extractCompareUrl(body: string): string | undefined {
@@ -738,6 +709,7 @@ function toRelease(release: GithubRelease): Release {
   const body = release.body ?? ""
   const version = release.tag_name
   const key = normalizeReleaseVersion(version)
+  const installer = release.assets.find((asset) => asset.name.toLowerCase().endsWith(".pkg"))
 
   // Hand-written sections override what was parsed from the release body.
   const sections = (customSections[key] ?? extractSections(body)).map((section) => ({
@@ -760,8 +732,10 @@ function toRelease(release: GithubRelease): Release {
     isPrerelease: release.prerelease,
     githubUrl: release.html_url,
     compareUrl: extractCompareUrl(body),
-    tarballs: extractTarballs(release.assets),
-    installer: extractInstaller(version, release.assets),
+    tarballs: release.assets
+      .filter((asset) => asset.name.endsWith(".tar.gz"))
+      .map((asset) => releaseFile(version, asset)),
+    installer: installer ? releaseFile(version, installer) : undefined,
     fullInstaller: customFullInstallers[key],
   }
 }

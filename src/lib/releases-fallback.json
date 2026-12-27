@@ -1,5 +1,90 @@
 [
   {
+    "tag_name": "0.5.4",
+    "name": "0.5.4",
+    "body": "### Added\r\n-  Share compute and sync chats over a local network (LAN), even without an internet connection. Devices must already be linked or have exchanged the required authorization tokens out of band.\r\n",
+    "prerelease": false,
+    "published_at": "2026-12-27T14:26:08Z",
+    "html_url": "https://github.com/tilesprivacy/tiles/releases/tag/0.5.4",
+    "assets": [
+      {
+        "name": "tiles-0.5.4-signed.pkg",
+        "size": 89738904,
+        "digest": "sha256:6a5dc38e138b78b989ebbbeb4cd57d28297953aa410fd98f4dc38e44a7b8fe8a"
+      },
+      {
+        "name": "checksums.txt",
+        "size": 99,
+        "digest": "sha256:3814058d6253b355e4a57d3d794c6ec9e093edc6ad79c898bb1e736f01379d51"
+      },
+      {
+        "name": "tiles-v0.5.4-x86_64-linux.tar.gz",
+        "size": 120240939,
+        "digest": "sha256:672fbdacff83c574ec2391908f193a266aeba9e7168c7af29bdc2a10d640c13c"
+      }
+    ]
+  },
+  {
+    "tag_name": "0.5.3",
+    "name": "0.5.3",
+    "body": "## Tiles 0.5.3 \r\n\r\nYour devices just got better at working together.\r\n\r\nChat on your laptop while your desktop runs the model. Lend a friend some compute without sharing your chat history. And find that conversation you had last week in seconds.\r\n\r\n### What's new\r\n\r\n- A fresh new look. Redesigned chat interface, sidebar, settings and desktop menus.\r\n- Search everything. Press ⌘K or Ctrl+K to search chats, messages, models and commands.\r\n- Choose where your model runs. Switch between local and remote devices directly from the chat window.\r\n- Share compute on your terms. Grant access for an hour, a day or a custom duration.\r\n- Better device pairing. Preview permissions before connecting and revoke access whenever you want.\r\n- Plans and licensing. Explore available plans and activate your license directly from Settings.\r\n\r\n### Improvements\r\n\r\n- Filter chats by date and sort them by name or time.\r\n- Manage compute sharing from the macOS menu bar and Linux tray.\r\n- Chat history and message saving are now handled by the daemon.\r\n- Expanded Tilekit APIs for developers.\r\n- Updated llama.cpp to v1.1.0.\r\n\r\n### Bug fixes and security\r\n\r\n- Remote chats respect the host's selected model.\r\n- Expired Atmosphere sessions now prompt you to sign in again when sharing.\r\n- Improved macOS fullscreen layout and Linux tray behavior.\r\n- Linux downloads are verified using SHA-256 checksums.",
+    "prerelease": false,
+    "published_at": "2026-12-18T17:06:34Z",
+    "html_url": "https://github.com/tilesprivacy/tiles/releases/tag/0.5.3",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "size": 99,
+        "digest": "sha256:6b9b0f3eabb2a4efb26966618922a77d9ca87d04f76dd39b1f6d18b20e7805c5"
+      },
+      {
+        "name": "tiles-v0.5.3-x86_64-linux.tar.gz",
+        "size": 119883082,
+        "digest": "sha256:f1b20f6a44654b7c449d1ca983edd0ad0a2e3300b9eccebcb7931f4de7fd5225"
+      },
+      {
+        "name": "tiles-0.5.3-signed.pkg",
+        "size": 143079803,
+        "digest": "sha256:f692237d9c9762deff04e7091d39e05451d376440d67d75b87f74484e7d2e55a"
+      },
+      {
+        "name": "tiles-v0.5.3-arm64-darwin.tar.gz",
+        "size": 103734355,
+        "digest": "sha256:316b3ec9a83477c8c58434c9feed3e3e0cbe986fb965cf6590f85d4622cbd8bf"
+      }
+    ]
+  },
+  {
+    "tag_name": "0.5.2",
+    "name": "0.5.2",
+    "body": "### Added\r\n\r\n- `tiles config` lists, sets and resets the llama.cpp settings, like the context length, without a flag on `tiles run` or editing `config.toml` [#310](https://github.com/tilesprivacy/tiles/pull/310)\r\n- An Inference tab in the app's settings for the same settings: a slider for the context length, and the rest under Advanced [#318](https://github.com/tilesprivacy/tiles/pull/318) [tiles-ui#10](https://github.com/tilesprivacy/tiles-ui/pull/10)\r\n- An About Tiles link in the app's settings [tiles-ui#10](https://github.com/tilesprivacy/tiles-ui/pull/10)\r\n- Chats synced between linked devices are encrypted for the device that receives them [#307](https://github.com/tilesprivacy/tiles/pull/307)\r\n\r\n### Changed\r\n\r\n- llama.cpp is updated to v1.0.0 [#305](https://github.com/tilesprivacy/tiles/pull/305)\r\n- The installer and the Mac package ask before removing a 0.4 install\r\n- The Mac package's last page points to the app instead of the terminal\r\n- `/share` in `tiles run` shares a chat from before 0.5 as text, where it used to refuse [#316](https://github.com/tilesprivacy/tiles/pull/316)\r\n- The installer prints each step as one line, with a download bar and a count of unpacked files [#319](https://github.com/tilesprivacy/tiles/pull/319)\r\n\r\n### Fixed\r\n\r\n- `/share` asked whether to share privately and read anything but `y` as no, so typing `yes` shared the chat publicly. It now asks again unless the answer is `y` or `n` [#316](https://github.com/tilesprivacy/tiles/pull/316)\r\n- A failed `/sessions` or `/share` no longer ends `tiles run` [#316](https://github.com/tilesprivacy/tiles/pull/316)\r\n- `tiles run` works when the data path was never set\r\n- `tiles run` waits for the reply again\r\n- A device can no longer be linked to itself, and unlinking a device removes it [#306](https://github.com/tilesprivacy/tiles/pull/306)\r\n- Syncing chats between linked devices is more reliable [#307](https://github.com/tilesprivacy/tiles/pull/307)\r\n- A changed context length reaches Pi from the next chat, without switching models or restarting Tiles [#319](https://github.com/tilesprivacy/tiles/pull/319)\r\n\r\n### Security\r\n\r\n- Updated hickory-resolver to a version that patches its security vulnerabilities [#313](https://github.com/tilesprivacy/tiles/pull/313)\r\n",
+    "prerelease": false,
+    "published_at": "2026-11-23T17:07:25Z",
+    "html_url": "https://github.com/tilesprivacy/tiles/releases/tag/0.5.2",
+    "assets": [
+      {
+        "name": "checksums.txt",
+        "size": 99,
+        "digest": "sha256:7b22f1cd6016d2f60dae6bcfbbbe39299bde1814560df6d8ca017cc28fc7bbdf"
+      },
+      {
+        "name": "tiles-v0.5.2-x86_64-linux.tar.gz",
+        "size": 117159070,
+        "digest": "sha256:39276663cf92b5a7e0e6b1a1ec716ff1bd509d98d81580475f97b9ec2bed0047"
+      },
+      {
+        "name": "tiles-v0.5.2-arm64-darwin.tar.gz",
+        "size": 100990557,
+        "digest": "sha256:2bdda1ce2b994cf79e30bd1048dc588f418b1dab099882d53288b7d267b1e876"
+      },
+      {
+        "name": "tiles-0.5.2-signed.pkg",
+        "size": 132732453,
+        "digest": "sha256:a49d70a269878905040a58793306f8a4bd15f8bdee46fa9c320e03a95e9a1007"
+      }
+    ]
+  },
+  {
     "tag_name": "0.5.1",
     "name": "0.5.1",
     "body": "## Changed\r\nOn Automatic, Tiles downloads the llama.cpp build for the GPU by itself when it isn't on the computer, also after a reinstall https://github.com/tilesprivacy/tiles/pull/302\r\n## Fixed\r\nOn a Mac the traffic lights no longer sit over dialogs, and the window no longer bounces when scrolled past its edge https://github.com/tilesprivacy/tiles-ui/pull/9\r\nBack and forward are dimmed when there's no history https://github.com/tilesprivacy/tiles-ui/pull/9\r\nThe account menu is as wide as its content on a Mac https://github.com/tilesprivacy/tiles-ui/pull/7\r\nThe menu bar's info tooltips look like the app's https://github.com/tilesprivacy/tiles-ui/pull/8",
