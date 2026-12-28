@@ -9,6 +9,7 @@
   import type { CanaryReleaseData } from "#lib/canary-release"
   import { LINUX_CANARY_INSTALL_COMMAND, LINUX_INSTALL_COMMAND, OFFLINE_INSTALLER } from "#lib/download-page-data"
   import { SHOW_OFFLINE_INSTALLER_ON_DOWNLOAD_PAGE } from "#lib/feature-flags"
+  import { isOlderRelease } from "#lib/release-visibility"
   import { DOWNLOAD_PLATFORM_MACOS_LABEL } from "#lib/product-description"
   import {
     downloadButtonIconMotionClasses,
@@ -116,9 +117,7 @@
                   rel="noopener noreferrer">gemma-4-12b-it-GGUF</a
                 ></span
               >
-              model for fully offline use.{#if initialDownload?.version && initialDownload.version !== OFFLINE_INSTALLER.version}{" "}Offline installer builds aren't published for every
-                release, whereas network installers always fetch the latest
-                version available.{/if}
+              model for fully offline use.
             </p>
           {/if}
         </div>
@@ -129,6 +128,12 @@
           <FaApple class="minimal-download-platform-icon" aria-hidden="true" />macOS
         </h2>
         <p>For {DOWNLOAD_PLATFORM_MACOS_LABEL} · macOS 14 or later · 16 GB unified memory recommended</p>
+        {#if SHOW_OFFLINE_INSTALLER_ON_DOWNLOAD_PAGE && initialDownload?.downloadUrl && isOlderRelease(OFFLINE_INSTALLER.version, initialDownload.version)}
+          <p class="minimal-note">
+            The offline installer includes Tiles {OFFLINE_INSTALLER.version}. For the latest version
+            ({initialDownload.version}), use the network installer.
+          </p>
+        {/if}
         <!-- Each installer caption lists its size, checksum link and purpose. -->
         <div class="minimal-download-actions">
           <div class="minimal-download-option">

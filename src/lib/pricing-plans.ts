@@ -26,7 +26,7 @@ export const PRICING_PAGE_EARLY_MEMBER_NOTE =
   "Join early to get special pricing and support Tiles’ independent development."
 
 export const PRICING_PAGE_DESCRIPTION =
-  "Run open models locally for free. Get early supporter pricing on Tiles Plus: $4/month for encrypted sync across online networks. LAN and on-device P2P features remain free. Join the Tiles Pro waitlist."
+  "Sync chats and use remote inference for free on a LAN, even when it’s air-gapped. Use both over the internet with Tiles Plus for $4/month. Join the Tiles Pro waitlist."
 
 export const PRICING_GUARANTEE = {
   label: "30-day money-back guarantee",
@@ -82,11 +82,11 @@ export const PRICING_PLANS: PricingPlan[] = [
     id: "free",
     name: "Free",
     price: "$0",
-    tagline: "Everything that runs on your hardware and local networks.",
+    tagline: "Sync chats and use remote inference on your local network (LAN), even when it’s air-gapped.",
     features: [
       "Run open models locally",
       "Keep your data private",
-      "Sync and collaborate over LAN or air‑gapped networks",
+      "Connect linked devices directly without internet access",
       "Share chats publicly or privately on the web",
       "Extend the agent with plugins*",
     ],
@@ -100,12 +100,12 @@ export const PRICING_PLANS: PricingPlan[] = [
     name: "Plus",
     price: "$4",
     cadence: "/month",
-    tagline: "Sync and collaborate across devices from anywhere.",
+    tagline: "Sync chats and use remote inference over the internet when your devices are on different networks.",
     featuresIntro: "In addition to Free",
     featuresIntroIcon: "sparkle",
     features: [
-      "Sync across networks with end-to-end encrypted relays",
-      "Run local models remotely from your other devices",
+      "Access models running on your home computer while you’re away",
+      "End-to-end encrypted connections with Tiles-hosted relays",
       "Join the private Discord channel for supporters",
     ],
     ctaLabel: "Subscribe now",

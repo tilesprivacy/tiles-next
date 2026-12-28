@@ -10,6 +10,7 @@
     ChevronDown,
     Fingerprint,
     FlaskConical,
+    PanelTop,
     RefreshCw,
     Share2,
     User,
@@ -66,6 +67,11 @@
       title: "Sync chats across your devices",
       icon: RefreshCw,
       body: "Encrypted peer-to-peer chat sync across your linked devices.",
+    },
+    {
+      title: "Control Tiles from your menu bar",
+      icon: PanelTop,
+      body: "Quickly access your account details and recent chats, sync with linked devices, toggle remote inference, and set a timer to keep your Mac awake even with the lid closed.",
     },
     { title: "Share chats with friends", icon: Share2, body: shareBody },
     {
