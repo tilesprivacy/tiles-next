@@ -4,13 +4,15 @@
 // up on the list.
 import { Resend } from "resend"
 import type { createEmailGuard } from "./email-guard"
-import { buildConfirmationEmail } from "./email/messages"
+import { buildConfirmationEmail, buildProWaitlistEmail } from "./email/messages"
 import { CONFIRM_LINK_TTL_DAYS, createConfirmToken } from "./newsletter-token"
-import { sendEmail, SENDER_EMAIL } from "./resend"
+import { sendEmail, senderAddress } from "./resend"
 
 export interface SubscribeDeps {
+  purpose?: "newsletter" | "pro"
   guard: ReturnType<typeof createEmailGuard>
   resendApiKey: string | undefined
+  resendFromEmail: string | undefined
   /** Encrypts the address into the confirmation link. */
   tokenKey: string | undefined
   /** Origin the confirmation link points at: the canonical site in production. */
@@ -51,20 +53,25 @@ export async function handleSubscribe(request: Request, clientIp: string, deps: 
     return json({ error: "Email service is not configured. Please contact support." }, 503)
   }
 
-  const guarded = await deps.guard(request, clientIp, silentSuccess)
+  const pro = deps.purpose === "pro"
+  const accepted = () => json({ success: true })
+  const guarded = await deps.guard(request, clientIp, pro ? accepted : silentSuccess)
   if (!guarded.ok) return guarded.response
 
   try {
-    const token = await createConfirmToken(guarded.email, deps.tokenKey)
-    const confirmUrl = `${deps.siteOrigin}/newsletter/confirm?token=${token}`
+    const token = await createConfirmToken(guarded.email, deps.tokenKey, Date.now(), deps.purpose)
+    const path = pro ? "/pro/waitlist/confirm" : "/newsletter/confirm"
+    const confirmUrl = `${deps.siteOrigin}${path}?token=${token}`
     const result = await sendEmail(
       new Resend(deps.resendApiKey),
+      deps.resendFromEmail,
       guarded.email,
-      buildConfirmationEmail(confirmUrl, CONFIRM_LINK_TTL_DAYS),
+      (pro ? buildProWaitlistEmail : buildConfirmationEmail)(confirmUrl, CONFIRM_LINK_TTL_DAYS),
     )
 
     if (result.error) {
       await guarded.release()
+      if (pro) return genericFailure()
       console.error("[Subscribe] Resend API error:", JSON.stringify(result.error))
       return json(
         {
@@ -75,16 +82,17 @@ export async function handleSubscribe(request: Request, clientIp: string, deps: 
       )
     }
 
+    if (pro) return accepted()
     return json({
       success: true,
       message: "Successfully subscribed!",
       id: result.data?.id,
       // The form uses it for the "Open in Gmail" button, to find the confirmation email.
-      senderEmail: SENDER_EMAIL,
+      senderEmail: senderAddress(deps.resendFromEmail),
     })
   } catch (error) {
     await guarded.release()
-    console.error("[Subscribe] Unexpected error:", error)
+    if (!pro) console.error("[Subscribe] Unexpected error:", error)
     return genericFailure()
   }
 }

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ArrowUpRight, Check, ChevronDown, ChevronRight, Gem, Sparkle } from "@lucide/svelte"
+  import { ArrowUpRight, Check, ChevronDown, ChevronRight, Gem, ShieldCheck, Sparkle } from "@lucide/svelte"
   import PolarSubscribeButton from "./PolarSubscribeButton.svelte"
   import SiteFooter from "./SiteFooter.svelte"
   import {
@@ -7,7 +7,11 @@
     marketingPageTitleClass,
   } from "#lib/marketing-page-title-classes"
   import {
+    FAQ_TITLE,
     PRICING_FAQS,
+    PRICING_FOOTNOTES,
+    PRICING_GUARANTEE,
+    PRICING_LEGAL,
     PRICING_PAGE_EARLY_MEMBER_NOTE,
     PRICING_PAGE_TITLE,
     PRICING_PLANS,
@@ -15,7 +19,7 @@
     type PolarPaidPlanId,
   } from "#lib/pricing-plans"
 
-  let { checkoutModes }: { checkoutModes: Record<PolarPaidPlanId, PolarCheckoutMode> } = $props()
+  let { checkoutModes, waitlist }: { checkoutModes: Record<PolarPaidPlanId, PolarCheckoutMode>; waitlist: boolean } = $props()
 
   // Contrast was measured on the light theme (the worse of the two): secondary
   // 7.7:1, tertiary 4.7:1, icons 3.3:1. Re-measure before dimming any of them.
@@ -86,6 +90,8 @@
             <div>
               {#if plan.id === "free"}
                 <a href="/download" class={filledCtaClass}>{plan.ctaLabel}{@render ctaChevron()}</a>
+              {:else if plan.id === "pro" && waitlist}
+                <a href="/pro/waitlist" class={outlinedCtaClass}>{plan.ctaLabel}{@render ctaChevron()}</a>
               {:else}
                 {@const mode = checkoutModes[plan.id]}
                 {#if mode.kind === "unavailable"}
@@ -104,6 +110,13 @@
                     trailingIcon={ctaChevron}
                     class={outlinedCtaClass}
                   />
+                  <a
+                    href={PRICING_GUARANTEE.href}
+                    class="mx-auto mt-1 flex min-h-11 w-fit items-center gap-1.5 rounded-sm text-[0.8125rem] font-medium leading-5 text-green-700 underline decoration-current/40 underline-offset-4 transition-colors hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 sm:mt-2 sm:min-h-6 dark:text-green-400"
+                  >
+                    <ShieldCheck class="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                    {PRICING_GUARANTEE.label}
+                  </a>
                 {/if}
               {/if}
             </div>
@@ -134,12 +147,25 @@
         {/each}
       </div>
 
+      {#if PRICING_FOOTNOTES.length}
+        <div class={`mt-5 space-y-1 text-sm leading-6 ${secondaryTextClass}`}>
+          {#each PRICING_FOOTNOTES as note (note.marker)}
+            {@const start = note.link ? note.text.indexOf(note.link.label) : -1}
+            {#if note.link && start >= 0}
+              <p>{note.marker} {note.text.slice(0, start)}<a class="underline underline-offset-2" href={note.link.href}>{note.link.label}</a>{note.text.slice(start + note.link.label.length)}</p>
+            {:else}
+              <p>{note.marker} {note.text}</p>
+            {/if}
+          {/each}
+        </div>
+      {/if}
+
       <section class="mt-14 lg:mt-16">
         <div
           class="h-px w-full bg-gradient-to-r from-transparent via-black/10 to-transparent dark:via-white/12"
           aria-hidden="true"
         ></div>
-        <h2 class={`${marketingPageSectionTitleClass} mt-10 lg:mt-12`}>Frequently Asked Questions</h2>
+        <h2 class={`${marketingPageSectionTitleClass} mt-10 lg:mt-12`}>{FAQ_TITLE}</h2>
         <div class="mt-8 border-t border-black/8 divide-y divide-black/8 dark:border-white/10 dark:divide-white/10">
           {#each PRICING_FAQS as faq (faq.question)}
             <!-- Native details, so answers stay reachable with JavaScript off. -->
@@ -155,8 +181,13 @@
                 />
               </summary>
               <div class={`-mt-2 pb-5 pr-8 text-pretty text-sm leading-6 ${secondaryTextClass}`}>
-                <p>{faq.answer}</p>
-                {#if faq.link}
+                {#if faq.link && faq.answer.includes(faq.link.label)}
+                  {@const [before, after] = faq.answer.split(faq.link.label)}
+                  <p>{before}<a class="underline underline-offset-2" href={faq.link.href}>{faq.link.label}</a>{after}</p>
+                {:else}
+                  <p>{faq.answer}</p>
+                {/if}
+                {#if faq.link && !faq.answer.includes(faq.link.label)}
                   <a
                     href={faq.link.href}
                     target={faq.link.external ? "_blank" : undefined}
@@ -174,10 +205,9 @@
       </section>
 
       <p class={`mt-16 text-center text-xs leading-5 lg:mt-20 ${tertiaryTextClass}`}>
-        By downloading or subscribing, you agree to the
-        <a href="/terms" class="underline underline-offset-2">terms</a>,
-        <a href="/privacy" class="underline underline-offset-2">privacy statement</a>, and
-        <a href="/refund-policy" class="underline underline-offset-2">refund policy</a>.
+        {#each PRICING_LEGAL as part}
+          {#if typeof part === "string"}{part}{:else}<a href={part.href} class="underline underline-offset-2">{part.label}</a>{/if}
+        {/each}
       </p>
     </div>
   </main>

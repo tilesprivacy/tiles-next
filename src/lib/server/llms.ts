@@ -4,6 +4,7 @@ import { allBookPages, getBookPageMarkdown } from "#lib/book"
 import { getCanaryRelease } from "#lib/canary-release"
 import { getLatestDownloadArtifact } from "#lib/download-artifact"
 import {
+  CANARY_FALLBACK_DOWNLOAD,
   CANARY_RELEASE_DESCRIPTION,
   CANARY_RELEASE_URL,
   OFFLINE_INSTALLER,
@@ -32,9 +33,10 @@ interface BookPageText {
   url: string
 }
 
-// Every book page, hidden ones included, sorted like the files on disk
-// (index.md sits between finances.md and licenses.md).
+// Include non-pricing book pages even when they are hidden from navigation.
+// Keep the Licenses page and its checkout links out of both AI feeds while pricing is off.
 const bookPagesByFile: BookPageText[] = allBookPages
+  .filter((page) => SHOW_PRICING || page.slug !== "licenses")
   .map((page) => ({
     slug: page.slug,
     title: page.title,
@@ -136,7 +138,7 @@ export async function buildLlmsIndex(): Promise<string> {
   ])
 
   addSection(lines, "Sponsorship", [
-    `- Sponsor page: ${BASE}/sponsor`,
+    `- Sponsor page and Wise bank transfer details by currency: ${BASE}/sponsor`,
     ...sponsorLines("- "),
     `- ${copy.GITHUB_SPONSORS_LINE}`,
     `- ${copy.RECURRING_SPONSORSHIP_LINE}`,
@@ -207,7 +209,7 @@ export async function buildLlmsFull(): Promise<string> {
     getLatestDownloadArtifact(),
     getCanaryRelease(),
   ])
-  const offlineChecksumUrl = `https://download.tiles.run/checksums/${OFFLINE_INSTALLER.fileName}.sha256`
+  const canaryAssets = canaryRelease?.assets.length ? canaryRelease.assets : [CANARY_FALLBACK_DOWNLOAD]
 
   const lines: string[] = []
   lines.push("# llms-full.txt for Tiles Privacy", "")
@@ -237,17 +239,16 @@ export async function buildLlmsFull(): Promise<string> {
     OFFLINE_INSTALLER.downloadUrl,
     `Size: ${OFFLINE_INSTALLER.binarySizeLabel}`,
     `SHA256: ${OFFLINE_INSTALLER.sha256}`,
-    `SHA256 file: ${offlineChecksumUrl}`,
+    `SHA256 file: ${BASE}${OFFLINE_INSTALLER.checksumPath}`,
     "",
     `Canary downloads and release notes: ${CANARY_RELEASE_URL}`,
     CANARY_RELEASE_DESCRIPTION,
     copy.LINUX_DOWNLOAD_NOTE,
-    ...(canaryRelease
-      ? [
-          ...canaryRelease.assets.map((asset) => `${asset.name}: ${asset.browser_download_url}`),
-          canaryRelease.body || "",
-        ]
-      : []),
+    ...canaryAssets.flatMap((asset) => [
+      `${asset.name}: ${asset.browser_download_url}`,
+      `${asset === CANARY_FALLBACK_DOWNLOAD ? "Last verified SHA256" : "SHA256"}: ${asset.sha256}`,
+    ]),
+    canaryRelease?.body || "",
   ])
 
   pushSection(lines, `Plugins (${BASE}/plugins)`, copy.PLUGINS_FULL)

@@ -1,3 +1,7 @@
+import { DISCORD_URL } from "#lib/community-links"
+import { COMPANY_ADDRESS, companyDetails } from "#lib/company-details"
+import { DOWNLOAD_PLATFORM_LINUX_LABEL, DOWNLOAD_PLATFORM_MACOS_LABEL } from "#lib/product-description"
+
 // Copy that only the /llms.txt and /llms-full.txt indexes use: page summaries
 // written for language models rather than text lifted from a rendered page.
 // Anything the site renders comes from its own module instead (product
@@ -12,15 +16,15 @@ export const MOZILLA_COHORT_LINES = [
 ]
 
 export const GITHUB_SPONSORS_LINE = "GitHub Sponsors: https://github.com/sponsors/tilesprivacy"
-export const RECURRING_SPONSORSHIP_LINE = "Current recurring sponsorship: $1,320/month."
+export const RECURRING_SPONSORSHIP_LINE = "Current recurring sponsorship: $630/month."
 
 export const MACOS_DOWNLOAD_NOTE =
-  "macOS: The network and offline installers include only the CLI. The Canary version includes a desktop app and a menu bar app."
+  "macOS: Canary version includes experimental support for Agent plugins."
 export const LINUX_DOWNLOAD_NOTE =
   "Linux: Install the canary version with curl -LsSf https://tiles.run/install.sh | sh -s -- --canary. The offline installer for Linux is a work in progress."
 
 export const REFUND_POLICY_SUMMARY =
-  "Tiles Pro includes a 7-day money-back guarantee on the initial subscription payment."
+  "All paid plans are eligible for a full refund within 30 days of any payment."
 
 export const LLMS_INDEX_OVERVIEW = [
   "Tiles is built by Tiles Privacy, an independent team devoted to user agency. The website focuses on the public alpha, product documentation, plugins, release notes, support, sponsorship, and legal information.",
@@ -30,17 +34,17 @@ export const LLMS_INDEX_OVERVIEW = [
 ]
 
 export const ABOUT_PAGE_SUMMARY =
-  "Learn about Tiles Privacy, our mission, and the team and advisors behind it."
+  "Learn about Tiles Privacy, our mission, team, advisors, and company details."
 
 export const PRESS_KIT_SUMMARY =
-  "Product background, company details, press contact, brand files, and current product screenshots."
+  "Product background, press contact, brand files, and current product screenshots."
 
 export const PLUGIN_STANDARD_LINE =
   "Standard: https://agent-plugins.org/ - Tiles follows the open Agent Plugins standard for portable skills and MCP servers. Plugins are supported only in Tiles Canary."
 
 export const EXTERNAL_LINKS = [
   "These links are visible from the website footer or support page.",
-  "- Discord: https://discord.gg/PPSjcpZzvt",
+  `- Discord: ${DISCORD_URL}`,
   "- GitHub organization: https://github.com/tilesprivacy",
   "- X / Twitter: https://x.com/tilesprivacy",
   "- Bluesky: https://bsky.app/profile/tiles.run",
@@ -56,7 +60,7 @@ export const HOMEPAGE_FULL = [
   "Feature (coming soon): Every chat is a sandbox — resume or share chats as sandboxed environments with friends or agents across devices.",
   "Why Tiles: sensitive knowledge work stays private on your machines, with secure collaboration built in; out-of-the-box on first open without API keys, model or harness selection, sync sessions and work across devices without leaking data to a cloud vendor, share chats publicly or privately without copy-pasting threads elsewhere, sovereignty over your online identity and data with DID and UCAN for local control and ATproto for social features, use models on remote machines as if they were local, Offline Installer bundles the model for air-gapped use.",
   "Use cases: Individuals plan finances, track health notes, and journal privately, run models locally, sync across devices, and share only when they choose. Coworking spaces turn shared compute into private AI infrastructure so members can use local models from their own devices while keeping identity and data private. Researchers review literature, analyze datasets, and run agents in preconfigured, resumable research sandboxes. Enterprises deploy private agentic systems powered by open frontier models, secure users and agents with zero-trust authentication and authorization, simplify team management, and reduce infrastructure and model costs.",
-  "Platform support: Apple Silicon, Linux.",
+  `Platform support: ${DOWNLOAD_PLATFORM_MACOS_LABEL}, ${DOWNLOAD_PLATFORM_LINUX_LABEL}.`,
 ]
 
 export const PLUGINS_FULL = [
@@ -85,24 +89,17 @@ export const HELP_FULL = [
 
 export const PRESS_KIT_INTRO = [
   "Tiles press kit",
-  "Editorial summary, brand files, screenshots, company details, and contact details for writing about Tiles.",
+  "Editorial summary, brand files, screenshots, and contact details for writing about Tiles.",
 ]
 
 export const PRESS_KIT_BODY = [
   "Tiles runs open models on your own device, so your conversations and data stay with you. Peer-to-peer encrypted sync connects your devices without a central server, and social features are built on the AT Protocol. Identity is user-owned through locally generated DIDs and UCANs, so your data and identity remain yours.",
   "Tiles is in public alpha for macOS and Linux. It is built by Tiles Privacy Technologies Pvt. Ltd., an independent team based in Bengaluru, India.",
   "",
-  "Company details:",
-  "Legal name: Tiles Privacy Technologies Pvt. Ltd.",
-  "GSTIN: 29AANCT5152A1ZB",
-  "PAN: AANCT5152A",
-  "CIN: U58200KA2026PTC226312",
-  "TAN: BLRT28790G",
-  "",
   "Contact:",
   "Press and general inquiries: hello@tiles.run",
   "Phone: +91 7338014129",
-  "Address: WeWork Prestige Atlanta, 80 Feet Rd, Koramangala, Bengaluru, IN 560034",
+  `Address: ${COMPANY_ADDRESS}`,
 ]
 
 export const PRESS_KIT_SCREENSHOTS =
@@ -115,11 +112,17 @@ export const ABOUT_FULL = [
   "Tiles was born from the discussions in User & Agents (https://www.userandagents.org), a community focused on shaping the future of user-agent systems. We are also a signatory to the European Social Stack initiative (https://european.social/#signatories), supporting an open, interoperable, and publicly accountable digital ecosystem for Europe.",
   "Tiles Privacy is built by a small independent team of three: Ankesh Bharti, Anandu Pavanan, and Prashant Mishra.",
   "The project is advised by Boris Mann, Dietrich Ayala, and Gordon Brander.",
+  "",
+  "Company details:",
+  ...companyDetails.map(({ label, value }) => {
+    const text = typeof value === "string" ? value : value.map((link) => link.text).join(", ")
+    return `${label}: ${text}`
+  }),
 ]
 
 export const SPONSOR_FULL = [
   "Sponsor Tiles Privacy. Support a small team building private, local-first AI that preserves user agency.",
-  "We are grateful to the individuals and organizations who support our work financially, including through GitHub Sponsors and cryptocurrency donations.",
+  "We are grateful to the individuals and organizations who support our work financially.",
 ]
 
 export const INDIA_FOSS_TALK_INTRO = [

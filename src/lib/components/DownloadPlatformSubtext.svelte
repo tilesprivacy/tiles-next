@@ -1,7 +1,7 @@
 <script lang="ts">
   import FaApple from "./icons/FaApple.svelte"
   import FaLinux from "./icons/FaLinux.svelte"
-  import { DOWNLOAD_PLATFORM_LINUX_LABEL, DOWNLOAD_PLATFORM_MACOS_LABEL } from "#lib/product-description"
+  import { DOWNLOAD_PLATFORM_LINUX_LABEL, DOWNLOAD_PLATFORM_MACOS_LABEL, DOWNLOAD_PLATFORM_SUBTEXT } from "#lib/product-description"
 
   type DownloadPlatformSubtextSize = "hero" | "footer"
 
@@ -24,18 +24,18 @@
 
 <div
   class={`flex w-fit max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center ${className}`.trim()}
-  aria-label={`${DOWNLOAD_PLATFORM_MACOS_LABEL} and ${DOWNLOAD_PLATFORM_LINUX_LABEL}`}
+  aria-label={DOWNLOAD_PLATFORM_SUBTEXT}
 >
   <span class={platformClass}>
     <span class={iconSlotClass} aria-hidden="true">
       <FaApple class={`${iconClasses[size]} shrink-0`} />
     </span>
-    {DOWNLOAD_PLATFORM_MACOS_LABEL}
+    For {DOWNLOAD_PLATFORM_MACOS_LABEL}
   </span>
   <span class={platformClass}>
     <span class={iconSlotClass} aria-hidden="true">
       <FaLinux class={`${iconClasses[size]} shrink-0`} />
     </span>
-    {DOWNLOAD_PLATFORM_LINUX_LABEL}
+    For {DOWNLOAD_PLATFORM_LINUX_LABEL}
   </span>
 </div>

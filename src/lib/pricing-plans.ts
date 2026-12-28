@@ -19,9 +19,6 @@
 /** Release that firms up provisional pricing. */
 export const PRICING_BETA_RELEASE = "0.5.0 Private Beta"
 
-/** Scheduled window for that release. */
-export const PRICING_BETA_WINDOW = "the last week of Q3 2026"
-
 export const PRICING_PAGE_TITLE = "Early Supporter Pricing"
 
 /** Why members should join the waitlist early. */
@@ -29,7 +26,12 @@ export const PRICING_PAGE_EARLY_MEMBER_NOTE =
   "Join early to get special pricing and support Tiles’ independent development."
 
 export const PRICING_PAGE_DESCRIPTION =
-  "Tiles is free. Tiles Pro funds independent development and cloud based services we host for you."
+  "Sync chats and use remote inference for free on a LAN, even when it’s air-gapped. Use both over the internet with Tiles Plus for $4/month. Join the Tiles Pro waitlist."
+
+export const PRICING_GUARANTEE = {
+  label: "30-day money-back guarantee",
+  href: "/refund-policy",
+}
 
 /**
  * Shown under the paid action while checkout is not configured, which is the
@@ -80,13 +82,13 @@ export const PRICING_PLANS: PricingPlan[] = [
     id: "free",
     name: "Free",
     price: "$0",
-    tagline: "Everything that runs on your hardware and local networks.",
+    tagline: "Sync chats and use remote inference on your local network (LAN), even when it’s air-gapped.",
     features: [
       "Run open models locally",
       "Keep your data private",
-      "Sync and collaborate over LAN or air-gapped networks",
+      "Connect linked devices directly without internet access",
       "Share chats publicly or privately on the web",
-      "Extend the agent with plugins",
+      "Extend the agent with plugins*",
     ],
     ctaLabel: "Download for free",
     highlighted: false,
@@ -97,15 +99,16 @@ export const PRICING_PLANS: PricingPlan[] = [
     // prose, metadata, and content/licenses.mdx.
     name: "Plus",
     price: "$4",
-    cadence: "/mo",
-    tagline: "Sync and collaborate across devices from anywhere.",
-    featuresIntro: "Everything in Free, and:",
+    cadence: "/month",
+    tagline: "Sync chats and use remote inference over the internet when your devices are on different networks.",
+    featuresIntro: "In addition to Free",
     featuresIntroIcon: "sparkle",
     features: [
-      "Sync across networks using end-to-end encrypted relays",
-      "Remote inference for local models across devices",
+      "Access models running on your home computer while you’re away",
+      "End-to-end encrypted connections with Tiles-hosted relays",
+      "Join the private Discord channel for supporters",
     ],
-    ctaLabel: "Join waitlist for Plus",
+    ctaLabel: "Subscribe now",
     highlighted: false,
   },
   {
@@ -115,12 +118,12 @@ export const PRICING_PLANS: PricingPlan[] = [
     name: "Pro",
     price: "$15",
     cadence: "/mo",
-    tagline: "Secure cloud models and services we host for you.",
-    featuresIntro: "Everything in Plus, and:",
+    tagline: "Use secure cloud models and services hosted by Tiles.",
+    featuresIntro: "In addition to Plus",
     featuresIntroIcon: "gem",
     features: [
-      "Run cloud models with confidential compute",
-      "Detect PII, block exposed keys, and apply additional guardrails",
+      "Run cloud models with confidential computing",
+      "Detect personal information, block exposed keys and apply extra safeguards",
       "Unlimited private web searches",
       "Backup and key recovery",
     ],
@@ -149,21 +152,14 @@ export interface PricingSuccessCopy {
   title: string
   description: string
   steps: PricingSuccessStep[]
-  footnote: string
 }
 
-/**
- * Success copy for one plan. Steps 1 and 2 are identical everywhere; only the
- * title, the license name, and what the subscription covers change.
- */
 function buildPricingSuccess({
   title,
   licenseName,
-  coverage,
 }: {
   title: string
   licenseName: string
-  coverage: string
 }): PricingSuccessCopy {
   return {
     title,
@@ -186,12 +182,10 @@ function buildPricingSuccess({
       },
       {
         title: "Activate your key",
-        body: `Key activation ships with the ${PRICING_BETA_RELEASE}, scheduled for ${PRICING_BETA_WINDOW}. Your key stays valid until then, and your subscription covers ${coverage} from the day they open.`,
+        body: "Open Settings → Account, select Activate license and paste your key. Key activation is available in Tiles 0.5.3 (Alpha 26) and later.",
         link: null,
       },
     ],
-    footnote:
-      "Need a hand, or bought by mistake? Email support@tiles.run and we will sort it out.",
   }
 }
 
@@ -201,17 +195,14 @@ export const PRICING_SUCCESS: Record<PricingSuccessPlanId, PricingSuccessCopy> =
     plus: buildPricingSuccess({
       title: "You're on Tiles Plus",
       licenseName: "Tiles Plus license",
-      coverage: "sync and collaboration across devices from anywhere",
     }),
     pro: buildPricingSuccess({
       title: "You're on Tiles Pro",
       licenseName: "Tiles Pro license",
-      coverage: "the hosted services",
     }),
     unknown: buildPricingSuccess({
       title: "You're subscribed",
       licenseName: "license",
-      coverage: "your plan's paid features",
     }),
   }
 
@@ -221,7 +212,28 @@ export interface PricingFaq {
   link?: { label: string; href: string; external?: boolean }
 }
 
+export const PRICING_FOOTNOTES = [
+  {
+    marker: "*",
+    text: "Plugins are available in Tiles Canary.",
+    link: { label: "Tiles Canary", href: "/download" },
+  },
+]
+
+export const PRICING_REFUND_FAQ = {
+  question: "How does the money-back guarantee work?",
+  answer:
+    "You can get a full refund within 30 days of any payment, including renewals. Email support@tiles.run from the address you used at checkout and include the order number from your Polar receipt.",
+  link: { label: "support@tiles.run", href: "mailto:support@tiles.run" },
+}
+
 export const PRICING_FAQS: PricingFaq[] = [
+  {
+    question: "Is Tiles Plus free for open-source contributors?",
+    answer:
+      "Yes. If you’ve made meaningful contributions to open-source projects, you can get Tiles Plus for free. Email hello@tiles.run to request a discount code.",
+    link: { label: "hello@tiles.run", href: "mailto:hello@tiles.run" },
+  },
   {
     question: "Do I need an account?",
     answer: "No. Every local feature works without one.",
@@ -239,7 +251,11 @@ export const PRICING_FAQS: PricingFaq[] = [
   {
     question: "How do I get access after paying?",
     answer:
-      "Tiles Plus ($4/month) and Tiles Pro ($15/month) are delivered as license keys, issued at checkout and sent by email. There is no account to create.",
+      "When you subscribe to Tiles Plus ($4/month), you’ll receive a license key by email after checkout. There is no account to create.",
+  },
+  {
+    question: "How many devices can I activate with one license?",
+    answer: "You can activate one Tiles Plus license on up to 5 devices.",
   },
   {
     question: "How do I manage my subscription?",
@@ -251,6 +267,7 @@ export const PRICING_FAQS: PricingFaq[] = [
       external: true,
     },
   },
+  PRICING_REFUND_FAQ,
   {
     question: "Who handles payments?",
     answer:
@@ -262,4 +279,16 @@ export const PRICING_FAQS: PricingFaq[] = [
     answer: "Yes, sponsorships and donations go directly to the work.",
     link: { label: "Sponsor Tiles", href: "/sponsor" },
   },
+]
+
+export const FAQ_TITLE = "Frequently Asked Questions"
+
+export const PRICING_LEGAL = [
+  "By downloading or subscribing, you agree to the ",
+  { label: "terms", href: "/terms" },
+  ", ",
+  { label: "privacy statement", href: "/privacy" },
+  ", and ",
+  { label: "refund policy", href: PRICING_GUARANTEE.href },
+  ".",
 ]
