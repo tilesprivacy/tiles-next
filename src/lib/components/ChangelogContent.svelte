@@ -45,9 +45,6 @@
       )
 
   const releaseAnchorId = (version: string) => version.replace(/^v/, "")
-
-  const releaseHeading = (release: Release, index: number) =>
-    release.title !== release.version ? release.title : `Alpha ${releases.length - index}`
 </script>
 
 {#snippet externalLinkIcon()}
@@ -196,7 +193,7 @@
                   </div>
                   <p class={`mb-2 ${marketingPageMetaClass}`}>{release.date}</p>
                   <h2 class={`mb-3 ${marketingPageSubsectionTitleClass} text-foreground`}>
-                    {releaseHeading(release, index)}
+                    {release.title}
                   </h2>
                   {@render sourceLinks(release, "gap-3")}
                   {@render downloadArtifacts(release)}
@@ -216,7 +213,7 @@
                   <div>
                     <div class="mb-2 flex items-center gap-3">
                       <h2 class={`${marketingPageSubsectionTitleClass} text-foreground`}>
-                        {releaseHeading(release, index)}
+                        {release.title}
                       </h2>
                       {@render badges(release, index)}
                     </div>

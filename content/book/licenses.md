@@ -2,15 +2,15 @@
 title: "Licenses"
 description: "Understand the Tiles Plus and Tiles Pro licenses, payment terms, and purchasing options."
 cardDescription: "The Tiles Plus and Tiles Pro licenses, payment terms, and purchasing options."
-lastUpdated: "2026-08-23T12:40:44.000Z"
+lastUpdated: "2026-12-28T00:00:00.000Z"
 ---
 
 Tiles Plus and Tiles Pro are the paid licenses, and they fund independent development.
 
 ## Overview
 
-- **Free**: limited private web searches, every client side feature that runs locally, and shared chats on the web.
-- **Tiles Plus**: $4 USD per user, per month, covering sync and collaboration across devices from anywhere.
+- **Free**: limited private web searches, shared chats on the web, and all local features, including chat sync and remote inference on a LAN or air-gapped network.
+- **Tiles Plus**: $4 USD per user, per month, adding chat sync and remote inference over the internet.
 - **Tiles Pro**: $15 USD per user, per month, covering everything in Tiles Plus along with the private services we host on your behalf.
 - **Commercial use**: covered on every tier, including Free.
 
@@ -24,8 +24,8 @@ Tiles Plus and Tiles Pro are the paid licenses, and they fund independent develo
 
 ### What it includes
 
-- Sync across networks using end-to-end encrypted relays
-- Remote inference for local models across devices
+- Access models running on your home computer while you’re away
+- End-to-end encrypted connections with Tiles-hosted relays
 
 ## Tiles Pro
 

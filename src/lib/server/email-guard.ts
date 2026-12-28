@@ -45,6 +45,7 @@ export interface EmailGuardOptions {
    * where the request's own origin is accepted.
    */
   canonicalOrigin: string | null
+  recipientScope?: "pro"
 }
 
 export type GuardedEmailRequest =
@@ -111,6 +112,7 @@ export function createEmailGuard({
   verifyTurnstile,
   production,
   canonicalOrigin,
+  recipientScope,
 }: EmailGuardOptions) {
   // Dev without D1 still exercises the limits, per process.
   const activeStore = store ?? createMemoryStore()
@@ -222,7 +224,7 @@ export function createEmailGuard({
 
     // Only the first request for an address in the cooldown may send; the rest
     // are answered exactly like a success, without sending.
-    const key = await recipientKey(email)
+    const key = (recipientScope ? `${recipientScope}:` : "") + await recipientKey(email)
     const recipientOutcome = await attempt(
       () => activeStore.claim(key, RECIPIENT_COOLDOWN_SECONDS),
       "Recipient claim",

@@ -11,6 +11,8 @@
   } from "#lib/marketing-page-title-classes"
   import { ownYourAiTalkRecording } from "#lib/own-your-ai-talk"
   import { TILES_PRODUCT_DESCRIPTION } from "#lib/product-description"
+  import { DISCORD_URL } from "#lib/community-links"
+  import { COMPANY_ADDRESS } from "#lib/company-details"
 
   const externalLinkClasses =
     "text-foreground underline decoration-current underline-offset-2 transition-colors hover:text-black/80 dark:hover:text-[#E6E6E6]"
@@ -20,7 +22,7 @@
     { label: "Company", value: "Tiles Privacy Technologies Pvt. Ltd." },
     { label: "Headquarters", value: "Bengaluru, India" },
     { label: "Status", value: "Public alpha" },
-    { label: "Platforms", value: "macOS 14+ on Apple Silicon and Linux" },
+    { label: "Platforms", value: "macOS 14 or later on Apple silicon, or Linux" },
     { label: "Website", value: "https://tiles.run" },
   ]
 
@@ -33,18 +35,8 @@
     { label: "X (Twitter)", href: "https://x.com/tilesprivacy", external: true },
     { label: "Bluesky", href: "https://bsky.app/profile/tiles.run", external: true },
     { label: "LinkedIn", href: "https://www.linkedin.com/company/tilesprivacy/", external: true },
-    { label: "Discord", href: "https://discord.gg/PPSjcpZzvt", external: true },
+    { label: "Discord", href: DISCORD_URL, external: true },
     { label: "Hugging Face", href: "https://huggingface.co/tilesprivacy", external: true },
-  ]
-
-  const companyDetails = [
-    { label: "Legal name", value: "Tiles Privacy Technologies Pvt. Ltd." },
-    { label: "Date of incorporation", value: "21 August 2026" },
-    { label: "GSTIN", value: "29AANCT5152A1ZB" },
-    { label: "PAN", value: "AANCT5152A" },
-    { label: "CIN", value: "U58200KA2026PTC226312" },
-    { label: "TAN", value: "BLRT28790G" },
-    { label: "IEC", value: "AANCT5152A" },
   ]
 
   const screenshotFrame =
@@ -105,7 +97,7 @@
 
 <PageHeadMeta
   title="Press Kit | Tiles"
-  description="Editorial summary, brand files, screenshots, company details, and contact details for writing about Tiles."
+  description="Editorial summary, brand files, screenshots, and contact details for writing about Tiles."
   imageTitle="Press Kit"
 />
 
@@ -117,7 +109,7 @@
       </h1>
       <p class="mt-4 max-w-2xl text-base leading-[1.7] text-black/65 dark:text-[#B3B3B3]">
         Everything you need to write about Tiles: product background, team photo, screenshots, brand files,
-        company details, and contact information.
+        and contact information.
       </p>
 
       <h2 id="product" class={`mt-16 ${marketingPageSectionTitleClass}`}>Product</h2>
@@ -225,16 +217,6 @@
 
       <DarkshapesCredit marginClass="mt-8" />
 
-      <h2 id="company-details" class={`mt-16 ${marketingPageSectionTitleClass}`}>Company details</h2>
-      <dl class="mt-4 max-w-2xl divide-y divide-black/10 border-y border-black/10 dark:divide-white/10 dark:border-white/10">
-        {#each companyDetails as detail (detail.label)}
-          <div class="flex flex-col gap-1 py-3 sm:flex-row sm:gap-6">
-            <dt class="w-36 shrink-0 text-sm font-medium leading-[1.7] text-foreground">{detail.label}</dt>
-            <dd class="text-sm leading-[1.7] text-black/65 dark:text-[#B3B3B3]">{detail.value}</dd>
-          </div>
-        {/each}
-      </dl>
-
       <h2 id="contact" class={`mt-16 ${marketingPageSectionTitleClass}`}>Contact</h2>
       <div class="mt-4 max-w-2xl space-y-2 text-base leading-[1.7] text-black/65 dark:text-[#B3B3B3]">
         <p>
@@ -246,8 +228,7 @@
           <a href="tel:+917338014129" class={externalLinkClasses}>+91 7338014129</a>
         </p>
         <address class="not-italic">
-          <span class="font-medium text-foreground">Address:</span> WeWork Prestige Atlanta, 80 Feet Rd,
-          Koramangala, Bengaluru, IN 560034
+          <span class="font-medium text-foreground">Address:</span> {COMPANY_ADDRESS}
         </address>
       </div>
 

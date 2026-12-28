@@ -1,3 +1,4 @@
+import { DISCORD_URL } from "#lib/community-links"
 import {
   EMAIL_BODY_STYLE,
   EMAIL_FONT,
@@ -50,6 +51,21 @@ export function buildConfirmationEmail(confirmUrl: string, linkTtlDays: number) 
   }
 }
 
+export function buildProWaitlistEmail(confirmUrl: string, linkTtlDays: number) {
+  const subject = "Confirm your spot on the Tiles Pro waitlist"
+  const content = [
+    heading("Join the Tiles Pro waitlist"),
+    row(paragraph("Hi there,") +
+      paragraph("Confirm your email and we’ll let you know when Tiles Pro opens. Joining the waitlist is free.")),
+    button(confirmUrl, "Confirm my spot"),
+    row(paragraph(`This link expires in ${linkTtlDays} days. If you didn’t request it, you can ignore this email.`)),
+  ].join("")
+  return {
+    subject,
+    html: renderEmailTemplate({ subject, preheader: "One click to confirm your email for Tiles Pro.", content }),
+  }
+}
+
 // Takes no arguments on purpose: never interpolate request input into outbound
 // mail, or anyone can use the endpoint to send their own text from this domain.
 export function buildSubscriptionEmail() {
@@ -63,7 +79,7 @@ export function buildSubscriptionEmail() {
     heading("Get started"),
     row(paragraph("Install Tiles for macOS or Linux, read the manual, or join the community shaping what comes next.")),
     button("https://tiles.run/download", "Download Tiles"),
-    row(paragraph(`${link("https://tiles.run/book/manual", "Read the manual")} · ${link("https://discord.gg/PPSjcpZzvt", "Join Discord")}`)),
+    row(paragraph(`${link("https://tiles.run/book/manual", "Read the manual")} · ${link(DISCORD_URL, "Join Discord")}`)),
     row(paragraph("Reply anytime with feedback. Your notes help shape what we build next.") +
       paragraph(`- ${link("https://www.tilesprivacy.org", "Tiles Privacy")}`)),
   ].join("")

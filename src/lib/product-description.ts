@@ -26,7 +26,7 @@ export const TILES_SOCIAL_TITLE = "Tiles" as const
 export const DOWNLOAD_TILES_CTA_LABEL = "Download Tiles" as const
 
 /** Compact platform line under primary Download Tiles CTAs (plain text for indexes). */
-export const DOWNLOAD_PLATFORM_MACOS_LABEL = "Apple Silicon" as const
+export const DOWNLOAD_PLATFORM_MACOS_LABEL = "Mac with Apple silicon" as const
 
 export const DOWNLOAD_PLATFORM_LINUX_LABEL = "Linux" as const
 
@@ -35,7 +35,7 @@ export const DOWNLOAD_PLATFORM_LINUX_REQUIREMENT_LABEL =
   "16 GB VRAM recommended" as const
 
 export const DOWNLOAD_PLATFORM_SUBTEXT =
-  `${DOWNLOAD_PLATFORM_MACOS_LABEL} · ${DOWNLOAD_PLATFORM_LINUX_LABEL}` as const
+  `For ${DOWNLOAD_PLATFORM_MACOS_LABEL} and for ${DOWNLOAD_PLATFORM_LINUX_LABEL}` as const
 
 /** Pricing note under primary Download Tiles CTAs, split around the /pricing link. */
 export const DOWNLOAD_PRICING_NOTE_LABEL = "Free to start." as const

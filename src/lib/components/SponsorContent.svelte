@@ -1,10 +1,19 @@
 <script lang="ts">
+  import { ChevronDown, Landmark } from "@lucide/svelte"
+  import { siPaypal, siWise } from "simple-icons"
   import MinimalTopbar from "#lib/components/MinimalTopbar.svelte"
   import SiteFooter from "#lib/components/SiteFooter.svelte"
   import SocialIcon from "#lib/components/SocialIcon.svelte"
+  import SponsorBankTransferPanel from "#lib/components/SponsorBankTransferPanel.svelte"
   import SponsorList from "#lib/components/SponsorList.svelte"
-  import SponsorUsdtDonateButton from "#lib/components/SponsorUsdtDonateButton.svelte"
   import { people } from "#lib/people"
+
+  const paymentLinks = [
+    { name: "PayPal", href: "https://www.paypal.me/tilesprivacy", icon: siPaypal },
+    { name: "Wise", href: "https://wise.com/pay/business/tilesprivacytechnologiespvtltd", icon: siWise },
+  ]
+
+  let bankTransferOpen = $state(false)
 </script>
 
 <div class="minimal-product-page">
@@ -21,12 +30,31 @@
 
       <section class="minimal-sponsor-funding-band">
         <div class="minimal-funding">
-          <div class="flex-wrap"><strong>$1,320/month</strong><span>in recurring sponsorship</span></div>
+          <div class="flex-wrap"><strong>$630/month</strong><span>in recurring sponsorship</span></div>
           <div class="minimal-sponsor-actions">
             <a class="minimal-primary-button" href="https://github.com/sponsors/tilesprivacy"
-              ><SocialIcon type="github" className="minimal-sponsor-button-icon" />Sponsor on GitHub</a
+              ><SocialIcon type="github" className="minimal-sponsor-button-icon" />GitHub Sponsors</a
             >
-            <SponsorUsdtDonateButton />
+            {#each paymentLinks as { name, href, icon } (href)}
+              <a class="minimal-secondary-button" {href}>
+                <svg class="minimal-sponsor-button-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d={icon.path} />
+                </svg>
+                {name}
+              </a>
+            {/each}
+            <button
+              type="button"
+              class="minimal-secondary-button minimal-wallet-toggle"
+              onclick={() => (bankTransferOpen = !bankTransferOpen)}
+              aria-expanded={bankTransferOpen}
+              aria-controls="sponsor-bank-panel"
+            >
+              <Landmark class="minimal-sponsor-button-icon" aria-hidden="true" />
+              Bank Transfers
+              <ChevronDown class="minimal-wallet-toggle-chevron" data-open={bankTransferOpen} aria-hidden="true" />
+            </button>
+            <SponsorBankTransferPanel open={bankTransferOpen} />
           </div>
           <p class="minimal-note">
             Our <a href="/book/finances">finances are open</a>: we
@@ -36,10 +64,7 @@
       </section>
 
       <p class="minimal-partner-intro">
-        We are grateful to the individuals and organizations who support
-        our work financially, including through
-        <a href="https://github.com/sponsors/tilesprivacy">GitHub Sponsors</a>
-        and cryptocurrency donations.
+        We are grateful to the individuals and organizations who support our work financially.
       </p>
 
       <div class="minimal-sponsor-grid">

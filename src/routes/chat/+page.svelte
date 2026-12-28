@@ -4,17 +4,17 @@
   import FaGithub from "#lib/components/icons/FaGithub.svelte"
   import FaXTwitter from "#lib/components/icons/FaXTwitter.svelte"
   import SiHuggingface from "#lib/components/icons/SiHuggingface.svelte"
-  import TangledIcon from "#lib/components/TangledIcon.svelte"
   import { SITE_ORIGIN } from "#lib/absolute-url"
+  import { DISCORD_URL } from "#lib/community-links"
+  import { COMPANY_ADDRESS_LINES } from "#lib/company-details"
 
   const bannerAlt = "@tmopsheric — Atmospheric sessions wordmark floating above the clouds"
 
   const socialLinks = [
     { href: "https://x.com/tilesprivacy", label: "X (Twitter)", Icon: FaXTwitter },
     { href: "https://bsky.app/profile/tiles.run", label: "Bluesky", Icon: FaBluesky },
-    { href: "https://go.tiles.run/discord", label: "Discord", Icon: FaDiscord },
+    { href: DISCORD_URL, label: "Discord", Icon: FaDiscord },
     { href: "https://github.com/tilesprivacy", label: "GitHub", Icon: FaGithub },
-    { href: "https://tangled.org/tiles.run", label: "Tangled", Icon: TangledIcon },
     { href: "https://huggingface.co/tilesprivacy", label: "Hugging Face", Icon: SiHuggingface },
   ]
 </script>
@@ -68,7 +68,9 @@
       <div class="flex flex-col gap-2">
         <p>© 2026 Tiles Privacy Technologies Pvt. Ltd.</p>
         <address class="text-xs not-italic leading-normal text-black/60 md:absolute md:bottom-0 md:left-0 md:text-left">
-          WeWork Prestige Atlanta, 80 Feet Rd<br />Koramangala<br />Bengaluru, IN 560034
+          {#each COMPANY_ADDRESS_LINES as line, index (line)}
+            {#if index > 0}<br />{/if}{line}
+          {/each}
         </address>
       </div>
       <nav aria-label="Social links" class="flex flex-wrap items-center justify-center gap-1 text-black/60 md:absolute md:bottom-0 md:right-0">

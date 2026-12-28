@@ -21,7 +21,9 @@
   import OpenSourceIcon from "./OpenSourceIcon.svelte"
   import RemoteInferenceIcon from "./RemoteInferenceIcon.svelte"
   import SiteFooter from "./SiteFooter.svelte"
+  import TilesNetworkIcon from "./TilesNetworkIcon.svelte"
   import { TILES_PRODUCT_TECHNOLOGY_LINE } from "#lib/product-description"
+  import { DISCORD_URL } from "#lib/community-links"
 
   interface Disclosure {
     title: string
@@ -67,6 +69,11 @@
       body: "Encrypted peer-to-peer chat sync across your linked devices.",
     },
     { title: "Share chats with friends", icon: Share2, body: shareBody },
+    {
+      title: "Control Tiles from your menu bar",
+      icon: TilesNetworkIcon,
+      body: "Quickly access your account details and recent chats, sync with linked devices, toggle remote inference, and set a timer to keep your Mac awake even with the lid closed.",
+    },
     {
       title: "Every chat is a sandbox",
       icon: Box,
@@ -169,7 +176,7 @@
               View source <ArrowUpRight class="h-3 w-3" aria-hidden="true" />
             </a>
             <a
-              href="https://discord.gg/PPSjcpZzvt"
+              href={DISCORD_URL}
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex min-h-11 cursor-pointer items-center gap-1 text-[0.79rem] font-medium leading-none !text-black/48 dark:!text-[#9A9A9A] !underline decoration-current/40 underline-offset-4 hover:decoration-current focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:min-h-0 sm:text-[0.83rem]"

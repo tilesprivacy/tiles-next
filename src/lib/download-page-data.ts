@@ -1,23 +1,32 @@
+import { formatBinarySize } from "#lib/format-binary-size"
+import offlineInstallerChecksum from "../../static/tiles-0.5.2-full-signed.pkg.sha256?raw"
+
 export const CANARY_RELEASE_URL = "https://github.com/tilesprivacy/tiles/releases/tag/canary"
 export const CANARY_RELEASE_DESCRIPTION = "Nightly builds for developers who want the latest Tiles features. Available for macOS and Linux. Canary can be unstable."
 
 /** Direct Canary installer link, shown whenever live release data is unavailable. */
 export const CANARY_FALLBACK_DOWNLOAD = {
-  name: "tiles-canary-3.pkg",
+  name: "tiles-canary.pkg",
+  size: 103_689_613,
   browser_download_url:
-    "https://github.com/tilesprivacy/tiles/releases/download/canary/tiles-canary-3.pkg",
+    "https://github.com/tilesprivacy/tiles/releases/download/canary/tiles-canary.pkg",
+  sha256: "c9f85e3e710911eebbd8ec735a80b563ad71d5326a3cadd48bcd41aea209c104",
 } as const
 
 export const OFFLINE_MODEL_NAME = "gpt-oss-20b-MXFP4-Q4"
 
+const OFFLINE_INSTALLER_SIZE_BYTES = 7_546_829_849
+const [offlineInstallerSha256, offlineInstallerFileName] = offlineInstallerChecksum.trim().split(/\s+/)
+
 export const OFFLINE_INSTALLER = {
-  version: "0.4.17",
-  releaseTitle: "Alpha 21",
-  downloadUrl: "https://download.tiles.run/tiles-0.4.17-full-signed.pkg",
-  fileName: "tiles-0.4.17-full-signed.pkg",
-  binarySizeBytes: 7_536_225_216,
-  binarySizeLabel: "7.02 GB",
-  sha256: "bdf9dc950ed40695ef5434776d7a757cff902d9fc5c6961ee301eadf004ce7e9",
+  version: "0.5.2",
+  releaseTitle: "Alpha 25",
+  downloadUrl: `https://download.tiles.run/${offlineInstallerFileName}`,
+  fileName: offlineInstallerFileName,
+  checksumPath: `/${offlineInstallerFileName}.sha256`,
+  binarySizeBytes: OFFLINE_INSTALLER_SIZE_BYTES,
+  binarySizeLabel: formatBinarySize(OFFLINE_INSTALLER_SIZE_BYTES),
+  sha256: offlineInstallerSha256,
 } as const
 
 export const LINUX_INSTALL_SCRIPT_URL = "https://tiles.run/install.sh" as const
