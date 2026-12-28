@@ -33,9 +33,10 @@ interface BookPageText {
   url: string
 }
 
-// Every book page, hidden ones included, sorted like the files on disk
-// (index.md sits between finances.md and licenses.md).
+// Include non-pricing book pages even when they are hidden from navigation.
+// Keep the Licenses page and its checkout links out of both AI feeds while pricing is off.
 const bookPagesByFile: BookPageText[] = allBookPages
+  .filter((page) => SHOW_PRICING || page.slug !== "licenses")
   .map((page) => ({
     slug: page.slug,
     title: page.title,
