@@ -152,7 +152,6 @@ export interface PricingSuccessCopy {
   title: string
   description: string
   steps: PricingSuccessStep[]
-  footnote: string
 }
 
 function buildPricingSuccess({
@@ -187,8 +186,6 @@ function buildPricingSuccess({
         link: null,
       },
     ],
-    footnote:
-      "Need a hand, or bought by mistake? Email support@tiles.run and we will sort it out.",
   }
 }
 
@@ -222,6 +219,13 @@ export const PRICING_FOOTNOTES = [
     link: { label: "Tiles Canary", href: "/download" },
   },
 ]
+
+export const PRICING_REFUND_FAQ = {
+  question: "How does the money-back guarantee work?",
+  answer:
+    "You can get a full refund within 30 days of any payment, including renewals. Email support@tiles.run from the address you used at checkout and include the order number from your Polar receipt.",
+  link: { label: "support@tiles.run", href: "mailto:support@tiles.run" },
+}
 
 export const PRICING_FAQS: PricingFaq[] = [
   {
@@ -263,12 +267,7 @@ export const PRICING_FAQS: PricingFaq[] = [
       external: true,
     },
   },
-  {
-    question: "How does the money-back guarantee work?",
-    answer:
-      "You can get a full refund within 30 days of any payment, including renewals. Email support@tiles.run from the address you used at checkout and include the order number from your Polar receipt.",
-    link: { label: "support@tiles.run", href: "mailto:support@tiles.run" },
-  },
+  PRICING_REFUND_FAQ,
   {
     question: "Who handles payments?",
     answer:
