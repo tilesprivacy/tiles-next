@@ -3,13 +3,12 @@ import { Resend } from "resend"
 import { toPlainText } from "./email/plain-text"
 
 const SENDER_NAME = "Tiles Privacy"
-// Resend's onboarding address, for local dev without a verified domain.
-const DEFAULT_FROM_EMAIL = "onboarding@resend.dev"
+export const DEFAULT_FROM_EMAIL = "hello@tiles.run"
 const RESEND_TIMEOUT_MS = 10_000
 
 export type ResendError = { message?: string; statusCode?: number | null; name?: string } | null
 
-/** RESEND_FROM_EMAIL may be "Name <address>" or a bare address. */
+/** The Pro waitlist sender may be "Name <address>" or a bare address. */
 export function senderAddress(raw: string | undefined): string {
   const value = raw?.trim()
   if (!value) return DEFAULT_FROM_EMAIL

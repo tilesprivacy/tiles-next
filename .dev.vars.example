@@ -3,8 +3,6 @@
 
 # Resend API key for the newsletter welcome email (re_...).
 RESEND_API_KEY=
-# Sender address, e.g. newsletter@tiles.run.
-RESEND_FROM_EMAIL=
 # sender for Pro waitlist confirmations
 RESEND_PRO_FROM_EMAIL=hello@tiles.run
 # Resend segment that confirmed newsletter subscribers are added to. Required in production.

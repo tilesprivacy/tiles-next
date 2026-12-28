@@ -3,7 +3,6 @@ import { dev } from "$app/env"
 import {
   NEWSLETTER_TOKEN_KEY,
   RESEND_API_KEY,
-  RESEND_FROM_EMAIL,
   RESEND_PRO_FROM_EMAIL,
   TURNSTILE_SECRET_KEY,
 } from "$app/env/private"
@@ -64,7 +63,7 @@ export function signupHandler(purpose: Purpose): RequestHandler {
       purpose,
       guard: getGuard(cloudflare.DB),
       resendApiKey: RESEND_API_KEY,
-      resendFromEmail: purpose === "pro" ? (RESEND_PRO_FROM_EMAIL ?? "hello@tiles.run") : RESEND_FROM_EMAIL,
+      resendFromEmail: purpose === "pro" ? RESEND_PRO_FROM_EMAIL : undefined,
       tokenKey: NEWSLETTER_TOKEN_KEY ?? (dev ? devTokenKey() : undefined),
       siteOrigin: dev ? url.origin : SITE_ORIGIN,
       debug: dev,
