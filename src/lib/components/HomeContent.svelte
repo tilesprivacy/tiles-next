@@ -10,7 +10,6 @@
     ChevronDown,
     Fingerprint,
     FlaskConical,
-    PanelTop,
     RefreshCw,
     Share2,
     User,
@@ -22,6 +21,7 @@
   import OpenSourceIcon from "./OpenSourceIcon.svelte"
   import RemoteInferenceIcon from "./RemoteInferenceIcon.svelte"
   import SiteFooter from "./SiteFooter.svelte"
+  import TilesNetworkIcon from "./TilesNetworkIcon.svelte"
   import { TILES_PRODUCT_TECHNOLOGY_LINE } from "#lib/product-description"
   import { DISCORD_URL } from "#lib/community-links"
 
@@ -70,7 +70,7 @@
     },
     {
       title: "Control Tiles from your menu bar",
-      icon: PanelTop,
+      icon: TilesNetworkIcon,
       body: "Quickly access your account details and recent chats, sync with linked devices, toggle remote inference, and set a timer to keep your Mac awake even with the lid closed.",
     },
     { title: "Share chats with friends", icon: Share2, body: shareBody },
