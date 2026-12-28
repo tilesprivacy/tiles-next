@@ -1,5 +1,5 @@
 import { formatBinarySize } from "#lib/format-binary-size"
-import offlineInstallerChecksum from "../../static/tiles-0.5.2-full-signed.pkg.sha256?raw"
+import offlineInstallerChecksum from "../../static/tiles-0.5.3-full-signed.pkg.sha256?raw"
 
 export const CANARY_RELEASE_URL = "https://github.com/tilesprivacy/tiles/releases/tag/canary"
 export const CANARY_RELEASE_DESCRIPTION = "Nightly builds for developers who want the latest Tiles features. Available for macOS and Linux. Canary can be unstable."
@@ -15,12 +15,12 @@ export const CANARY_FALLBACK_DOWNLOAD = {
 
 export const OFFLINE_MODEL_NAME = "gpt-oss-20b-MXFP4-Q4"
 
-const OFFLINE_INSTALLER_SIZE_BYTES = 7_546_829_849
+const OFFLINE_INSTALLER_SIZE_BYTES = 7_557_176_549
 const [offlineInstallerSha256, offlineInstallerFileName] = offlineInstallerChecksum.trim().split(/\s+/)
 
 export const OFFLINE_INSTALLER = {
-  version: "0.5.2",
-  releaseTitle: "Alpha 25",
+  version: "0.5.3",
+  releaseTitle: "Alpha 26",
   downloadUrl: `https://download.tiles.run/${offlineInstallerFileName}`,
   fileName: offlineInstallerFileName,
   checksumPath: `/${offlineInstallerFileName}.sha256`,
