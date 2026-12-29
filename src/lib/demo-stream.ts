@@ -5,20 +5,21 @@ import type Hls from "hls.js"
 export function demoStream(video: HTMLVideoElement, path: string, blocked: () => void, failed: () => void) {
   let hls: Hls | undefined
   let disposed = false
-  let requested = false
+  let intent: "pause" | "preload" | "play" = "pause"
   let loading = false
   let ready = false
   let codec = "h264"
 
   function finishSeek() {
-    if (!requested) hls?.pauseBuffering()
+    if (intent === "pause") hls?.pauseBuffering()
   }
 
   function resume() {
-    if (!requested || disposed) return
+    if (disposed || intent === "pause") return
     hls?.resumeBuffering()
+    if (intent === "preload") return
     video.play().catch((error: DOMException) => {
-      if (!requested || disposed || error.name === "AbortError") return
+      if (intent !== "play" || disposed || error.name === "AbortError") return
       if (error.name === "NotAllowedError") blocked()
       else failed()
     })
@@ -44,8 +45,8 @@ export function demoStream(video: HTMLVideoElement, path: string, blocked: () =>
     })
     player.on(HlsClass.Events.MANIFEST_PARSED, () => {
       ready = true
-      if (requested) resume()
-      else player.pauseBuffering()
+      if (intent === "pause") player.pauseBuffering()
+      else resume()
     })
     player.loadSource(path + "/" + codec + ".m3u8")
     player.attachMedia(video)
@@ -59,6 +60,7 @@ export function demoStream(video: HTMLVideoElement, path: string, blocked: () =>
     // support but play fragmented MP4 more reliably through MediaSource.
     if (video.canPlayType("application/vnd.apple.mpegurl") && ("ManagedMediaSource" in window || !vp9)) {
       video.addEventListener("error", failed)
+      video.preload = "auto"
       video.src = path + "/h264.m3u8"
       ready = true
       resume()
@@ -67,7 +69,7 @@ export function demoStream(video: HTMLVideoElement, path: string, blocked: () =>
 
     const { default: Hls } = await import("hls.js/light")
     if (disposed) return
-    if (!requested) {
+    if (intent === "pause") {
       loading = false
       return
     }
@@ -79,28 +81,35 @@ export function demoStream(video: HTMLVideoElement, path: string, blocked: () =>
     startHls(Hls)
   }
 
+  function request(mode: "preload" | "play") {
+    intent = mode
+    if (ready) resume()
+    else if (!loading) {
+      load().catch(() => {
+        if (!disposed) failed()
+      })
+    }
+  }
+
   return {
     get codec() {
       return codec
     },
+    preload() {
+      request("preload")
+    },
     play() {
-      requested = true
-      if (ready) resume()
-      else if (!loading) {
-        load().catch(() => {
-          if (!disposed) failed()
-        })
-      }
+      request("play")
     },
     pause() {
-      requested = false
+      intent = "pause"
       video.pause()
       hls?.pauseBuffering()
     },
     seek(seconds: number) {
       video.currentTime = seconds
       // A paused seek can land outside the six seconds already buffered.
-      if (hls && !requested && video.seeking) {
+      if (hls && intent === "pause" && video.seeking) {
         video.addEventListener("seeked", finishSeek, { once: true })
         hls.resumeBuffering()
       }
@@ -111,6 +120,7 @@ export function demoStream(video: HTMLVideoElement, path: string, blocked: () =>
       video.removeEventListener("error", failed)
       hls?.destroy()
       video.removeAttribute("src")
+      video.preload = "none"
       video.load()
     },
   }
