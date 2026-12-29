@@ -26,19 +26,13 @@ const outDir = new URL("static/og/generated/", root)
 const WIDTH = 1200
 const HEIGHT = 630
 
-const { TILES_PRODUCT_DESCRIPTION_CORE } = await import(
-  new URL("src/lib/product-description.ts", root).href
-)
 const { PRICING_PAGE_DESCRIPTION, PRICING_PAGE_TITLE, PRICING_PLANS } = await import(
   new URL("src/lib/pricing-plans.ts", root).href
 )
 const { getTilesPlugins } = await import(new URL("src/lib/plugins.ts", root).href)
 
 const font = (path) => readFile(new URL(path, root))
-const [wordmarkFont, geistRegular] = await Promise.all([
-  font("static/fonts/geist-tiles-bold.ttf"),
-  font("static/fonts/geist-og-regular.ttf"),
-])
+const geistRegular = await font("static/fonts/geist-og-regular.ttf")
 
 // Next's ImageResponse falls back to Geist Regular for every weight, so the
 // plugin and pricing cards use only that face.
@@ -80,65 +74,6 @@ function tilesLogo(size) {
 // bold faces were never synthesized.
 const div = (style, ...children) =>
   h("div", { style: { boxSizing: "border-box", fontSynthesis: "none", ...style } }, ...children)
-
-function defaultCard() {
-  return div(
-    {
-      width: "100%",
-      height: "100%",
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      justifyContent: "center",
-      backgroundColor: "#000000",
-      color: "#f2f2f4",
-      fontFamily: "Tiles Body",
-    },
-    div(
-      {
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        flexDirection: "column",
-        padding: "0 90px",
-      },
-      tilesLogo(132),
-      div(
-        {
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          marginTop: 24,
-          textAlign: "center",
-        },
-        div(
-          {
-            fontFamily: "Tiles Wordmark",
-            fontSize: 60,
-            fontWeight: 700,
-            lineHeight: 1.1,
-            letterSpacing: 0,
-            color: "#FAFAFA",
-            maxWidth: 960,
-          },
-          "Tiles",
-        ),
-        div(
-          {
-            fontSize: 28,
-            fontWeight: 400,
-            lineHeight: 1.25,
-            marginTop: 20,
-            color: "rgba(231,231,237,0.9)",
-            maxWidth: 900,
-          },
-          TILES_PRODUCT_DESCRIPTION_CORE,
-        ),
-      ),
-    ),
-  )
-}
 
 function pricingPlanCard(plan, index) {
   return div(
@@ -436,10 +371,8 @@ async function render(name, element, fonts) {
 await rm(outDir, { recursive: true, force: true })
 await mkdir(outDir, { recursive: true })
 
-await render("og.png", defaultCard(), [
-  { name: "Tiles Wordmark", data: wordmarkFont, weight: 700, style: "normal" },
-  { name: "Tiles Body", data: geistRegular, weight: 400, style: "normal" },
-])
+// Preserve the historical card URL for existing shares and old redirects.
+await writeFile(new URL("og.png", outDir), await readFile(new URL("static/og/tiles-privacy.png", root)))
 await render("pricing.png", pricingCard(), geist)
 
 for (const plugin of await getTilesPlugins()) {

@@ -1,8 +1,8 @@
 /**
  * Open Graph images for the site's own pages.
  *
- * The cards are drawn at build time by `scripts/og-images.ts` into
- * `static/og/generated/`. Two rules this module exists to hold:
+ * The default card is supplied artwork; plugin cards are drawn at build time
+ * by `scripts/og-images.ts`. Two rules this module exists to hold:
  *
  * - Social images are served from this site, never from a third party, so a
  *   moved file or a repo visibility change can't break every card at once.
@@ -14,7 +14,7 @@
  */
 import { SITE_ORIGIN } from "#lib/absolute-url"
 
-/** Size of every generated card. */
+/** Size of every generated plugin card. */
 export const SOCIAL_IMAGE_WIDTH = 1200
 export const SOCIAL_IMAGE_HEIGHT = 630
 
@@ -43,10 +43,16 @@ function card(fileName: string, alt: string): SocialImage {
 
 /**
  * Shared Tiles card for a site page. `title` is only used for descriptive alt
- * text; the image itself always displays the Tiles brand name.
+ * text; the image itself uses the supplied Tiles Privacy brand artwork.
  */
 export function getSocialImage(title?: string): SocialImage {
-  return card("og.png", title ? `${title} | Tiles` : "Tiles")
+  return {
+    url: `${SITE_ORIGIN}/og/tiles-privacy.png`,
+    width: 1731,
+    height: 909,
+    type: "image/png",
+    alt: title ? `${title} | Tiles Privacy: Privacy for everyone` : "Tiles Privacy: Privacy for everyone",
+  }
 }
 
 /** The same card, for the `twitter.images` shorthand that takes a bare URL. */
