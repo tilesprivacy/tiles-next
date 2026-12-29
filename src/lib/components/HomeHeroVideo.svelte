@@ -205,6 +205,9 @@
             data-label={selected ? remaining + " left" : remaining}
           >
             <span class="mark" aria-hidden="true"></span>
+            {#if selected}
+              <span class="demo-title" aria-hidden="true">{demo.title}</span>
+            {/if}
             {#if selected && !failed}
               <input
                 type="range"
@@ -242,7 +245,6 @@
           <Maximize size={16} aria-hidden="true" />
         {/if}
       </button>
-      <span class="demo-title" aria-hidden="true">{demos[active].title}</span>
     </div>
   </div>
   {#if failed}
@@ -320,7 +322,7 @@
     --mark-size: 6px;
     display: grid;
     grid-template-columns: var(--size) minmax(0, 1fr) var(--size);
-    align-items: center;
+    align-items: start;
     column-gap: 4px;
     width: 100%;
     max-width: 18rem;
@@ -328,14 +330,13 @@
   }
 
   .demo-title {
-    grid-column: 1 / -1;
     margin-top: -8px;
     color: var(--muted-foreground);
     font-size: .8125rem;
     font-weight: 450;
     line-height: 1.25;
     letter-spacing: -.01em;
-    text-align: center;
+    white-space: nowrap;
     pointer-events: none;
   }
 
@@ -358,9 +359,9 @@
   .indicator {
     position: relative;
     display: grid;
+    grid-template: var(--size) auto / minmax(0, 1fr);
     place-items: center;
     width: var(--size);
-    height: var(--size);
   }
 
   .indicator.selected {
@@ -394,9 +395,9 @@
     inset: 0;
     width: 100%;
     min-width: 0;
-    height: 100%;
+    height: var(--size);
     opacity: 0;
-    margin: auto;
+    margin-inline: auto;
   }
 
   .indicator input {

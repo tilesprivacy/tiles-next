@@ -2,7 +2,7 @@
 
 `src/lib/components/HomeHeroVideo.svelte` shows the three silent Tiles 0.5.4 recordings over a single stationary blue background. The carousel stays beside the introduction on desktop and stacks below it on mobile.
 
-The controls sit below the recording, with play/pause on the left, three indicators in the center and fullscreen on the right. Only the active demo’s name appears below the indicators. It stays centered as the selection changes. Swipe, drag or choose a dot to change demos. Hover or focus a dot to see the time. The active dot expands into a seek bar that fills as the video plays. The muted portion and tooltip show the time remaining. The bar stops when paused and follows seeks. Arrow keys on the slider seek through the recording. Each demo advances when it ends, looping back to Chat app after Share chats.
+The controls sit below the recording, with play/pause on the left, three indicators in the center and fullscreen on the right. Only the active demo’s name appears, centered directly beneath its seek bar. Swipe, drag or choose a dot to change demos. Hover or focus a dot to see the time. The active dot expands into a seek bar that fills as the video plays. The muted portion and tooltip show the time remaining. The bar stops when paused and follows seeks. Arrow keys on the slider seek through the recording. Each demo advances when it ends, looping back to Chat app after Share chats.
 
 | Demo | Duration | VP9 | H.264 |
 | --- | ---: | ---: | ---: |
@@ -48,4 +48,4 @@ done
 
 ## Browser checks
 
-Inspect light and dark modes at 390 px and 1440 px, plus a short phone. Confirm the active label stays centered as each demo changes, the controls fit, the posters and videos occupy the same area, and there are no console errors. Test swipe, arrow keys, seeking, fullscreen, a full loop, manual pause across slides, visibility changes, reduced motion, autoplay denial, codec fallback and retry. Check the network panel under throttling for initial segment requests and the handoff between clips. Check native HLS on Safari separately.
+Inspect light and dark modes at 390 px and 1440 px, plus a short phone. Confirm the label stays centered under the active bar in all three positions, the controls fit, the posters and videos occupy the same area, and there are no console errors. Test swipe, arrow keys, seeking, fullscreen, a full loop, manual pause across slides, visibility changes, reduced motion, autoplay denial, codec fallback and retry. Check the network panel under throttling for initial segment requests and the handoff between clips. Check native HLS on Safari separately.
