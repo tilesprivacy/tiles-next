@@ -139,48 +139,50 @@
 
 <figure class="minimal-hero-demo" aria-label="Tiles demos" aria-roledescription="carousel" data-pagefind-ignore="all">
   <div bind:this={frame} class="minimal-hero-video-frame">
-    <div
-      class="demo-track"
-      role="group"
-      aria-label={demos[active].title}
-      aria-roledescription="slide"
-      class:dragging={drag !== null}
-      onpointerdown={startDrag}
-      onpointermove={moveDrag}
-      onpointerup={endDrag}
-      onpointercancel={endDrag}
-    >
-      {#each demos as demo, i (demo.path)}
-        {@const offset = (i - active + demos.length + 1) % demos.length - 1 + shift}
-        <video
-          bind:this={videos[i]}
-          class="minimal-hero-video"
-          class:moving={i === active || i === previous}
-          style:--offset={offset}
-          style:--scale={1 - Math.abs(offset) * 0.12}
-          poster={demo.path + "/poster-1s.webp"}
-          muted
-          playsinline
-          preload="none"
-          width="1280"
-          height="832"
-          aria-hidden={i !== active}
-          aria-label={demo.description}
-          ondurationchange={() => {
-            if (i === active && Number.isFinite(videos[i].duration)) duration = videos[i].duration
-          }}
-          ontimeupdate={() => {
-            if (i === active) currentTime = videos[i].currentTime
-          }}
-          onpause={() => {
-            const video = videos[i]
-            if (i === active && playing && video.paused && !document.hidden && !video.ended && video.readyState >= 2) paused = true
-          }}
-          onended={() => {
-            if (i === active && playing) select((active + 1) % demos.length)
-          }}
-        ></video>
-      {/each}
+    <div class="demo-stage">
+      <div
+        class="demo-track"
+        role="group"
+        aria-label={demos[active].title}
+        aria-roledescription="slide"
+        class:dragging={drag !== null}
+        onpointerdown={startDrag}
+        onpointermove={moveDrag}
+        onpointerup={endDrag}
+        onpointercancel={endDrag}
+      >
+        {#each demos as demo, i (demo.path)}
+          {@const offset = (i - active + demos.length + 1) % demos.length - 1 + shift}
+          <video
+            bind:this={videos[i]}
+            class="minimal-hero-video"
+            class:moving={i === active || i === previous}
+            style:--offset={offset}
+            style:--scale={1 - Math.abs(offset) * 0.12}
+            poster={demo.path + "/poster-1s.webp"}
+            muted
+            playsinline
+            preload="none"
+            width="1280"
+            height="832"
+            aria-hidden={i !== active}
+            aria-label={demo.description}
+            ondurationchange={() => {
+              if (i === active && Number.isFinite(videos[i].duration)) duration = videos[i].duration
+            }}
+            ontimeupdate={() => {
+              if (i === active) currentTime = videos[i].currentTime
+            }}
+            onpause={() => {
+              const video = videos[i]
+              if (i === active && playing && video.paused && !document.hidden && !video.ended && video.readyState >= 2) paused = true
+            }}
+            onended={() => {
+              if (i === active && playing) select((active + 1) % demos.length)
+            }}
+          ></video>
+        {/each}
+      </div>
     </div>
     <div class="minimal-hero-video-controls">
       <button type="button" class="minimal-hero-video-toggle" aria-label={failed ? "Retry demo" : paused ? "Play demo" : "Pause demo"} onclick={togglePlayback}>
@@ -258,18 +260,17 @@
 
   .minimal-hero-video-frame {
     container-type: inline-size;
-    display: flex;
-    flex-direction: column;
+  }
+
+  .demo-stage {
     overflow: hidden;
-    color: #061935;
+    padding: 6%;
     background: #288ac7 url("/demos/blue-bb0e6de2.webp") center / cover no-repeat;
     border-radius: clamp(14px, 1.5vw, 22px);
   }
 
   .demo-track {
     position: relative;
-    flex: none;
-    margin: 7% 6% 0;
     aspect-ratio: 20 / 13;
     touch-action: pan-y pinch-zoom;
     user-select: none;
@@ -316,9 +317,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex: 1;
-    min-height: clamp(60px, 13cqw, 80px);
-    padding-inline: max(0px, 6% - 12px);
+    margin-top: 8px;
   }
 
   .minimal-hero-video-toggle {
@@ -440,8 +439,7 @@
   }
 
   @container (max-width: 430px) {
-    .demo-track { margin: 5% 5% 0; }
-    .minimal-hero-video-controls { padding-inline: 0; }
+    .demo-stage { padding: 5%; }
   }
 
   @container (max-width: 310px) {
@@ -452,15 +450,19 @@
   .minimal-hero-video-frame:fullscreen {
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto;
-    padding: 0;
-    border-radius: 0;
     background: #000;
     color: #fff;
   }
 
+  .minimal-hero-video-frame:fullscreen .demo-stage {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+  }
+
   .minimal-hero-video-frame:fullscreen .demo-track {
+    height: 100%;
     aspect-ratio: auto;
-    margin: 0;
   }
 
   .minimal-hero-video-frame:fullscreen video {
