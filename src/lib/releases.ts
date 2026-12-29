@@ -43,6 +43,12 @@ export interface ReleaseInstaller {
 }
 
 const customFullInstallers: Record<string, ReleaseInstaller> = {
+  "0.5.3": {
+    name: "tiles-0.5.3-full-signed.pkg",
+    url: "https://download.tiles.run/tiles-0.5.3-full-signed.pkg",
+    sizeBytes: 7_557_176_549,
+    sha256: "d9ef4718a30a1d33f1d247ea2806a7eecf66ea7ef8ce9aee467b111a33f63e79",
+  },
   "0.5.2": {
     name: "tiles-0.5.2-full-signed.pkg",
     url: "https://download.tiles.run/tiles-0.5.2-full-signed.pkg",
