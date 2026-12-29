@@ -10,7 +10,7 @@ export const cspDirectives = {
   ],
   "style-src": ["self", "unsafe-inline"],
   "img-src": ["self", "data:", "blob:", "https:"],
-  "media-src": ["self"],
+  "media-src": ["self", "blob:"], // MediaSource playback for the homepage demos
   "font-src": ["self"],
   "connect-src": [
     "self",
