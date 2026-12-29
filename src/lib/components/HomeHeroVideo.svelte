@@ -203,7 +203,7 @@
             class="indicator"
             class:selected
             style:--seconds={seconds}
-            style:--remaining={selected ? 1 - progress : 0}
+            style:--progress={selected ? progress : 0}
             data-label={selected ? remaining + " left" : remaining}
           >
             <span class="mark" aria-hidden="true"></span>
@@ -374,8 +374,8 @@
     height: 100%;
     border-radius: inherit;
     background: currentColor;
-    transform: scaleX(var(--remaining));
-    transform-origin: right;
+    transform: scaleX(var(--progress));
+    transform-origin: left;
   }
 
   .indicator:not(.selected):hover .mark {
