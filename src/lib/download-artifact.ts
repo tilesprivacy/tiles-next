@@ -21,7 +21,7 @@ export function releaseAssetUrl(tag: string, fileName: string): string {
 
 export const FALLBACK_DOWNLOAD_VERSION = "0.5.4" as const
 const FALLBACK_FILE_NAME = `tiles-${FALLBACK_DOWNLOAD_VERSION}-signed.pkg`
-const FALLBACK_BINARY_SIZE_BYTES = 89_738_904
+const FALLBACK_BINARY_SIZE_BYTES = 89_622_042
 
 export const FALLBACK_ARTIFACT: DownloadArtifact = {
   version: FALLBACK_DOWNLOAD_VERSION,
@@ -29,7 +29,7 @@ export const FALLBACK_ARTIFACT: DownloadArtifact = {
   downloadUrl: releaseAssetUrl(FALLBACK_DOWNLOAD_VERSION, FALLBACK_FILE_NAME),
   binarySizeBytes: FALLBACK_BINARY_SIZE_BYTES,
   binarySizeLabel: formatBinarySize(FALLBACK_BINARY_SIZE_BYTES),
-  sha256: "6a5dc38e138b78b989ebbbeb4cd57d28297953aa410fd98f4dc38e44a7b8fe8a",
+  sha256: "199b14dad417fb7c66939086397c4735fcf63a7e51cc5f3e5ad266e0c6a34ef0",
 }
 
 interface GithubAsset {

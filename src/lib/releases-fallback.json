@@ -9,8 +9,8 @@
     "assets": [
       {
         "name": "tiles-0.5.4-signed.pkg",
-        "size": 89738904,
-        "digest": "sha256:6a5dc38e138b78b989ebbbeb4cd57d28297953aa410fd98f4dc38e44a7b8fe8a"
+        "size": 89622042,
+        "digest": "sha256:199b14dad417fb7c66939086397c4735fcf63a7e51cc5f3e5ad266e0c6a34ef0"
       },
       {
         "name": "checksums.txt",
