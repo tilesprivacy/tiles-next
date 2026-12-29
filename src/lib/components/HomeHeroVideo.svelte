@@ -183,15 +183,6 @@
           ></video>
         {/each}
       </div>
-      <button type="button" class="minimal-hero-video-toggle" aria-label={failed ? "Retry demo" : paused ? "Play demo" : "Pause demo"} onclick={togglePlayback}>
-        {#if failed}
-          <RotateCw size={16} aria-hidden="true" />
-        {:else if paused}
-          <Play size={16} fill="currentColor" aria-hidden="true" />
-        {:else}
-          <Pause size={16} fill="currentColor" aria-hidden="true" />
-        {/if}
-      </button>
       <button type="button" class="demo-fullscreen" aria-label={fullscreen ? "Exit full screen" : "Enter full screen"} onclick={toggleFullscreen}>
         {#if fullscreen}
           <Minimize size={16} aria-hidden="true" />
@@ -209,12 +200,10 @@
           <div
             class="indicator"
             class:selected
-            style:--seconds={seconds}
             style:--progress={selected ? progress : 0}
-            data-label={selected ? remaining + " left" : remaining}
+            data-label={demo.title + " · " + remaining + (selected ? " left" : "")}
           >
             <span class="mark" aria-hidden="true"></span>
-            <span class="demo-title" aria-hidden="true">{demo.title}</span>
             {#if selected && !failed}
               <input
                 type="range"
@@ -245,6 +234,15 @@
           </div>
         {/each}
       </div>
+      <button type="button" class="minimal-hero-video-toggle" aria-label={failed ? "Retry demo" : paused ? "Play demo" : "Pause demo"} onclick={togglePlayback}>
+        {#if failed}
+          <RotateCw size={22} aria-hidden="true" />
+        {:else if paused}
+          <Play size={22} fill="currentColor" aria-hidden="true" />
+        {:else}
+          <Pause size={24} fill="currentColor" aria-hidden="true" />
+        {/if}
+      </button>
     </div>
   </div>
   {#if failed}
@@ -306,7 +304,15 @@
     }
 
     .mark {
-      transition: width 360ms cubic-bezier(.4, 0, .2, 1);
+      transition: width 400ms cubic-bezier(.645, .045, .355, 1), background-color 150ms;
+    }
+
+    .minimal-hero-video-toggle {
+      transition: background-color 150ms, scale 150ms ease-out;
+    }
+
+    .minimal-hero-video-toggle:active {
+      scale: .97;
     }
 
     .selected .mark::before {
@@ -317,15 +323,18 @@
   .minimal-hero-video-controls {
     display: flex;
     justify-content: center;
-    margin-top: 12px;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
   }
 
   button, input {
     cursor: pointer;
   }
 
-  .demo-stage > button {
+  .demo-fullscreen {
     position: absolute;
+    right: 0;
     bottom: 0;
     display: grid;
     place-items: center;
@@ -338,52 +347,58 @@
     background-clip: padding-box;
   }
 
-  .minimal-hero-video-toggle {
-    left: 0;
-  }
-
-  .demo-fullscreen {
-    right: 0;
-  }
-
-  .demo-stage > button:hover {
+  .demo-fullscreen:hover {
     background-color: rgb(0 0 0 / 75%);
   }
 
-  .demo-stage > button:focus-visible {
+  .demo-fullscreen:focus-visible {
     outline: 2px solid white;
     outline-offset: -5px;
   }
 
+  .demo-options, .minimal-hero-video-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 56px;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+
+  .minimal-hero-video-toggle {
+    width: 56px;
+  }
+
+  .minimal-hero-video-toggle:hover {
+    background: color-mix(in srgb, var(--accent) 80%, transparent);
+  }
+
   .demo-options {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    width: min(100%, 24rem);
-    min-width: 0;
+    padding-inline: 16px;
   }
 
   .indicator {
     position: relative;
     display: grid;
-    align-content: center;
-    justify-items: center;
-    height: 48px;
-    gap: 7px;
-    --length: min(86%, calc(var(--seconds) * min(2px, .38cqw)));
+    place-items: center;
+    height: 100%;
+    padding-inline: 8px;
   }
 
   .mark {
-    display: block;
     width: 8px;
     height: 8px;
     overflow: hidden;
     border-radius: 99px;
-    background: color-mix(in srgb, currentColor 48%, transparent);
+    background: var(--muted-foreground);
   }
 
   .selected .mark {
-    width: var(--length);
-    background: color-mix(in srgb, currentColor 24%, transparent);
+    width: 32px;
+  }
+
+  @container (min-width: 48rem) {
+    .selected .mark { width: 48px; }
   }
 
   .mark::before {
@@ -400,18 +415,6 @@
     background: currentColor;
   }
 
-  .demo-title {
-    font-size: clamp(.6875rem, 3.3cqw, .8125rem);
-    font-weight: 500;
-    line-height: 1.2;
-    white-space: nowrap;
-    letter-spacing: -.015em;
-  }
-
-  .selected .demo-title {
-    font-weight: 650;
-  }
-
   .indicator button, .indicator input {
     position: absolute;
     inset: 0;
@@ -422,19 +425,17 @@
     margin: auto;
   }
 
-  .indicator input {
-    width: max(44px, var(--length));
-  }
-
-  .indicator:has(:focus-visible) {
+  .minimal-hero-video-toggle:focus-visible, .indicator:has(:focus-visible) .mark {
     outline: 2px solid currentColor;
-    border-radius: 8px;
+    outline-offset: 3px;
   }
 
   .indicator::after {
     content: attr(data-label);
     position: absolute;
-    bottom: 100%;
+    bottom: calc(100% + 4px);
+    left: 50%;
+    transform: translateX(-50%);
     display: none;
     color: white;
     background: #18181be8;
@@ -460,16 +461,17 @@
     .demo-stage { padding: 5%; }
   }
 
-  @container (max-width: 310px) {
-    .indicator { grid-template-rows: 8px 26px; }
-    .demo-title { white-space: normal; text-align: center; }
-  }
-
   .minimal-hero-video-frame:fullscreen {
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto;
     background: #000;
     color: #fff;
+  }
+
+  .minimal-hero-video-frame:fullscreen .minimal-hero-video-controls {
+    --accent: #27272a;
+    --muted-foreground: #a1a1aa;
+    margin-block: 12px;
   }
 
   .minimal-hero-video-frame:fullscreen .demo-stage {
