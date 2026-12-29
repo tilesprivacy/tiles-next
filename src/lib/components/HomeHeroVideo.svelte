@@ -313,12 +313,13 @@
 
   .minimal-hero-video-controls {
     --size: 44px;
+    --mark-size: 6px;
     display: grid;
     grid-template-columns: var(--size) minmax(0, 1fr) var(--size);
-    align-items: center;
+    align-items: start;
     gap: 4px;
     max-width: 27rem;
-    margin: 12px auto 0;
+    margin: 6px auto 0;
   }
 
   button, input {
@@ -345,7 +346,8 @@
     align-content: start;
     gap: 8px;
     min-height: var(--size);
-    padding-block: 8px;
+    /* Center the marks on the buttons even when a label wraps. */
+    padding-block: calc((var(--size) - var(--mark-size)) / 2) 8px;
   }
 
   .demo-title {
@@ -364,8 +366,8 @@
   }
 
   .mark {
-    width: 6px;
-    height: 6px;
+    width: var(--mark-size);
+    height: var(--mark-size);
     overflow: hidden;
     border-radius: 99px;
     background: color-mix(in srgb, currentColor 48%, transparent);
