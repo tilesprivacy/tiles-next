@@ -10,6 +10,10 @@ export function demoStream(video: HTMLVideoElement, path: string, blocked: () =>
   let ready = false
   let codec = "h264"
 
+  function finishSeek() {
+    if (!requested) hls?.pauseBuffering()
+  }
+
   function resume() {
     if (!requested || disposed) return
     hls?.resumeBuffering()
@@ -93,8 +97,17 @@ export function demoStream(video: HTMLVideoElement, path: string, blocked: () =>
       video.pause()
       hls?.pauseBuffering()
     },
+    seek(seconds: number) {
+      video.currentTime = seconds
+      // A paused seek can land outside the six seconds already buffered.
+      if (hls && !requested && video.seeking) {
+        video.addEventListener("seeked", finishSeek, { once: true })
+        hls.resumeBuffering()
+      }
+    },
     destroy() {
       disposed = true
+      video.removeEventListener("seeked", finishSeek)
       video.removeEventListener("error", failed)
       hls?.destroy()
       video.removeAttribute("src")

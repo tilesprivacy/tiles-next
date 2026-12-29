@@ -1,16 +1,16 @@
 # Homepage demos
 
-`src/lib/components/HomeHeroVideo.svelte` shows the three silent Tiles 0.5.4 recordings in a horizontal scroll-snap carousel. The tabs track playback and support left and right arrow keys. Swiping changes the selected demo. At the end of each recording, the next demo starts, wrapping back to Explore Tiles.
+`src/lib/components/HomeHeroVideo.svelte` shows the three silent Tiles 0.5.4 recordings over a single stationary blue background. The carousel stays beside the introduction on desktop and stacks below it on mobile. Swipe, drag or choose a dot to change demos. The active dot expands into a seek bar sized to the recording's length. The fill shows the time remaining and shrinks as the video plays. It stops when paused and follows seeks. Arrow keys on the slider seek through the recording. Each demo advances when it ends, looping back to Chat & search after Share chats.
 
 | Demo | Duration | VP9 | H.264 |
 | --- | ---: | ---: | ---: |
-| Explore Tiles | 53 s | 2.68 MB | 3.59 MB |
-| Menu bar | 24 s | 1.96 MB | 2.32 MB |
-| Share chats | 51 s | 4.72 MB | 5.58 MB |
+| Chat & search | 53 s | 3.10 MB | 3.43 MB |
+| Menu bar | 24 s | 2.27 MB | 2.48 MB |
+| Share chats | 51 s | 5.78 MB | 6.76 MB |
 
 ## Loading and playback
 
-Each slide has a WebP poster. Only the selected video gets a source. It starts muted and inline when the document is visible and at least half of the frame is in view. A manual pause persists across slide changes and scrolling. Reduced motion and blocked autoplay leave a Play button.
+The blue image is a 21 KB WebP on the frame. Each slide has its own WebP poster from 00:01. Only the selected video gets a source. It starts muted and inline when the document is visible and at least half of the frame is in view. A manual pause persists across slide changes and scrolling. Reduced motion and blocked autoplay leave a Play button.
 
 `src/lib/demo-stream.ts` uses native HLS on supported Apple devices and loads the light build of hls.js on demand for MediaSource playback. MediaSource needs `blob:` in the media CSP directive. The player prefers VP9 where supported and can fall back to H.264. Native HLS uses H.264 and controls its own buffering.
 
@@ -18,22 +18,22 @@ Each HLS segment is a separate file because Workers static assets can ignore HTT
 
 ## Replacing a demo
 
-1. Work from the original recording. Review all frames for private links, QR codes, account details and credentials before publishing. Mask sensitive content in the source used for both encodes. The Share chats web copies obscure the private browser URL and QR code.
-2. Encode at 1280 × 896 and 30 fps with no audio. The example below takes a reviewed input and writes a new directory. Use the frame at 00:01 for each poster.
-3. Give the directory a new content hash and move it to `static/demos/`. Change the corresponding path in `HomeHeroVideo.svelte`. All files under `/demos/` are cached for one year as immutable assets.
+1. Work from the recording without the blue background. Review all frames for private links, QR codes, account details and credentials before publishing. Mask sensitive content in the source used for both encodes. The Share chats web copies obscure the private browser URL and QR code.
+2. Encode at 1280 × 832 and 30 fps with no audio. The example below takes a reviewed input and writes a new directory. Use the frame at 00:01 for each poster.
+3. Give the directory a new content hash and move it to `static/demos/`. Update the path and rounded duration in seconds in `HomeHeroVideo.svelte` so the indicator has the right size before the stream loads. All files under `/demos/` are cached for one year as immutable assets.
 4. Keep the original standalone MP4, WebM and poster at the root of `static/` while the Own Your AI talk uses them.
 
 ```bash
 mkdir -p "$name"
-filter='fps=30,scale=1280:896:flags=lanczos,setsar=1'
+filter='fps=30,scale=1280:832:flags=lanczos,setsar=1'
 ffmpeg -ss 1 -i "$input" -frames:v 1 -vf "$filter" \
-  -c:v libwebp -quality 83 -map_metadata -1 "$name/poster-1s.webp"
+  -c:v libwebp -quality 86 -map_metadata -1 "$name/poster-1s.webp"
 
 for codec in h264 vp9; do
   if [ "$codec" = h264 ]; then
-    options=(-c:v libx264 -preset slow -crf 20 -sc_threshold 0)
+    options=(-c:v libx264 -preset medium -crf 19 -sc_threshold 0)
   else
-    options=(-c:v libvpx-vp9 -row-mt 1 -speed 3 -b:v 0 -crf 31 -level 4.0)
+    options=(-c:v libvpx-vp9 -row-mt 1 -speed 3 -b:v 0 -crf 30 -level 4.0)
   fi
   ffmpeg -i "$input" -vf "$filter" -an "${options[@]}" -g 90 -keyint_min 90 \
     -pix_fmt yuv420p -map_metadata -1 -f hls -hls_time 3 -hls_playlist_type vod \
@@ -41,7 +41,7 @@ for codec in h264 vp9; do
     -hls_fmp4_init_filename "$codec-init.mp4" \
     -hls_segment_filename "$name/$codec-%02d.m4s" "$name/$codec.m3u8"
 done
-sha256sum "$name"/* | sha256sum | cut -c1-8
+(cd "$name" && sha256sum * | sha256sum | cut -c1-8)
 ```
 
 ## Browser checks
