@@ -19,15 +19,15 @@ Each HLS segment is a separate file because Workers static assets can ignore HTT
 ## Replacing a demo
 
 1. Work from the original recording. Review all frames for private links, QR codes, account details and credentials before publishing. Mask sensitive content in the source used for both encodes. The Share chats web copies obscure the private browser URL and QR code.
-2. Encode at 1280 × 896 and 30 fps with no audio. The example below takes a reviewed input and writes a new directory. Pick a representative poster time for each demo.
+2. Encode at 1280 × 896 and 30 fps with no audio. The example below takes a reviewed input and writes a new directory. Use the frame at 00:01 for each poster.
 3. Give the directory a new content hash and move it to `static/demos/`. Change the corresponding path in `HomeHeroVideo.svelte`. All files under `/demos/` are cached for one year as immutable assets.
 4. Keep the original standalone MP4, WebM and poster at the root of `static/` while the Own Your AI talk uses them.
 
 ```bash
 mkdir -p "$name"
 filter='fps=30,scale=1280:896:flags=lanczos,setsar=1'
-ffmpeg -ss "$poster_time" -i "$input" -frames:v 1 -vf "$filter" \
-  -c:v libwebp -quality 83 -map_metadata -1 "$name/poster.webp"
+ffmpeg -ss 1 -i "$input" -frames:v 1 -vf "$filter" \
+  -c:v libwebp -quality 83 -map_metadata -1 "$name/poster-1s.webp"
 
 for codec in h264 vp9; do
   if [ "$codec" = h264 ]; then

@@ -121,7 +121,7 @@
         <video
           bind:this={videos[i]}
           class="minimal-hero-video"
-          poster={demo.path + "/poster.webp"}
+          poster={demo.path + "/poster-1s.webp"}
           muted
           playsinline
           preload="none"
