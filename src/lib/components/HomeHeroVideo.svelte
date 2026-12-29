@@ -115,13 +115,13 @@
       <video
         bind:this={video}
         class="minimal-hero-video"
-        poster="/tiles-demo-poster.d0ad9089.webp"
+        poster="/tiles-demo-poster.a259cfc0.webp"
         loop
         muted
         playsinline
         preload="metadata"
-        width="1280"
-        height="896"
+        width="1512"
+        height="982"
         aria-label="Tiles desktop app demo"
         onloadedmetadata={() => (duration = video?.duration || 0)}
         ondurationchange={() => (duration = video?.duration || 0)}
@@ -152,9 +152,9 @@
         }}
       >
         {#if !webmOnly}
-          <source src="/tiles-demo.48de4a8b.mp4" type="video/mp4" />
+          <source src="/tiles-demo.7b3d9f33.mp4" type="video/mp4" />
         {/if}
-        <source src="/tiles-demo.8492c6fd.webm" type="video/webm" onerror={() => (failed = true)} />
+        <source src="/tiles-demo.4559cff4.webm" type="video/webm" onerror={() => (failed = true)} />
       </video>
     {/key}
     {#if !hasStarted || failed}
