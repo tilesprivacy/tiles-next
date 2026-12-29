@@ -183,6 +183,15 @@
           ></video>
         {/each}
       </div>
+      <button type="button" class="minimal-hero-video-toggle" aria-label={failed ? "Retry demo" : paused ? "Play demo" : "Pause demo"} onclick={togglePlayback}>
+        {#if failed}
+          <RotateCw size={16} aria-hidden="true" />
+        {:else if paused}
+          <Play size={16} fill="currentColor" aria-hidden="true" />
+        {:else}
+          <Pause size={16} fill="currentColor" aria-hidden="true" />
+        {/if}
+      </button>
       <button type="button" class="demo-fullscreen" aria-label={fullscreen ? "Exit full screen" : "Enter full screen"} onclick={toggleFullscreen}>
         {#if fullscreen}
           <Minimize size={16} aria-hidden="true" />
@@ -236,15 +245,6 @@
           </div>
         {/each}
       </div>
-      <button type="button" class="minimal-hero-video-toggle" aria-label={failed ? "Retry demo" : paused ? "Play demo" : "Pause demo"} onclick={togglePlayback}>
-        {#if failed}
-          <RotateCw size={16} aria-hidden="true" />
-        {:else if paused}
-          <Play size={16} fill="currentColor" aria-hidden="true" />
-        {:else}
-          <Pause size={16} fill="currentColor" aria-hidden="true" />
-        {/if}
-      </button>
     </div>
   </div>
   {#if failed}
@@ -316,48 +316,41 @@
 
   .minimal-hero-video-controls {
     display: flex;
-    align-items: center;
     justify-content: center;
-    gap: 12px;
     margin-top: 12px;
-  }
-
-  .minimal-hero-video-toggle, .demo-fullscreen {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    flex: none;
-    border-radius: 50%;
   }
 
   button, input {
     cursor: pointer;
   }
 
-  .minimal-hero-video-toggle {
-    background: color-mix(in srgb, currentColor 7%, transparent);
-  }
-
-  .minimal-hero-video-toggle:hover {
-    background: color-mix(in srgb, currentColor 13%, transparent);
-  }
-
-  .demo-fullscreen {
+  .demo-stage > button {
     position: absolute;
-    right: 0;
     bottom: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
     color: white;
     background: rgb(0 0 0 / 56%);
     border: 6px solid transparent;
     background-clip: padding-box;
   }
 
-  .demo-fullscreen:hover {
+  .minimal-hero-video-toggle {
+    left: 0;
+  }
+
+  .demo-fullscreen {
+    right: 0;
+  }
+
+  .demo-stage > button:hover {
     background-color: rgb(0 0 0 / 75%);
   }
 
-  .demo-fullscreen:focus-visible {
+  .demo-stage > button:focus-visible {
     outline: 2px solid white;
     outline-offset: -5px;
   }
