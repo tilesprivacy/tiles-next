@@ -1,50 +1,49 @@
-# Landing page demo
+# Homepage demos
 
-The hero uses the updated replacement recording supplied on September 12, 2026, without audio. Its playback duration is 76.767 seconds.
+`src/lib/components/HomeHeroVideo.svelte` shows the three silent Tiles 0.5.4 recordings in a horizontal scroll-snap carousel. The tabs track playback and support left and right arrow keys. Swiping changes the selected demo. At the end of each recording, the next demo starts, wrapping back to Explore Tiles.
 
-The desktop hero is centered within a 72 rem container, with responsive side padding, a 48 px column gap, and 80 px of clearance below the site header. A 40:60 column split and a 24 rem paragraph width keep the copy close to the video. The frame has no surrounding glow or shadow. Below 768 px, the video sits beneath the copy with 24 px side gutters, a 40 px gap, and 48 px header clearance. The next content section starts 96 px below the mobile hero and 128 px below the desktop hero. Short phones scale the full recording to the remaining viewport height without cropping it. The download button and centered body-content stack are unchanged.
+| Demo | Duration | VP9 | H.264 |
+| --- | ---: | ---: | ---: |
+| Explore Tiles | 53 s | 2.68 MB | 3.59 MB |
+| Menu bar | 24 s | 1.96 MB | 2.32 MB |
+| Share chats | 51 s | 4.72 MB | 5.58 MB |
 
-| Asset | Encoding | Bytes |
-| --- | --- | ---: |
-| `tiles-demo.48de4a8b.mp4` | H.264 Main, level 4.0, 8-bit YUV 4:2:0 | 4,417,448 |
-| `tiles-demo.8492c6fd.webm` | VP9, 8-bit YUV 4:2:0 | 3,913,056 |
-| `tiles-demo-poster.2a1af717.webp` | WebP still from 12 seconds into the recording | 17,182 |
+## Loading and playback
 
-Both video versions are 1280 × 896 at a constant 30 fps. The MP4 is selected first for broad browser compatibility. Its metadata precedes the media data (`faststart`), so playback does not need to wait for the complete download. The supplied recording was 83,039,596 bytes. The MP4 is 94.7% smaller, with no cuts or speed changes.
+Each slide has a WebP poster. Only the selected video gets a source. It starts muted and inline when the document is visible and at least half of the frame is in view. A manual pause persists across slide changes and scrolling. Reduced motion and blocked autoplay leave a Play button.
 
-Autoplay is muted and inline, and native looping remains enabled. The frame overlays simple controls: a play/pause toggle, a seek bar, and a full-screen toggle. The controls fade out after three idle seconds during playback so the full recording stays in view; pointer activity on the frame, keyboard focus, or pausing brings them back. Pausing through the toggle is respected until the visitor plays again. Full screen uses the frame element where the API exists and falls back to the native video presentation on iPhone. The mobile hero is capped with `svh` rather than `dvh` units, so collapsing browser UI on the first scroll cannot resize the player. Browsers may still suspend playback or require a user gesture. The player resumes on focus, visibility, and page restoration, and exposes a Play demo button if paused outside the toggle. Failed requests can be retried. Unsupported MP4 and runtime decoding failures can fall back to WebM.
+`src/lib/demo-stream.ts` uses native HLS on supported Apple devices and loads the light build of hls.js on demand for MediaSource playback. MediaSource needs `blob:` in the media CSP directive. The player prefers VP9 where supported and can fall back to H.264. Native HLS uses H.264 and controls its own buffering.
 
-## Re-encode
+Each HLS segment is a separate file because Workers static assets can ignore HTTP range requests. The JavaScript player targets six seconds of buffer and can fetch another three-second segment while playing. In the last two seconds, the browser gets prefetch hints for the next playlist, initialization file and first segment. The service worker leaves these requests alone.
 
-Use the original recording, not an already compressed web copy. These commands require FFmpeg with libx264 and libvpx-vp9:
+## Replacing a demo
 
-```sh
-ffmpeg -i source.mov -map 0:v:0 -an \
-  -vf 'fps=30,scale=1280:896:flags=lanczos,setsar=1' \
-  -c:v libx264 -preset slow -crf 23 -profile:v main -level 4.0 \
-  -pix_fmt yuv420p -movflags +faststart -map_metadata -1 tiles-demo.mp4
+1. Work from the original recording. Review all frames for private links, QR codes, account details and credentials before publishing. Mask sensitive content in the source used for both encodes. The Share chats web copies obscure the private browser URL and QR code.
+2. Encode at 1280 × 896 and 30 fps with no audio. The example below takes a reviewed input and writes a new directory. Pick a representative poster time for each demo.
+3. Give the directory a new content hash and move it to `static/demos/`. Change the corresponding path in `HomeHeroVideo.svelte`. All files under `/demos/` are cached for one year as immutable assets.
+4. Keep the original standalone MP4, WebM and poster at the root of `static/` while the Own Your AI talk uses them.
 
-ffmpeg -i source.mov -map 0:v:0 -an \
-  -vf 'fps=30,scale=1280:896:flags=lanczos,setsar=1' \
-  -c:v libvpx-vp9 -b:v 0 -crf 32 -row-mt 1 -cpu-used 3 \
-  -pix_fmt yuv420p -map_metadata -1 tiles-demo.webm
+```bash
+mkdir -p "$name"
+filter='fps=30,scale=1280:896:flags=lanczos,setsar=1'
+ffmpeg -ss "$poster_time" -i "$input" -frames:v 1 -vf "$filter" \
+  -c:v libwebp -quality 83 -map_metadata -1 "$name/poster.webp"
 
-ffmpeg -ss 12 -i source.mov -frames:v 1 \
-  -vf 'scale=1280:896:flags=lanczos,setsar=1' \
-  -c:v libwebp -quality 82 -map_metadata -1 tiles-demo-poster.webp
+for codec in h264 vp9; do
+  if [ "$codec" = h264 ]; then
+    options=(-c:v libx264 -preset slow -crf 20 -sc_threshold 0)
+  else
+    options=(-c:v libvpx-vp9 -row-mt 1 -speed 3 -b:v 0 -crf 31 -level 4.0)
+  fi
+  ffmpeg -i "$input" -vf "$filter" -an "${options[@]}" -g 90 -keyint_min 90 \
+    -pix_fmt yuv420p -map_metadata -1 -f hls -hls_time 3 -hls_playlist_type vod \
+    -hls_flags independent_segments -hls_segment_type fmp4 \
+    -hls_fmp4_init_filename "$codec-init.mp4" \
+    -hls_segment_filename "$name/$codec-%02d.m4s" "$name/$codec.m3u8"
+done
+sha256sum "$name"/* | sha256sum | cut -c1-8
 ```
 
-After encoding, append the first eight SHA-256 characters to each filename, including the poster. Update the sources in `components/home-hero-video.tsx` and the exact cache-header paths in `next.config.mjs` together. Never overwrite a hashed asset with different bytes: these URLs have one-year immutable caching. The site service worker leaves video requests to the browser, preserving byte-range delivery.
+## Browser checks
 
-## Browser regression check
-
-Install Playwright in a separate tooling directory if it is not already available, then install its Firefox and WebKit engines. The check uses installed Google Chrome for Chromium. Set `PLAYWRIGHT_MODULE` to the Playwright package directory when using an external installation.
-
-```sh
-node scripts/check-hero-video.mjs http://localhost:3000
-node scripts/check-hero-video.mjs https://your-preview.example
-```
-
-The check covers decoded frames, the replacement recording's duration, a complete unaccelerated loop, byte-range responses, cache headers, reload with the production service worker, desktop/tablet spacing, visible inline playback on phone-sized viewports, focus recovery, a failed MP4 request, simulated autoplay denial, and retry after both media requests fail. The retry check keeps requests blocked until a trusted click, avoiding a race with automatic format recovery.
-
-Phone checks include five fresh mobile sessions, 24 px gutters, header clearance, the 40 px copy-to-video gap, short and tall portrait layouts, rotation, and returning to portrait. These are browser-emulated checks, not a substitute for testing a physical phone, where Low Power Mode or data-saving settings can block autoplay. Also inspect the actual in-app browser: its lifecycle can pause media even when a standalone browser plays normally.
+Inspect light and dark modes at 390 px and 1440 px, plus a short phone. Confirm the controls fit, the posters and videos occupy the same area, and there are no console errors. Test swipe, arrow keys, seeking, fullscreen, a full loop, manual pause across slides, visibility changes, reduced motion, autoplay denial, codec fallback and retry. Check the network panel under throttling for initial segment requests and the handoff between clips. Check native HLS on Safari separately.

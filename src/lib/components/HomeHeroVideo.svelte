@@ -1,205 +1,264 @@
 <script lang="ts">
   import { onMount } from "svelte"
-  import { Maximize, Minimize, Pause, Play } from "@lucide/svelte"
+  import { Maximize, Minimize, Pause, Play, RotateCw } from "@lucide/svelte"
+  import { demoStream } from "#lib/demo-stream"
 
-  const CONTROLS_HIDE_DELAY = 3000
+  const demos = [
+    { title: "Explore Tiles", path: "/demos/explore-935c3e26", description: "Ask a question, search chats and explore device settings." },
+    { title: "Menu bar", path: "/demos/menu-87783861", description: "Check the active model and manage compute sharing from the Mac menu bar." },
+    { title: "Share chats", path: "/demos/share-ee0dff68", description: "Compare a private, encrypted chat link with a public one." },
+  ]
 
-  // iPhone Safari has no element fullscreen API, only the native video presentation.
-  type WebKitVideoElement = HTMLVideoElement & { webkitEnterFullscreen?: () => void }
-  type WebKitDocument = Document & { webkitFullscreenElement?: Element | null }
-
-  let video = $state<HTMLVideoElement | null>(null)
-  let frame = $state<HTMLDivElement | null>(null)
-  let hasStarted = $state(false)
+  let frame: HTMLDivElement
+  let track: HTMLDivElement
+  const videos: HTMLVideoElement[] = []
+  let active = $state(0)
+  let visible = $state(false)
+  let inView = $state(false)
+  let paused = $state(false)
+  let fullscreen = $state(false)
   let failed = $state(false)
-  let webmOnly = $state(false)
-  let paused = $state(true)
   let currentTime = $state(0)
   let duration = $state(0)
-  let controlsVisible = $state(true)
-  let fullscreen = $state(false)
-  let hideTimer = 0
-
+  let stream = $state.raw<ReturnType<typeof demoStream>>()
   const progress = $derived(duration > 0 ? (currentTime / duration) * 100 : 0)
+  const playing = $derived(visible && inView && !paused && !failed)
 
-  function scheduleControlsHide() {
-    clearTimeout(hideTimer)
-    hideTimer = window.setTimeout(() => {
-      // A paused demo keeps its resume affordance in view.
-      if (video && !video.paused) controlsVisible = false
-    }, CONTROLS_HIDE_DELAY)
-  }
-
-  function showControls() {
-    controlsVisible = true
-    scheduleControlsHide()
-  }
-
-  function play() {
-    if (!video) return
-    video.muted = true
-    video.defaultMuted = true
-    video.play().catch((error: DOMException) => {
-      if (error.name === "NotSupportedError") failed = true
-    })
-  }
-
-  // The <video> is recreated when switching to the WebM-only source list.
-  $effect(() => {
-    if (!video) return
-    // With <source> children, play() can stay pending if every source failed
-    // before the page was interactive. Recover that settled state too.
-    if (video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) failed = true
-    video.autoplay = false
-    video.pause()
-    paused = true
-    duration = video.duration || 0
-  })
+  const upcoming = $derived(
+    playing && duration > 0 && duration - currentTime < 2 && stream
+      ? demos[(active + 1) % demos.length].path + "/" + stream.codec
+      : null,
+  )
 
   onMount(() => {
-    const syncFullscreen = () => {
-      const element = document.fullscreenElement ?? (document as WebKitDocument).webkitFullscreenElement
-      fullscreen = !!element && element === frame
+    const motion = matchMedia("(prefers-reduced-motion: reduce)")
+    const updateMotion = () => {
+      if (motion.matches) paused = true
     }
-    document.addEventListener("fullscreenchange", syncFullscreen)
-    document.addEventListener("webkitfullscreenchange", syncFullscreen)
+    const updateVisibility = () => (visible = !document.hidden)
+    const updateFullscreen = () => (fullscreen = document.fullscreenElement === frame)
+    prepareDemo(0)
+    updateMotion()
+    updateVisibility()
+    motion.addEventListener("change", updateMotion)
+    document.addEventListener("visibilitychange", updateVisibility)
+    document.addEventListener("fullscreenchange", updateFullscreen)
+
+    const viewport = new IntersectionObserver(([entry]) => (inView = entry.intersectionRatio >= 0.5), { threshold: 0.5 })
+    viewport.observe(frame)
+    // Wait for a swipe to settle before attaching a new media source.
+    const slides = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio < 0.99) continue
+        const index = videos.indexOf(entry.target as HTMLVideoElement)
+        if (index !== active) prepareDemo(index)
+      }
+    }, { root: track, threshold: 0.99 })
+    videos.forEach((video) => slides.observe(video))
     return () => {
-      clearTimeout(hideTimer)
-      document.removeEventListener("fullscreenchange", syncFullscreen)
-      document.removeEventListener("webkitfullscreenchange", syncFullscreen)
+      stream?.destroy()
+      viewport.disconnect()
+      slides.disconnect()
+      motion.removeEventListener("change", updateMotion)
+      document.removeEventListener("visibilitychange", updateVisibility)
+      document.removeEventListener("fullscreenchange", updateFullscreen)
     }
   })
 
-  function togglePlayback() {
-    if (!video) return
-    if (video.paused) {
-      hasStarted = true
-      play()
-    } else {
-      video.pause()
-    }
+  function prepareDemo(index: number) {
+    stream?.destroy()
+    active = index
+    failed = false
+    currentTime = duration = 0
+    stream = demoStream(videos[active], demos[active].path, () => (paused = true), () => (failed = true))
   }
 
-  function startPlayback() {
-    if (!video) return
+  $effect(() => {
+    if (playing) stream?.play()
+    else stream?.pause()
+  })
+
+  function select(index: number) {
+    track.scrollTo({ left: index * track.clientWidth })
+  }
+
+  function navigate(event: KeyboardEvent, index: number) {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return
+    event.preventDefault()
+    const next = (index + (event.key === "ArrowLeft" ? -1 : 1) + demos.length) % demos.length
+    const button = event.currentTarget as HTMLButtonElement
+    button.parentElement?.querySelectorAll("button")[next].focus()
+    select(next)
+  }
+
+  function togglePlayback() {
     if (failed) {
-      failed = false
-      video.load()
-    }
-    hasStarted = true
-    play()
+      prepareDemo(active)
+      paused = false
+    } else paused = !paused
   }
 
   function toggleFullscreen() {
-    const el = video as WebKitVideoElement | null
-    if (!frame || !el) return
-    const element = document.fullscreenElement ?? (document as WebKitDocument).webkitFullscreenElement
-    if (element) document.exitFullscreen().catch(() => {})
-    else if (frame.requestFullscreen) frame.requestFullscreen().catch(() => {})
-    else el.webkitEnterFullscreen?.()
-  }
-
-  function seek(event: Event & { currentTarget: HTMLInputElement }) {
-    if (!video) return
-    const time = Number(event.currentTarget.value)
-    video.currentTime = time
-    currentTime = time
+    const video = videos[active] as HTMLVideoElement & { webkitEnterFullscreen?: () => void }
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {})
+    else if (frame.requestFullscreen) frame.requestFullscreen().catch(() => video.webkitEnterFullscreen?.())
+    else video.webkitEnterFullscreen?.()
   }
 </script>
 
-<figure class="minimal-hero-demo">
-  <!-- Pointer movement only reveals the controls; the buttons inside are the interactive parts. -->
-  <!-- svelte-ignore a11y_no_static_element_interactions -->
-  <div bind:this={frame} class="minimal-hero-video-frame" onpointermove={showControls} onpointerdown={showControls}>
-    {#key webmOnly}
-      <video
-        bind:this={video}
-        class="minimal-hero-video"
-        poster="/tiles-demo-poster.d0ad9089.webp"
-        loop
-        muted
-        playsinline
-        preload="metadata"
-        width="1280"
-        height="896"
-        aria-label="Tiles desktop app demo"
-        onloadedmetadata={() => (duration = video?.duration || 0)}
-        ondurationchange={() => (duration = video?.duration || 0)}
-        ontimeupdate={() => {
-          if (!video) return
-          currentTime = video.currentTime
-          paused = video.paused
-        }}
-        onplay={() => {
-          if (!hasStarted) {
-            video?.pause()
-            if (video) video.currentTime = 0
-            return
-          }
-          paused = false
-          showControls()
-        }}
-        onplaying={() => (failed = false)}
-        onpause={() => {
-          paused = true
-          controlsVisible = true
-        }}
-        onerror={() => {
-          // Source selection handles unsupported formats. A decode failure
-          // after selection needs an explicit switch to the other codec.
-          if (!webmOnly) webmOnly = true
-          else failed = true
-        }}
-      >
-        {#if !webmOnly}
-          <source src="/tiles-demo.48de4a8b.mp4" type="video/mp4" />
+<svelte:head>
+  {#if upcoming}
+    <link rel="prefetch" href={upcoming + ".m3u8"} />
+    <link rel="prefetch" href={upcoming + "-init.mp4"} />
+    <link rel="prefetch" href={upcoming + "-00.m4s"} />
+  {/if}
+</svelte:head>
+
+<figure class="minimal-hero-demo" aria-label="Tiles demos" aria-roledescription="carousel" data-pagefind-ignore="all">
+  <div bind:this={frame} class="minimal-hero-video-frame">
+    <div class="demo-track" bind:this={track}>
+      {#each demos as demo, i (demo.path)}
+        <video
+          bind:this={videos[i]}
+          class="minimal-hero-video"
+          poster={demo.path + "/poster.webp"}
+          muted
+          playsinline
+          preload="none"
+          width="1280"
+          height="896"
+          aria-hidden={i !== active}
+          aria-label={demo.description}
+          ondurationchange={() => {
+            if (i === active && Number.isFinite(videos[i].duration)) duration = videos[i].duration
+          }}
+          ontimeupdate={() => {
+            if (i === active) currentTime = videos[i].currentTime
+          }}
+          onpause={() => {
+            const video = videos[i]
+            if (i === active && playing && !document.hidden && !video.ended && video.readyState >= 2) paused = true
+          }}
+          onended={() => {
+            if (i === active && playing) select((active + 1) % demos.length)
+          }}
+        ></video>
+      {/each}
+    </div>
+    <div class="minimal-hero-video-controls">
+      <button type="button" class="minimal-hero-video-toggle" aria-label={failed ? "Retry demo" : paused ? "Play demo" : "Pause demo"} onclick={togglePlayback}>
+        {#if failed}
+          <RotateCw size={16} aria-hidden="true" />
+        {:else if paused}
+          <Play size={16} fill="currentColor" aria-hidden="true" />
+        {:else}
+          <Pause size={16} fill="currentColor" aria-hidden="true" />
         {/if}
-        <source src="/tiles-demo.8492c6fd.webm" type="video/webm" onerror={() => (failed = true)} />
-      </video>
-    {/key}
-    {#if !hasStarted || failed}
-      <button
-        type="button"
-        class="minimal-hero-video-start"
-        aria-label={failed ? "Retry Tiles demo video" : "Play Tiles demo video"}
-        onclick={startPlayback}
-      >
-        <Play size={28} fill="currentColor" aria-hidden="true" />
       </button>
-    {/if}
-    {#if hasStarted && !failed}
-      <div class="minimal-hero-video-controls" data-hidden={controlsVisible || paused ? undefined : ""}>
-        <button type="button" class="minimal-hero-video-toggle" aria-label={paused ? "Play" : "Pause"} onclick={togglePlayback}>
-          {#if paused}
-            <Play size={16} aria-hidden="true" />
-          {:else}
-            <Pause size={16} aria-hidden="true" />
-          {/if}
-        </button>
+      {#if failed}
+        <span role="status" class="grow text-sm text-white">Couldn’t load this demo.</span>
+      {:else}
         <input
           type="range"
           class="minimal-hero-video-scrubber"
           aria-label="Seek through the demo"
+          disabled={!duration}
           min="0"
-          max={duration > 0 ? duration : 100}
+          max={duration || 100}
           step="0.1"
           value={currentTime}
-          oninput={seek}
-          style:--progress={`${progress}%`}
+          oninput={(event) => (videos[active].currentTime = event.currentTarget.valueAsNumber)}
+          style:--progress={progress + "%"}
         />
-        <button
-          type="button"
-          class="minimal-hero-video-toggle"
-          aria-label={fullscreen ? "Exit full screen" : "Enter full screen"}
-          onclick={toggleFullscreen}
-        >
-          {#if fullscreen}
-            <Minimize size={16} aria-hidden="true" />
-          {:else}
-            <Maximize size={16} aria-hidden="true" />
-          {/if}
-        </button>
-      </div>
-    {/if}
+      {/if}
+      <button type="button" class="minimal-hero-video-toggle" aria-label={fullscreen ? "Exit full screen" : "Enter full screen"} onclick={toggleFullscreen}>
+        {#if fullscreen}
+          <Minimize size={16} aria-hidden="true" />
+        {:else}
+          <Maximize size={16} aria-hidden="true" />
+        {/if}
+      </button>
+    </div>
+  </div>
+  <div class="demo-options" role="group" aria-label="Choose a demo">
+    {#each demos as demo, i (demo.path)}
+      <button type="button" aria-pressed={active === i} onclick={() => select(i)} onkeydown={(event) => navigate(event, i)}>
+        {demo.title}
+        <span style:transform={'scaleX(' + (i === active ? progress / 100 : 0) + ')'}></span>
+      </button>
+    {/each}
   </div>
 </figure>
+
+<style>
+  .demo-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .demo-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .demo-track video {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+    object-fit: contain;
+  }
+
+  .demo-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.5rem, 1vw, 1rem);
+  }
+
+  .demo-options button {
+    position: relative;
+    min-height: 2.75rem;
+    color: color-mix(in srgb, var(--foreground) 66%, transparent);
+    font-size: clamp(0.8125rem, 1.1vw, 0.9375rem);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    cursor: pointer;
+  }
+
+  .demo-options button:is([aria-pressed="true"], :hover, :focus-visible) {
+    color: var(--foreground);
+  }
+
+  .demo-options button::after,
+  .demo-options span {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transform-origin: left;
+  }
+
+  .demo-options button::after {
+    opacity: 0.22;
+  }
+
+  .demo-options button[aria-pressed="true"]::after {
+    opacity: 0.4;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .demo-track {
+      scroll-behavior: smooth;
+    }
+
+    .demo-options button[aria-pressed="true"] span {
+      transition: transform 250ms linear;
+    }
+  }
+</style>
