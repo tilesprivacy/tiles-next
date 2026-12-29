@@ -2,11 +2,11 @@
 
 `src/lib/components/HomeHeroVideo.svelte` shows the three silent Tiles 0.5.4 recordings over a single stationary blue background. The carousel stays beside the introduction on desktop and stacks below it on mobile.
 
-The controls sit below the recording, with play/pause on the left, three labeled dots in the center and fullscreen on the right. Swipe, drag or choose a dot to change demos. Hover or focus a dot to see the time. The active dot expands into a seek bar that fills as the video plays. The muted portion and tooltip show the time remaining. The bar stops when paused and follows seeks. Arrow keys on the slider seek through the recording. Each demo advances when it ends, looping back to Chat & search after Share chats.
+The controls sit below the recording, with play/pause on the left, three labeled dots in the center and fullscreen on the right. Swipe, drag or choose a dot to change demos. Hover or focus a dot to see the time. The active dot expands into a seek bar that fills as the video plays. The muted portion and tooltip show the time remaining. The bar stops when paused and follows seeks. Arrow keys on the slider seek through the recording. Each demo advances when it ends, looping back to Chat app after Share chats.
 
 | Demo | Duration | VP9 | H.264 |
 | --- | ---: | ---: | ---: |
-| Chat & search | 53 s | 3.10 MB | 3.43 MB |
+| Chat app | 53 s | 3.10 MB | 3.43 MB |
 | Menu bar | 24 s | 2.27 MB | 2.48 MB |
 | Share chats | 51 s | 5.78 MB | 6.76 MB |
 

@@ -4,7 +4,7 @@
   import { demoStream } from "#lib/demo-stream"
 
   const demos = [
-    { title: "Chat & search", seconds: 53, path: "/demos/explore-f7f35585", description: "Ask a question, search chats and explore device settings." },
+    { title: "Chat app", seconds: 53, path: "/demos/explore-f7f35585", description: "Ask a question, search chats and explore device settings." },
     { title: "Menu bar", seconds: 24, path: "/demos/menu-b888398c", description: "Check the active model and manage compute sharing from the Mac menu bar." },
     { title: "Share chats", seconds: 51, path: "/demos/share-86ccab00", description: "Compare a private, encrypted chat link with a public one." },
   ]
