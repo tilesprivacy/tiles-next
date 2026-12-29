@@ -2,7 +2,9 @@
 
 `src/lib/components/HomeHeroVideo.svelte` shows the three silent Tiles 0.5.4 recordings over a single stationary blue background. The carousel stays beside the introduction on desktop and stacks below it on mobile.
 
-The controls sit below the recording, with play/pause on the left, three labeled dots in the center and fullscreen on the right. Swipe, drag or choose a dot to change demos. Hover or focus a dot to see the time. The active dot expands into a seek bar that fills as the video plays. The muted portion and tooltip show the time remaining. The bar stops when paused and follows seeks. Arrow keys on the slider seek through the recording. Each demo advances when it ends, looping back to Chat app after Share chats.
+Each demo opens with its title centered in white on a blue image that fills the frame. The title holds for 1.35 seconds, then fades out over 240 ms before the recording starts. Pausing, dragging, switching tabs or scrolling out of view pauses the title as well. Resuming a recording keeps its position and skips the title.
+
+The controls sit below the recording, with play/pause on the left, three indicators in the center and fullscreen on the right. The indicators keep the demo names for screen readers. Swipe, drag or choose a dot to change demos. Hover or focus a dot to see the time. The active dot expands into a seek bar that fills as the video plays. The muted portion and tooltip show the time remaining. The bar stops when paused and follows seeks. Arrow keys on the slider seek through the recording. Each demo advances when it ends, looping back to Chat app after Share chats.
 
 | Demo | Duration | VP9 | H.264 |
 | --- | ---: | ---: | ---: |
@@ -12,7 +14,7 @@ The controls sit below the recording, with play/pause on the left, three labeled
 
 ## Loading and playback
 
-The blue image is a 21 KB WebP on the frame. Each slide has its own WebP poster from 00:01. Only the selected video gets a source. It starts muted and inline when the document is visible and at least half of the frame is in view. A manual pause persists across slide changes and scrolling. Reduced motion and blocked autoplay leave a Play button.
+The title cards share an 11 KB WebP. The blue image behind the recordings is a 21 KB WebP. Each slide has its own WebP poster from 00:01. Only the selected video gets a source. It starts muted and inline when the document is visible and at least half of the frame is in view. A manual pause persists across slide changes and scrolling. Reduced motion and blocked autoplay leave a Play button.
 
 `src/lib/demo-stream.ts` uses native HLS on supported Apple devices and loads the light build of hls.js on demand for MediaSource playback. MediaSource needs `blob:` in the media CSP directive. The player prefers VP9 where supported and can fall back to H.264. Native HLS uses H.264 and controls its own buffering.
 

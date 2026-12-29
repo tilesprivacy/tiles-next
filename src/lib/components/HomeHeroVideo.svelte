@@ -14,8 +14,9 @@
   let drag = $state<{ id: number; x: number; time: number; width: number } | null>(null)
   let shift = $state(0)
   let previous = $state(-1)
-  const videos: HTMLVideoElement[] = []
+  const videos = $state<HTMLVideoElement[]>([])
   let active = $state(0)
+  let showingTitle = $state(true)
   let visible = $state(false)
   let inView = $state(false)
   let paused = $state(false)
@@ -68,7 +69,7 @@
   }
 
   $effect(() => {
-    if (playing) stream?.play()
+    if (playing && !showingTitle) stream?.play()
     else stream?.pause()
   })
 
@@ -76,6 +77,7 @@
     const next = (index + demos.length) % demos.length
     if (next === active) return
     const focused = options.contains(document.activeElement)
+    showingTitle = true
     prepareDemo(next)
     if (focused) void tick().then(() => options.querySelector("input")?.focus({ preventScroll: true }))
   }
@@ -182,6 +184,18 @@
           ></video>
         {/each}
       </div>
+      {#if showingTitle}
+        {#key active}
+          <div
+            class="demo-intro"
+            class:running={playing}
+            aria-hidden="true"
+            onanimationend={() => (showingTitle = false)}
+          >
+            <span style:--shift={shift}>{demos[active].title}</span>
+          </div>
+        {/key}
+      {/if}
     </div>
     <div class="minimal-hero-video-controls">
       <button type="button" class="demo-action" aria-label={failed ? "Retry demo" : paused ? "Play demo" : "Pause demo"} onclick={togglePlayback}>
@@ -205,7 +219,6 @@
             data-label={selected ? remaining + " left" : remaining}
           >
             <span class="mark" aria-hidden="true"></span>
-            <span class="demo-title" aria-hidden="true">{demo.title}</span>
             {#if selected && !failed}
               <input
                 type="range"
@@ -280,6 +293,35 @@
     cursor: grabbing;
   }
 
+  .demo-intro {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: #2466ba url("/demos/title-e48527ab.webp") center / cover no-repeat;
+    color: white;
+    font-size: clamp(1.5rem, 7cqw, 4.5rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -.04em;
+    pointer-events: none;
+    user-select: none;
+    animation: reveal-demo 240ms ease-in-out 1.35s paused both;
+  }
+
+  .demo-intro.running {
+    animation-play-state: running;
+  }
+
+  .demo-intro span {
+    transform: translateX(calc(var(--shift) * 100cqw));
+  }
+
+  @keyframes reveal-demo {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+
   .minimal-hero-video {
     position: absolute;
     inset: 0;
@@ -298,11 +340,15 @@
       transition: transform 320ms cubic-bezier(.22, 1, .36, 1);
     }
 
+    .indicator {
+      transition: flex-grow 240ms ease-out;
+    }
+
     .mark {
       transition: width 240ms ease-out, background-color 150ms;
     }
 
-    .demo-action, .demo-title {
+    .demo-action {
       transition: color 150ms, background-color 150ms;
     }
 
@@ -316,9 +362,10 @@
     --mark-size: 6px;
     display: grid;
     grid-template-columns: var(--size) minmax(0, 1fr) var(--size);
-    align-items: start;
+    align-items: center;
     gap: 4px;
-    max-width: 27rem;
+    width: 100%;
+    max-width: 18rem;
     margin: 6px auto 0;
   }
 
@@ -335,34 +382,19 @@
   }
 
   .demo-options {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
   }
 
   .indicator {
     position: relative;
     display: grid;
-    justify-items: center;
-    align-content: start;
-    gap: 8px;
-    min-height: var(--size);
-    /* Center the marks on the buttons even when a label wraps. */
-    padding-block: calc((var(--size) - var(--mark-size)) / 2) 8px;
+    place-items: center;
+    width: var(--size);
+    height: var(--size);
   }
 
-  .demo-title {
-    color: var(--muted-foreground);
-    font-size: clamp(.6875rem, 3.45cqw, .8125rem);
-    font-weight: 450;
-    line-height: 1.2;
-    text-align: center;
-    text-wrap: balance;
-    letter-spacing: -.01em;
-  }
-
-  .selected .demo-title {
-    color: inherit;
-    font-weight: 500;
+  .indicator.selected {
+    flex-grow: 1;
   }
 
   .mark {
@@ -432,10 +464,6 @@
       background: var(--accent);
     }
 
-    .indicator:hover .demo-title {
-      color: inherit;
-    }
-
     .indicator:not(.selected):hover .mark {
       background: currentColor;
     }
@@ -443,15 +471,6 @@
     .indicator:hover::after {
       display: block;
     }
-  }
-
-  @container (max-width: 23rem) {
-    .demo-options { grid-template-columns: 1.2fr .85fr 1.05fr; }
-  }
-
-  @container (max-width: 19rem) {
-    /* Keep the markers aligned when titles need two lines. */
-    .demo-title { max-width: 4em; }
   }
 
   .minimal-hero-video-frame:fullscreen {
@@ -463,7 +482,6 @@
 
   .minimal-hero-video-frame:fullscreen .minimal-hero-video-controls {
     --accent: #27272a;
-    --muted-foreground: #a1a1aa;
     margin-block: 12px;
   }
 
