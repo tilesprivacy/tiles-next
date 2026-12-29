@@ -4,7 +4,7 @@
   import { demoStream } from "#lib/demo-stream"
 
   const demos = [
-    { title: "Chat & search", seconds: 53, path: "/demos/explore-f7f35585", description: "Ask a question, search chats and explore device settings." },
+    { title: "Chat app", seconds: 53, path: "/demos/explore-f7f35585", description: "Ask a question, search chats and explore device settings." },
     { title: "Menu bar", seconds: 24, path: "/demos/menu-b888398c", description: "Check the active model and manage compute sharing from the Mac menu bar." },
     { title: "Share chats", seconds: 51, path: "/demos/share-86ccab00", description: "Compare a private, encrypted chat link with a public one." },
   ]
@@ -158,7 +158,6 @@
             class="minimal-hero-video"
             class:moving={i === active || i === previous}
             style:--offset={offset}
-            style:--scale={1 - Math.abs(offset) * 0.12}
             poster={demo.path + "/poster-1s.webp"}
             muted
             playsinline
@@ -183,15 +182,17 @@
           ></video>
         {/each}
       </div>
-      <button type="button" class="demo-fullscreen" aria-label={fullscreen ? "Exit full screen" : "Enter full screen"} onclick={toggleFullscreen}>
-        {#if fullscreen}
-          <Minimize size={16} aria-hidden="true" />
-        {:else}
-          <Maximize size={16} aria-hidden="true" />
-        {/if}
-      </button>
     </div>
     <div class="minimal-hero-video-controls">
+      <button type="button" class="demo-action" aria-label={failed ? "Retry demo" : paused ? "Play demo" : "Pause demo"} onclick={togglePlayback}>
+        {#if failed}
+          <RotateCw size={16} aria-hidden="true" />
+        {:else if paused}
+          <Play size={16} fill="currentColor" aria-hidden="true" />
+        {:else}
+          <Pause size={16} fill="currentColor" aria-hidden="true" />
+        {/if}
+      </button>
       <div bind:this={options} class="demo-options" role="group" aria-label="Choose a demo">
         {#each demos as demo, i (demo.path)}
           {@const selected = active === i}
@@ -235,19 +236,17 @@
           </div>
         {/each}
       </div>
-      <button type="button" class="minimal-hero-video-toggle" aria-label={failed ? "Retry demo" : paused ? "Play demo" : "Pause demo"} onclick={togglePlayback}>
-        {#if failed}
-          <RotateCw size={22} aria-hidden="true" />
-        {:else if paused}
-          <Play size={22} fill="currentColor" aria-hidden="true" />
+      <button type="button" class="demo-action" aria-label={fullscreen ? "Exit full screen" : "Enter full screen"} onclick={toggleFullscreen}>
+        {#if fullscreen}
+          <Minimize size={16} aria-hidden="true" />
         {:else}
-          <Pause size={24} fill="currentColor" aria-hidden="true" />
+          <Maximize size={16} aria-hidden="true" />
         {/if}
       </button>
     </div>
   </div>
   {#if failed}
-    <span role="status" class="text-center text-sm">Couldn’t load this demo.</span>
+    <span role="status" class="block text-center text-sm text-muted-foreground">Couldn’t load this demo.</span>
   {/if}
 </figure>
 
@@ -264,9 +263,9 @@
   .demo-stage {
     position: relative;
     overflow: hidden;
-    padding: 6%;
+    padding: 5%;
     background: #288ac7 url("/demos/blue-bb0e6de2.webp") center / cover no-repeat;
-    border-radius: clamp(14px, 1.5vw, 22px);
+    border-radius: clamp(12px, 2.6cqw, 16px);
   }
 
   .demo-track {
@@ -287,33 +286,24 @@
     width: 100%;
     height: 100%;
     object-fit: contain;
-    border-radius: clamp(6px, 1.8cqw, 12px);
+    border-radius: clamp(6px, 1.4cqw, 10px);
     background: #0d0f0e;
-    box-shadow: 0 2cqw 5cqw -1.5cqw #000d3366, 0 2px 6px #000d3326;
+    box-shadow: 0 1cqw 2.6cqw -.5cqw #0003, 0 1px 3px #0002;
     pointer-events: none;
     transform: translateX(calc(var(--offset) * 112%));
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .minimal-hero-video {
-      transform: translateX(calc(var(--offset) * 112%)) perspective(1000px)
-        rotateY(calc(var(--offset) * -28deg)) scale(var(--scale));
-    }
-
     .demo-track:not(.dragging) .moving {
-      transition: transform 540ms cubic-bezier(.2, .8, .2, 1);
+      transition: transform 320ms cubic-bezier(.22, 1, .36, 1);
     }
 
     .mark {
-      transition: width 400ms cubic-bezier(.645, .045, .355, 1), background-color 150ms;
+      transition: width 240ms ease-out, background-color 150ms;
     }
 
-    .minimal-hero-video-toggle {
-      transition: background-color 150ms, scale 150ms ease-out;
-    }
-
-    .minimal-hero-video-toggle:active {
-      scale: .97;
+    .demo-action, .demo-title {
+      transition: color 150ms, background-color 150ms;
     }
 
     .selected .mark::before {
@@ -322,100 +312,63 @@
   }
 
   .minimal-hero-video-controls {
-    --size: clamp(44px, 11cqw, 56px);
-    --gap: clamp(8px, 2.4cqw, 12px);
+    --size: 44px;
     display: grid;
-    grid-template-columns: 1fr min(24rem, 100% - 2 * (var(--size) + var(--gap))) 1fr;
-    align-items: start;
-    gap: var(--gap);
-    margin-top: 24px;
+    grid-template-columns: var(--size) minmax(0, 1fr) var(--size);
+    align-items: center;
+    gap: 4px;
+    max-width: 27rem;
+    margin: 12px auto 0;
   }
 
   button, input {
     cursor: pointer;
   }
 
-  .demo-fullscreen {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    color: white;
-    background: rgb(0 0 0 / 56%);
-    border: 6px solid transparent;
-    background-clip: padding-box;
-  }
-
-  .demo-fullscreen:hover {
-    background-color: rgb(0 0 0 / 75%);
-  }
-
-  .demo-fullscreen:focus-visible {
-    outline: 2px solid white;
-    outline-offset: -5px;
-  }
-
-  .demo-options::before, .minimal-hero-video-toggle {
-    height: var(--size);
-    border-radius: 999px;
-    background: var(--accent);
-  }
-
-  .minimal-hero-video-toggle {
+  .demo-action {
     display: grid;
     place-items: center;
     width: var(--size);
-  }
-
-  .minimal-hero-video-toggle:hover {
-    background: color-mix(in srgb, var(--accent) 80%, transparent);
+    height: var(--size);
+    border-radius: 50%;
   }
 
   .demo-options {
-    grid-column: 2;
-    position: relative;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .demo-options::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
   }
 
   .indicator {
     position: relative;
     display: grid;
-    grid-template-rows: var(--size) auto;
     justify-items: center;
+    align-content: start;
     gap: 8px;
+    min-height: var(--size);
+    padding-block: 8px;
   }
 
   .demo-title {
-    font-size: clamp(.6875rem, 3.3cqw, .8125rem);
-    font-weight: 500;
+    color: var(--muted-foreground);
+    font-size: clamp(.6875rem, 3.45cqw, .8125rem);
+    font-weight: 450;
     line-height: 1.2;
     text-align: center;
     text-wrap: balance;
-    letter-spacing: -.015em;
+    letter-spacing: -.01em;
   }
 
   .selected .demo-title {
-    font-weight: 650;
+    color: inherit;
+    font-weight: 500;
   }
 
   .mark {
-    align-self: center;
-    width: 10px;
-    height: 10px;
+    width: 6px;
+    height: 6px;
     overflow: hidden;
     border-radius: 99px;
-    background: var(--muted-foreground);
+    background: color-mix(in srgb, currentColor 48%, transparent);
   }
 
   .selected .mark {
@@ -432,10 +385,6 @@
     transform-origin: left;
   }
 
-  .indicator:not(.selected):hover .mark {
-    background: currentColor;
-  }
-
   .indicator button, .indicator input {
     position: absolute;
     inset: 0;
@@ -448,11 +397,9 @@
 
   .indicator input {
     width: min(100%, 75% + 16px);
-    height: var(--size);
-    margin-block: 0;
   }
 
-  .minimal-hero-video-toggle:focus-visible, .indicator:has(:focus-visible) .mark {
+  .demo-action:focus-visible, .indicator:has(:focus-visible) .mark {
     outline: 2px solid currentColor;
     outline-offset: 3px;
   }
@@ -464,8 +411,8 @@
     left: 50%;
     transform: translateX(-50%);
     display: none;
-    color: white;
-    background: #18181be8;
+    color: var(--background);
+    background: var(--foreground);
     border-radius: 7px;
     padding: 5px 10px;
     font-size: 12px;
@@ -479,18 +426,30 @@
   }
 
   @media (hover: hover) {
+    .demo-action:hover {
+      background: var(--accent);
+    }
+
+    .indicator:hover .demo-title {
+      color: inherit;
+    }
+
+    .indicator:not(.selected):hover .mark {
+      background: currentColor;
+    }
+
     .indicator:hover::after {
       display: block;
     }
   }
 
-  @container (max-width: 430px) {
-    .demo-stage { padding: 5%; }
+  @container (max-width: 23rem) {
+    .demo-options { grid-template-columns: 1.2fr .85fr 1.05fr; }
   }
 
-  @container (max-width: 20.5rem) {
-    /* Keep the row stable when a bold title wraps. */
-    .demo-title { min-height: 2lh; }
+  @container (max-width: 19rem) {
+    /* Keep the markers aligned when titles need two lines. */
+    .demo-title { max-width: 4em; }
   }
 
   .minimal-hero-video-frame:fullscreen {
