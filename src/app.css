@@ -2971,14 +2971,9 @@ html[data-scroll-at-top] .minimal-topbar-menu {
 
 @media (max-width: 520px) {
   .minimal-hero {
-    height: auto;
-    /* Small viewport units: 100dvh grows when the mobile browser UI collapses
-     * on the first scroll — the same moment the banner fades — resizing the
-     * demo row mid-scroll. svh is constant, so the player never shifts. */
-    max-height: 100svh;
+    /* Let the frame's width and aspect ratio size the demo row, even on short screens. */
     padding: 7rem 1.5rem 0;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: max-content minmax(0, 1fr);
     gap: 2.5rem;
     text-align: left;
   }
@@ -2993,20 +2988,7 @@ html[data-scroll-at-top] .minimal-topbar-menu {
   .minimal-hero-actions {
     margin-top: 1.75rem;
   }
-  .minimal-hero-demo {
-    position: relative;
-    align-self: start;
-    justify-self: center;
-    width: auto;
-    height: 100%;
-    min-height: 0;
-    max-width: 100%;
-    max-height: calc((100vw - 3rem) * 0.7);
-    aspect-ratio: 1280 / 896;
-    display: block;
-  }
   .minimal-hero-video-frame {
-    height: 100%;
     border-radius: 0.75rem;
   }
   .minimal-copy {

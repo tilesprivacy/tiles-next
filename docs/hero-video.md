@@ -36,4 +36,4 @@ Append the first eight SHA-256 characters to each filename and put the files in 
 
 ## Browser checks
 
-Check the poster, playback, seeking and full screen on desktop and mobile. On short phones the video should fit in the available height without cropping. Block the MP4 to check WebM playback, then block both sources and confirm that retry works after restoring access.
+Check the poster, playback, seeking and full screen on desktop and mobile. At 390 px wide, the frame should be 342 × 239 px with 24 px side gutters. On shorter phones, the page should scroll to show the whole player. Block the MP4 to check WebM playback, then block both sources and confirm that retry works after restoring access.
