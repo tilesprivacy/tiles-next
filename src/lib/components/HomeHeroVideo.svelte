@@ -16,6 +16,7 @@
   let previous = $state(-1)
   const videos = $state<HTMLVideoElement[]>([])
   let active = $state(0)
+  let showingTitle = $state(true)
   let visible = $state(false)
   let inView = $state(false)
   let paused = $state(false)
@@ -68,7 +69,7 @@
   }
 
   $effect(() => {
-    if (playing) stream?.play()
+    if (playing && !showingTitle) stream?.play()
     else stream?.pause()
   })
 
@@ -76,6 +77,7 @@
     const next = (index + demos.length) % demos.length
     if (next === active) return
     const focused = options.contains(document.activeElement)
+    showingTitle = true
     prepareDemo(next)
     if (focused) void tick().then(() => options.querySelector("input")?.focus({ preventScroll: true }))
   }
@@ -182,6 +184,18 @@
           ></video>
         {/each}
       </div>
+      {#if showingTitle}
+        {#key active}
+          <div
+            class="demo-intro"
+            class:running={playing}
+            aria-hidden="true"
+            onanimationend={() => (showingTitle = false)}
+          >
+            <span style:--shift={shift}>{demos[active].title}</span>
+          </div>
+        {/key}
+      {/if}
     </div>
     <div class="minimal-hero-video-controls">
       <button type="button" class="demo-action" aria-label={failed ? "Retry demo" : paused ? "Play demo" : "Pause demo"} onclick={togglePlayback}>
@@ -280,6 +294,35 @@
 
   .demo-track.dragging {
     cursor: grabbing;
+  }
+
+  .demo-intro {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: #2466ba url("/demos/title-e48527ab.webp") center / cover no-repeat;
+    color: white;
+    font-size: clamp(1.5rem, 7cqw, 4.5rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -.04em;
+    pointer-events: none;
+    user-select: none;
+    animation: reveal-demo 240ms ease-in-out 1.35s paused both;
+  }
+
+  .demo-intro.running {
+    animation-play-state: running;
+  }
+
+  .demo-intro span {
+    transform: translateX(calc(var(--shift) * 100cqw));
+  }
+
+  @keyframes reveal-demo {
+    from { opacity: 1; }
+    to { opacity: 0; }
   }
 
   .minimal-hero-video {
