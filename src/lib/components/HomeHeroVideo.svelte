@@ -201,9 +201,10 @@
             class="indicator"
             class:selected
             style:--progress={selected ? progress : 0}
-            data-label={demo.title + " · " + remaining + (selected ? " left" : "")}
+            data-label={selected ? remaining + " left" : remaining}
           >
             <span class="mark" aria-hidden="true"></span>
+            <span class="demo-title" aria-hidden="true">{demo.title}</span>
             {#if selected && !failed}
               <input
                 type="range"
@@ -321,10 +322,12 @@
   }
 
   .minimal-hero-video-controls {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
+    --size: clamp(44px, 11cqw, 56px);
+    --gap: clamp(8px, 2.4cqw, 12px);
+    display: grid;
+    grid-template-columns: 1fr min(24rem, 100% - 2 * (var(--size) + var(--gap))) 1fr;
+    align-items: start;
+    gap: var(--gap);
     margin-top: 24px;
   }
 
@@ -356,17 +359,16 @@
     outline-offset: -5px;
   }
 
-  .demo-options, .minimal-hero-video-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 56px;
+  .demo-options::before, .minimal-hero-video-toggle {
+    height: var(--size);
     border-radius: 999px;
     background: var(--accent);
   }
 
   .minimal-hero-video-toggle {
-    width: 56px;
+    display: grid;
+    place-items: center;
+    width: var(--size);
   }
 
   .minimal-hero-video-toggle:hover {
@@ -374,31 +376,50 @@
   }
 
   .demo-options {
-    padding-inline: 16px;
+    grid-column: 2;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .demo-options::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
   }
 
   .indicator {
     position: relative;
     display: grid;
-    place-items: center;
-    height: 100%;
-    padding-inline: 8px;
+    grid-template-rows: var(--size) auto;
+    justify-items: center;
+    gap: 8px;
+  }
+
+  .demo-title {
+    font-size: clamp(.6875rem, 3.3cqw, .8125rem);
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+    text-wrap: balance;
+    letter-spacing: -.015em;
+  }
+
+  .selected .demo-title {
+    font-weight: 650;
   }
 
   .mark {
-    width: 8px;
-    height: 8px;
+    align-self: center;
+    width: 10px;
+    height: 10px;
     overflow: hidden;
     border-radius: 99px;
     background: var(--muted-foreground);
   }
 
   .selected .mark {
-    width: 32px;
-  }
-
-  @container (min-width: 48rem) {
-    .selected .mark { width: 48px; }
+    width: 75%;
   }
 
   .mark::before {
@@ -423,6 +444,12 @@
     height: 100%;
     opacity: 0;
     margin: auto;
+  }
+
+  .indicator input {
+    width: min(100%, 75% + 16px);
+    height: var(--size);
+    margin-block: 0;
   }
 
   .minimal-hero-video-toggle:focus-visible, .indicator:has(:focus-visible) .mark {
@@ -459,6 +486,11 @@
 
   @container (max-width: 430px) {
     .demo-stage { padding: 5%; }
+  }
+
+  @container (max-width: 20.5rem) {
+    /* Keep the row stable when a bold title wraps. */
+    .demo-title { min-height: 2lh; }
   }
 
   .minimal-hero-video-frame:fullscreen {
