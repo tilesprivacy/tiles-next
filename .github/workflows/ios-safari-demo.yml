@@ -17,7 +17,7 @@ jobs:
           sudo /usr/bin/safaridriver --enable || echo "Using the simulator defaults"
           python3 -u - <<'PY'
           """Check live Tiles demo transitions in Mobile Safari on an isolated iOS Simulator."""
-          import json, signal, subprocess, time, urllib.request, urllib.error
+          import base64, json, signal, subprocess, time, urllib.request, urllib.error
 
           def sim(*args):
               return subprocess.check_output(['xcrun', 'simctl', *args], text=True).strip()
@@ -77,17 +77,30 @@ jobs:
               devices=json.loads(sim('list','devices','available','-j'))['devices']
               options=[(tuple(map(int,r.split('iOS-')[1].split('-'))),d['name'].endswith('Pro Max'),d['name'],r,d['deviceTypeIdentifier'])
                        for r,ds in devices.items() if '.iOS-' in r for d in ds if d['name'].startswith('iPhone')]
-              ios,_,phone,runtime,model=max(options)
+              ios,_,phone,runtime,model=max([x for x in options if x[0]==(18,5)] or options)
               print('iOS',ios,phone,runtime)
               udid=sim('create','Tiles Safari QA',model,runtime)
               driver=None
               try:
                   sim('boot',udid)
+                  subprocess.run(['open','-a','Simulator','--args','-CurrentDeviceUDID',udid])
                   sim('bootstatus',udid,'-b')
                   print('Simulator booted')
-                  sim('spawn',udid,'defaults','write','com.apple.mobilesafari','AllowRemoteAutomation','-bool','YES')
+                  def snapshot(name):
+                      sim('io',udid,'screenshot',name+'.png')
+                      subprocess.run(['sips','-s','format','jpeg','-Z','460',name+'.png','--out',name+'.jpg'],check=True)
+                      with open(name+'.jpg','rb') as f:
+                          print('SIMSHOT',name,base64.b64encode(f.read()).decode())
                   driver=subprocess.Popen(['/usr/bin/safaridriver','-p','4444'])
-                  time.sleep(2)
+                  for _ in range(45):
+                      if driver.poll() is not None:
+                          print('Driver exited',driver.returncode)
+                          break
+                      try:
+                          print('Driver ready',request('/status'))
+                          break
+                      except OSError:
+                          time.sleep(1)
                   caps={'platformName':'iOS','browserName':'Safari','safari:useSimulator':True,'safari:deviceUDID':udid}
                   try:
                       result=request('/session',{'capabilities':{'alwaysMatch':caps}})
@@ -98,12 +111,20 @@ jobs:
                       session=None
                   video=subprocess.Popen(['xcrun','simctl','io',udid,'recordVideo','--codec=h264','safari.mov'])
                   try:
-                      time.sleep(1)
-                      if session: check(session)
+                      time.sleep(3)
+                      if session:
+                          try:
+                              check(session)
+                          finally:
+                              snapshot('end')
                       else:
                           sim('openurl',udid,'https://tiles.run/')
-                          time.sleep(155)
+                          time.sleep(16)
+                          snapshot('live')
+                          time.sleep(88)
+                          snapshot('later')
                   finally:
+                      print('Finishing recording')
                       video.send_signal(signal.SIGINT)
                       video.wait(timeout=45)
                       if session: request('/session/'+session,method='DELETE')
@@ -126,7 +147,7 @@ jobs:
           // through the transition. Ignore the page, controls and gradient border.
           let asset = AVURLAsset(url: URL(fileURLWithPath: "safari.mov"))
           let reader = try AVAssetReader(asset: asset)
-          guard let track = asset.tracks(withMediaType: .video).first else { fatalError("No video") }
+          guard let track = try await asset.loadTracks(withMediaType: .video).first else { fatalError("No video") }
           let output = AVAssetReaderTrackOutput(track: track, outputSettings:
               [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA])
           output.alwaysCopiesSampleData = false
