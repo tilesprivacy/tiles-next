@@ -4,9 +4,9 @@
   import { demoStream } from "#lib/demo-stream"
 
   const demos = [
-    { title: "Chat app", seconds: 53, path: "/demos/explore-f7f35585", description: "Ask a question, search chats and explore device settings." },
-    { title: "Menu bar", seconds: 24, path: "/demos/menu-b888398c", description: "Check the active model and manage compute sharing from the Mac menu bar." },
-    { title: "Share chats", seconds: 51, path: "/demos/share-86ccab00", description: "Compare a private, encrypted chat link with a public one." },
+    { title: "Chat app", seconds: 53, path: "/demos/explore-f7f35585", poster: "/demos/explore-first-0ead6aea.webp", description: "Ask a question, search chats and explore device settings." },
+    { title: "Menu bar", seconds: 24, path: "/demos/menu-b888398c", poster: "/demos/menu-first-bb7da715.webp", description: "Check the active model and manage compute sharing from the Mac menu bar." },
+    { title: "Share chats", seconds: 51, path: "/demos/share-86ccab00", poster: "/demos/share-first-e224aacd.webp", description: "Compare a private, encrypted chat link with a public one." },
   ]
 
   let frame: HTMLDivElement
@@ -17,6 +17,7 @@
   const videos = $state<HTMLVideoElement[]>([])
   let active = $state(0)
   let showingTitle = $state(true)
+  let frameReady = $state(false)
   let visible = $state(false)
   let inView = $state(false)
   let paused = $state(false)
@@ -64,13 +65,28 @@
     previous = active
     active = index
     failed = false
+    frameReady = false
     currentTime = duration = 0
     stream = demoStream(videos[active], demos[active].path, () => (paused = true), () => (failed = true))
   }
 
   $effect(() => {
-    if (playing && !showingTitle) stream?.play()
-    else stream?.pause()
+    if (!playing) stream?.pause()
+    else if (showingTitle) stream?.preload()
+    else stream?.play()
+  })
+
+  // A native poster can disappear before the browser paints the video.
+  $effect(() => {
+    if (!stream || showingTitle || frameReady) return
+    const video = videos[active]
+    const reveal = () => (frameReady = true)
+    if (video.requestVideoFrameCallback) {
+      const id = video.requestVideoFrameCallback(reveal)
+      return () => video.cancelVideoFrameCallback(id)
+    }
+    video.addEventListener("playing", reveal, { once: true })
+    return () => video.removeEventListener("playing", reveal)
   })
 
   function select(index: number) {
@@ -160,7 +176,6 @@
             class="minimal-hero-video"
             class:moving={i === active || i === previous}
             style:--offset={offset}
-            poster={demo.path + "/poster-1s.webp"}
             muted
             playsinline
             preload="none"
@@ -182,6 +197,16 @@
               if (i === active && playing) select((active + 1) % demos.length)
             }}
           ></video>
+          <img
+            class="demo-poster"
+            class:moving={i === active || i === previous}
+            class:ready={i === active && frameReady}
+            style:--offset={offset}
+            src={demo.poster}
+            alt=""
+            width="1280"
+            height="832"
+          />
         {/each}
       </div>
       {#if showingTitle}
@@ -227,13 +252,13 @@
                 type="range"
                 aria-label={"Seek through " + demo.title}
                 aria-valuetext={remaining + " remaining"}
-                aria-disabled={!duration}
+                aria-disabled={showingTitle || !duration}
                 min="0"
                 max={seconds}
                 step="0.1"
                 value={currentTime}
                 oninput={(event) => {
-                  if (!duration) {
+                  if (showingTitle || !duration) {
                     event.currentTarget.value = "0"
                     return
                   }
@@ -325,17 +350,23 @@
     to { opacity: 0; }
   }
 
-  .minimal-hero-video {
+  .minimal-hero-video, .demo-poster {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: contain;
     border-radius: clamp(6px, 1.4cqw, 10px);
-    background: #0d0f0e;
-    box-shadow: 0 1cqw 2.6cqw -.5cqw #0003, 0 1px 3px #0002;
     pointer-events: none;
     transform: translateX(calc(var(--offset) * 112%));
+  }
+
+  .minimal-hero-video {
+    box-shadow: 0 1cqw 2.6cqw -.5cqw #0003, 0 1px 3px #0002;
+  }
+
+  .demo-poster.ready {
+    visibility: hidden;
   }
 
   @media (prefers-reduced-motion: no-preference) {

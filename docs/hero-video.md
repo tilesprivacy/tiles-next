@@ -14,7 +14,9 @@ The controls sit below the recording, with play/pause on the left, three indicat
 
 ## Loading and playback
 
-The title cards share an 11 KB WebP. The blue image behind the recordings is a 21 KB WebP. Each slide has its own WebP poster from 00:01. Only the selected video gets a source. It starts muted and inline when the document is visible and at least half of the frame is in view. A manual pause persists across slide changes and scrolling. Reduced motion and blocked autoplay leave a Play button.
+The title cards share an 11 KB WebP. The blue image behind the recordings is a 21 KB WebP. Only the selected video buffers during its title, while the document is visible and at least half of the player is in view. Playback starts muted and inline after the fade.
+
+Each slide has a WebP of the first frame (00:00) over its video. A native video poster can disappear before the browser paints the recording. The separate image stays until the first video frame reaches the compositor, with the playing event as a fallback on older browsers. A manual pause persists across slide changes and scrolling. Reduced motion and blocked autoplay leave a Play button.
 
 `src/lib/demo-stream.ts` uses native HLS on supported Apple devices and loads the light build of hls.js on demand for MediaSource playback. MediaSource needs `blob:` in the media CSP directive. The player prefers VP9 where supported and can fall back to H.264. Native HLS uses H.264 and controls its own buffering.
 
@@ -23,16 +25,13 @@ Each HLS segment is a separate file because Workers static assets can ignore HTT
 ## Replacing a demo
 
 1. Work from the recording without the blue background. Review all frames for private links, QR codes, account details and credentials before publishing. Mask sensitive content in the source used for both encodes. The Share chats web copies obscure the private browser URL and QR code.
-2. Encode at 1280 × 832 and 30 fps with no audio. The example below takes a reviewed input and writes a new directory. Use the frame at 00:01 for each poster.
-3. Give the directory a new content hash and move it to `static/demos/`. Update the path and rounded duration in seconds in `HomeHeroVideo.svelte` so the indicator has the right size before the stream loads. All files under `/demos/` are cached for one year as immutable assets.
+2. Encode at 1280 × 832 and 30 fps with no audio. The example below takes a reviewed input and writes a new directory. Extract the first frame from the encoded VP9 stream for the poster.
+3. Give the directory a new content hash and move it to `static/demos/`. Place the poster in `static/demos/` using its own content hash. Update the stream path, poster URL and rounded duration in `HomeHeroVideo.svelte`. All files under `/demos/` are cached for one year as immutable assets.
 4. Keep the original standalone MP4, WebM and poster at the root of `static/` while the Own Your AI talk uses them.
 
 ```bash
 mkdir -p "$name"
 filter='fps=30,scale=1280:832:flags=lanczos,setsar=1'
-ffmpeg -ss 1 -i "$input" -frames:v 1 -vf "$filter" \
-  -c:v libwebp -quality 86 -map_metadata -1 "$name/poster-1s.webp"
-
 for codec in h264 vp9; do
   if [ "$codec" = h264 ]; then
     options=(-c:v libx264 -preset medium -crf 19 -sc_threshold 0)
@@ -46,8 +45,11 @@ for codec in h264 vp9; do
     -hls_segment_filename "$name/$codec-%02d.m4s" "$name/$codec.m3u8"
 done
 (cd "$name" && sha256sum * | sha256sum | cut -c1-8)
+cat "$name/vp9-init.mp4" "$name/vp9-00.m4s" | ffmpeg -i pipe:0 -frames:v 1 \
+  -c:v libwebp -quality 86 -map_metadata -1 "$name-first.webp"
+sha256sum "$name-first.webp" | cut -c1-8
 ```
 
 ## Browser checks
 
-Inspect light and dark modes at 390 px and 1440 px, plus a short phone. Confirm the title appears before each recording starts, the matching label stays centered under the active bar in all three positions, the controls fit, the posters and videos occupy the same area, and there are no console errors. Test swipe, arrow keys, seeking, fullscreen, a full loop, manual pause across slides, visibility changes, reduced motion, autoplay denial, codec fallback and retry. Check the network panel under throttling for initial segment requests and the handoff between clips. Check native HLS on Safari separately.
+Inspect light and dark modes at 390 px and 1440 px, plus a short phone. Confirm the title appears before each recording starts, the matching label stays centered under the active bar in all three positions, the controls fit, the posters and videos occupy the same area, and there are no console errors. Test swipe, arrow keys, seeking, fullscreen, a full loop, manual pause across slides, visibility changes, reduced motion, autoplay denial, codec fallback and retry. Delay the first segment beyond the title fade. Check that it starts loading under the title, the poster stays visible until the first video frame, and the poster clears as the recording plays. Repeat on automatic advance and rapid switches. Check native HLS on Safari separately.
