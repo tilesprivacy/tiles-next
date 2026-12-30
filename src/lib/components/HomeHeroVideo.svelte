@@ -221,6 +221,13 @@
           </div>
         {/key}
       {/if}
+      <button type="button" class="demo-action demo-fullscreen" aria-label={fullscreen ? "Exit full screen" : "Enter full screen"} onclick={toggleFullscreen}>
+        {#if fullscreen}
+          <Minimize size={16} aria-hidden="true" />
+        {:else}
+          <Maximize size={16} aria-hidden="true" />
+        {/if}
+      </button>
     </div>
     <div class="minimal-hero-video-controls">
       <button type="button" class="demo-action" aria-label={failed ? "Retry demo" : paused ? "Play demo" : "Pause demo"} onclick={togglePlayback}>
@@ -277,13 +284,6 @@
           </div>
         {/each}
       </div>
-      <button type="button" class="demo-action" aria-label={fullscreen ? "Exit full screen" : "Enter full screen"} onclick={toggleFullscreen}>
-        {#if fullscreen}
-          <Minimize size={16} aria-hidden="true" />
-        {:else}
-          <Maximize size={16} aria-hidden="true" />
-        {/if}
-      </button>
     </div>
   </div>
   {#if failed}
@@ -298,13 +298,15 @@
   }
 
   .minimal-hero-video-frame {
+    --size: 44px;
     container-type: inline-size;
   }
 
   .demo-stage {
+    --inset: 5cqw;
     position: relative;
     overflow: hidden;
-    padding: 5%;
+    padding: var(--inset);
     background: #288ac7 url("/demos/blue-bb0e6de2.webp") center / cover no-repeat;
     border-radius: clamp(12px, 2.6cqw, 16px);
   }
@@ -392,7 +394,6 @@
   }
 
   .minimal-hero-video-controls {
-    --size: 44px;
     --mark-size: 6px;
     display: grid;
     grid-template-columns: var(--size) minmax(0, 1fr) var(--size);
@@ -424,6 +425,16 @@
     width: var(--size);
     height: var(--size);
     border-radius: 50%;
+  }
+
+  .demo-fullscreen {
+    position: absolute;
+    right: var(--inset);
+    bottom: var(--inset);
+    color: white;
+    border: 6px solid transparent;
+    background-color: rgb(0 0 0 / 52%);
+    background-clip: padding-box;
   }
 
   .demo-options {
@@ -483,6 +494,10 @@
     outline-offset: 3px;
   }
 
+  .demo-fullscreen:focus-visible {
+    outline-offset: -5px;
+  }
+
   .indicator::after {
     content: attr(data-label);
     position: absolute;
@@ -506,7 +521,11 @@
 
   @media (hover: hover) {
     .demo-action:hover {
-      background: var(--accent);
+      background-color: var(--accent);
+    }
+
+    .demo-fullscreen:hover {
+      background-color: rgb(0 0 0 / 72%);
     }
 
     .indicator:not(.selected):hover .mark {
@@ -532,7 +551,7 @@
   }
 
   .minimal-hero-video-frame:fullscreen .demo-stage {
-    padding: 0;
+    --inset: 0px;
     border-radius: 0;
     background: none;
   }
