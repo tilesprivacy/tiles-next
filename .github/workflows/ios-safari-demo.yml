@@ -1,0 +1,200 @@
+name: iOS Safari demo check
+
+on:
+  push:
+    branches: [qa/ios-safari-demo-a99c4dc]
+
+permissions: {}
+
+jobs:
+  safari:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - name: Play the live demos in iPhone Simulator
+        run: |
+          xcodebuild -version
+          sudo /usr/bin/safaridriver --enable || echo "Using the simulator defaults"
+          python3 -u - <<'PY'
+          """Check live Tiles demo transitions in Mobile Safari on an isolated iOS Simulator."""
+          import json, signal, subprocess, time, urllib.request, urllib.error
+
+          def sim(*args):
+              return subprocess.check_output(['xcrun', 'simctl', *args], text=True).strip()
+
+          def request(path, data=None, method=None):
+              req = urllib.request.Request('http://127.0.0.1:4444' + path,
+                  data=json.dumps(data).encode() if data is not None else None,
+                  headers={'Content-Type': 'application/json'}, method=method)
+              try:
+                  with urllib.request.urlopen(req, timeout=55) as resp:
+                      return json.load(resp)['value']
+              except urllib.error.HTTPError as e:
+                  raise RuntimeError(e.read().decode()[:550]) from e
+
+          def check(session):
+              def js(script, *args):
+                  return request('/session/' + session + '/execute/sync', {'script':script, 'args':args})
+              request('/session/' + session + '/url', {'url': 'https://tiles.run/'})
+              for _ in range(60):
+                  if js('return !!document.querySelector(".demo-options button")'): break
+                  time.sleep(.4)
+              print(js('return [location.href, navigator.userAgent, innerWidth, innerHeight]'))
+              js("document.querySelector('.minimal-hero-video-frame').scrollIntoView({block:'center',behavior:'instant'})")
+              time.sleep(2)
+              for name in ('Menu bar', 'Share chats', 'Chat app'):
+                  print('Selecting',name)
+                  js("Array.from(document.querySelectorAll('.demo-options button')).find(b=>b.getAttribute('aria-label')===arguments[0]).click()", name)
+                  states=[]
+                  end=time.monotonic()+24
+                  while time.monotonic()<end:
+                      s=js("""
+                          const q=s=>document.querySelector(s), v=q('.demo-track video[aria-hidden=false]');
+                          const dx=(a,b)=>{if(!q(a)) return null;
+                              const mid=s=>{const r=q(s).getBoundingClientRect(); return r.left+r.width/2}
+                              return +(mid(a)-mid(b)).toFixed(2)};
+                          return {title:q('.demo-intro span')?.innerText||'',label:q('.demo-title')?.innerText,
+                            labels:document.querySelectorAll('.demo-title').length,
+                            titleDx:dx('.demo-intro span','.demo-stage'), labelDx:dx('.demo-title','.selected .mark'),
+                            overlay:getComputedStyle(v.nextElementSibling).visibility,
+                            ready:v.readyState,t:+v.currentTime.toFixed(3),paused:v.paused,src:v.currentSrc,
+                            action:q('.demo-action').ariaLabel, error:v.error?.code||0}
+                      """)
+                      states.append(s)
+                      if len(states)==1: print('Title',s)
+                      if s['error'] or s['action']=='Retry demo' or s['t']>=2: break
+                      time.sleep(.075)
+                  print('Playback',states[-1], 'samples',len(states))
+                  assert any(s['title']==name and abs(s['titleDx'])<1 for s in states), 'Missing or off-center title'
+                  assert all(s['label']==name and s['labels']==1 and abs(s['labelDx'])<1 for s in states[2:]), 'Active caption'
+                  assert any(s['overlay']=='visible' for s in states), 'Missing poster'
+                  assert not any(s['overlay']=='hidden' and s['ready']<2 for s in states), 'Premature reveal'
+                  assert s['t']>=2 and not s['paused'] and not s['title'] and s['overlay']=='hidden', 'No playback'
+                  assert 'h264.m3u8' in s['src'], 'Expected native HLS'
+              print('Verified all three native HLS starts')
+
+          def main():
+              devices=json.loads(sim('list','devices','available','-j'))['devices']
+              options=[(tuple(map(int,r.split('iOS-')[1].split('-'))),d['name'].endswith('Pro Max'),d['name'],r,d['deviceTypeIdentifier'])
+                       for r,ds in devices.items() if '.iOS-' in r for d in ds if d['name'].startswith('iPhone')]
+              ios,_,phone,runtime,model=max(options)
+              print('iOS',ios,phone,runtime)
+              udid=sim('create','Tiles Safari QA',model,runtime)
+              driver=None
+              try:
+                  sim('boot',udid)
+                  sim('bootstatus',udid,'-b')
+                  print('Simulator booted')
+                  sim('spawn',udid,'defaults','write','com.apple.mobilesafari','AllowRemoteAutomation','-bool','YES')
+                  driver=subprocess.Popen(['/usr/bin/safaridriver','-p','4444'])
+                  time.sleep(2)
+                  caps={'platformName':'iOS','browserName':'Safari','safari:useSimulator':True,'safari:deviceUDID':udid}
+                  try:
+                      result=request('/session',{'capabilities':{'alwaysMatch':caps}})
+                      session=result['sessionId']
+                      print('Safari capabilities',result['capabilities'])
+                  except Exception as e:
+                      print('WebDriver unavailable, checking automatic transitions via screen recording',e)
+                      session=None
+                  video=subprocess.Popen(['xcrun','simctl','io',udid,'recordVideo','--codec=h264','safari.mov'])
+                  try:
+                      time.sleep(1)
+                      if session: check(session)
+                      else:
+                          sim('openurl',udid,'https://tiles.run/')
+                          time.sleep(155)
+                  finally:
+                      video.send_signal(signal.SIGINT)
+                      video.wait(timeout=45)
+                      if session: request('/session/'+session,method='DELETE')
+              finally:
+                  if driver: driver.terminate()
+                  sim('shutdown',udid)
+                  sim('delete',udid)
+
+          if __name__=='__main__': main()
+          PY
+      - name: Scan the simulator recording
+        if: always()
+        run: |
+          test -s safari.mov
+          cat > scan.swift <<'SWIFT'
+          import Foundation
+          import AVFoundation
+
+          // Identify the blue card in the recording, then sample the same interior
+          // through the transition. Ignore the page, controls and gradient border.
+          let asset = AVURLAsset(url: URL(fileURLWithPath: "safari.mov"))
+          let reader = try AVAssetReader(asset: asset)
+          guard let track = asset.tracks(withMediaType: .video).first else { fatalError("No video") }
+          let output = AVAssetReaderTrackOutput(track: track, outputSettings:
+              [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA])
+          output.alwaysCopiesSampleData = false
+          reader.add(output)
+          guard reader.startReading() else { fatalError("Reader failed") }
+          var count = 0, transitions = 0, dark = 0, seen = 0, moving = 0
+          var center = 0, start = -1.0, last = -10.0, end = -1.0
+          var previous = [Int]()
+
+          func inspect(_ buffer: CVPixelBuffer, _ t: Double) {
+              CVPixelBufferLockBaseAddress(buffer, .readOnly)
+              defer { CVPixelBufferUnlockBaseAddress(buffer, .readOnly) }
+              let w = CVPixelBufferGetWidth(buffer), h = CVPixelBufferGetHeight(buffer)
+              let strideBytes = CVPixelBufferGetBytesPerRow(buffer)
+              let p = CVPixelBufferGetBaseAddress(buffer)!.assumingMemoryBound(to: UInt8.self)
+              var rows = [Int]()
+              for y in stride(from: h/8, to: 9*h/10, by: 12) {
+                  var blue = 0
+                  for i in 0..<15 {
+                      let k = y * strideBytes + 4 * (w/5 + i*w/24)
+                      if Int(p[k]) > Int(p[k+2])+75 && p[k] > 120 { blue += 1 }
+                  }
+                  if blue >= 12 { rows.append(y) }
+              }
+              if rows.count * 12 > w * 39 / 100 {
+                  if t - last > 1 {
+                      start = t
+                      previous.removeAll()
+                      print("Blue card at",t)
+                  }
+                  center = rows[rows.count / 2]
+                  last = t
+                  return
+              }
+              guard start >= 0, t - last < 3, center > w/5, center+w/5 < h else { return }
+              if end < start {
+                  print("Handoff at",t,"card duration",t-start,"center",center)
+                  transitions += 1
+                  end = t
+              }
+              seen += 1
+              var values = [Int]()
+              var diff = 0
+              for y in stride(from: center-w/5, to: center+w/5, by: 7) {
+                  for x in stride(from: w/6, to: w*5/6, by: 7) {
+                      let k = y*strideBytes + x*4
+                      let luma = (Int(p[k]) + 2*Int(p[k+1]) + Int(p[k+2])) / 4
+                      if values.count < previous.count && abs(previous[values.count]-luma) > 18 { diff += 1 }
+                      values.append(luma)
+                  }
+              }
+              if diff > 12 && t - end > 0.4 { moving += 1 }
+              previous = values
+              let avg = Double(values.reduce(0,+))/Double(values.count)
+              let peak = values.max() ?? 0
+              if avg < 16 || (avg < 28 && peak < 50) {
+                  if dark < 8 { print("Possible black frame at",t,"mean",avg,"maximum",peak) }
+                  dark += 1
+              }
+          }
+          while let sample = output.copyNextSampleBuffer() {
+              if let buffer = CMSampleBufferGetImageBuffer(sample) {
+                  inspect(buffer,CMSampleBufferGetPresentationTimeStamp(sample).seconds)
+                  count += 1
+              }
+          }
+          print("Recorded frames",count,"transitions",transitions,"handoff samples",seen,"frames with motion",moving,"black candidates",dark)
+          guard reader.status == .completed, transitions >= 3, seen >= 12, moving >= 3, dark == 0 else { exit(1) }
+          SWIFT
+          xcrun swiftc -O scan.swift -o scan
+          ./scan
