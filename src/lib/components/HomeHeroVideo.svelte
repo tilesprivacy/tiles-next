@@ -378,11 +378,11 @@
   .minimal-hero-video-controls {
     --mark-size: 6px;
     display: grid;
-    grid-template-columns: var(--size) minmax(0, 1fr) var(--size);
+    grid-template-columns: var(--size) minmax(0, 1fr);
     align-items: start;
     column-gap: 4px;
     width: 100%;
-    max-width: 18rem;
+    max-width: 15rem;
     margin: 6px auto 0;
   }
 
