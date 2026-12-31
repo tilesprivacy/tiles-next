@@ -7,8 +7,20 @@ export interface PersonIdentity {
   name: string
   /** Social/profile links. */
   links: string[]
+  /** Labeled links available from the sponsor's handle. */
+  socialLinks?: Record<string, string>
   /** When true, render as an anonymous sponsor with no identifying links. */
   anonymous?: boolean
+}
+
+const tejasSocialLinks = {
+  GitHub: "https://github.com/tejask0",
+  LinkedIn: "https://linkedin.com/in/tejaskalpande/",
+  X: "https://x.com/tejaskalpande",
+  Medium: "https://medium.com/@tejaskalpande",
+  Instagram: "https://www.instagram.com/tejaskalpande_/",
+  YouTube: "https://www.youtube.com/@tejaskalpande",
+  Blog: "https://tejaskalpande.com/blog/",
 }
 
 export const people = {
@@ -126,7 +138,12 @@ export const people = {
     { id: "anonymous-sponsor-2", name: "Anonymous sponsor", links: [], anonymous: true },
     { id: "anonymous-sponsor-3", name: "Anonymous sponsor", links: [], anonymous: true },
     { id: "anonymous-sponsor-4", name: "Anonymous sponsor", links: [], anonymous: true },
-    { id: "tejask0", name: "Tejask @tejask0", links: ["https://github.com/tejask0"] },
+    {
+      id: "tejask0",
+      name: "Tejas Kalpande @tejask0",
+      links: ["https://tejaskalpande.com/", ...Object.values(tejasSocialLinks)],
+      socialLinks: tejasSocialLinks,
+    },
   ],
 } satisfies Record<string, PersonIdentity[]>
 
