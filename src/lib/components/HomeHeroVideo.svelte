@@ -12,8 +12,7 @@
   let frame: HTMLDivElement
   let options: HTMLDivElement
   let drag = $state<{ id: number; x: number; time: number; width: number } | null>(null)
-  let shift = $state(0)
-  let previous = $state(-1)
+  let titleDirection = $state(0)
   const videos = $state<HTMLVideoElement[]>([])
   let active = $state(0)
   let showingTitle = $state(true)
@@ -62,7 +61,6 @@
 
   function prepareDemo(index: number) {
     stream?.destroy()
-    previous = active
     active = index
     failed = false
     frameReady = false
@@ -93,6 +91,7 @@
     const next = (index + demos.length) % demos.length
     if (next === active) return
     const focused = options.contains(document.activeElement)
+    titleDirection = next === (active + 1) % demos.length ? 1 : -1
     showingTitle = true
     prepareDemo(next)
     if (focused) void tick().then(() => options.querySelector("input")?.focus({ preventScroll: true }))
@@ -110,22 +109,14 @@
     drag = { id: event.pointerId, x: event.clientX, time: event.timeStamp, width: event.currentTarget.clientWidth }
   }
 
-  function moveDrag(event: PointerEvent) {
-    if (drag?.id !== event.pointerId) return
-    shift = Math.max(-1, Math.min(1, (event.clientX - drag.x) / drag.width))
-  }
-
   function endDrag(event: PointerEvent) {
     if (drag?.id !== event.pointerId) return
     const dx = event.clientX - drag.x
     const flick = Math.abs(dx) > 18 && Math.abs(dx) > (event.timeStamp - drag.time) * 0.45
     if (event.type === "pointerup" && (Math.abs(dx) > drag.width * 0.2 || flick)) {
       select(active + (dx < 0 ? 1 : -1))
-    } else {
-      previous = (active + (shift < 0 ? 1 : -1) + demos.length) % demos.length
     }
     drag = null
-    shift = 0
   }
 
   function timestamp(seconds: number) {
@@ -165,23 +156,19 @@
         aria-roledescription="slide"
         class:dragging={drag !== null}
         onpointerdown={startDrag}
-        onpointermove={moveDrag}
         onpointerup={endDrag}
         onpointercancel={endDrag}
       >
         {#each demos as demo, i (demo.path)}
-          {@const offset = (i - active + demos.length + 1) % demos.length - 1 + shift}
           <video
             bind:this={videos[i]}
             class="minimal-hero-video"
-            class:moving={i === active || i === previous}
-            style:--offset={offset}
+            hidden={i !== active}
             muted
             playsinline
             preload="none"
             width="1280"
             height="832"
-            aria-hidden={i !== active}
             aria-label={demo.description}
             ondurationchange={() => {
               if (i === active && Number.isFinite(videos[i].duration)) duration = videos[i].duration
@@ -199,9 +186,7 @@
           ></video>
           <img
             class="demo-poster"
-            class:moving={i === active || i === previous}
-            class:ready={i === active && frameReady}
-            style:--offset={offset}
+            hidden={i !== active || frameReady}
             src={demo.poster}
             alt=""
             width="1280"
@@ -217,7 +202,7 @@
             aria-hidden="true"
             onanimationend={() => (showingTitle = false)}
           >
-            <span style:--shift={shift}>{demos[active].title}</span>
+            <span style:--direction={titleDirection}>{demos[active].title}</span>
           </div>
         {/key}
       {/if}
@@ -341,10 +326,6 @@
     animation-play-state: running;
   }
 
-  .demo-intro span {
-    transform: translateX(calc(var(--shift) * 100cqw));
-  }
-
   @keyframes reveal-demo {
     from { opacity: 1; }
     to { opacity: 0; }
@@ -358,20 +339,21 @@
     object-fit: contain;
     border-radius: clamp(6px, 1.4cqw, 10px);
     pointer-events: none;
-    transform: translateX(calc(var(--offset) * 112%));
   }
 
   .minimal-hero-video {
     box-shadow: 0 1cqw 2.6cqw -.5cqw #0003, 0 1px 3px #0002;
   }
 
-  .demo-poster.ready {
-    visibility: hidden;
-  }
-
   @media (prefers-reduced-motion: no-preference) {
-    .demo-track:not(.dragging) .moving {
+    .demo-intro span {
       transition: transform 320ms cubic-bezier(.22, 1, .36, 1);
+    }
+
+    @starting-style {
+      .demo-intro span {
+        transform: translateX(calc(var(--direction) * 12cqw));
+      }
     }
 
     .indicator {
