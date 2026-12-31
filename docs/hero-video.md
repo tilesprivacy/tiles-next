@@ -2,7 +2,7 @@
 
 `src/lib/components/HomeHeroVideo.svelte` shows the three silent Tiles 0.5.4 recordings over a single stationary blue background. The carousel stays beside the introduction on desktop and stacks below it on mobile.
 
-Each demo opens with its title centered in white on a blue image that fills the frame. The title holds for 1.35 seconds, then fades out over 240 ms before the recording starts. Pausing, dragging, switching tabs or scrolling out of view pauses the title as well. Resuming a recording keeps its position and skips the title.
+Each demo opens with a white title on a blue image that fills the frame. When switching demos, only the new title slides into the center, from the right when advancing and the left when going back. The recording and poster stay fixed, even during a swipe. Reduced motion skips the slide. The title card fades out over 240 ms after 1.35 seconds, then the recording starts. Pausing, dragging, switching tabs or scrolling out of view pauses the countdown. Resuming a recording keeps its position and skips the title.
 
 The fullscreen button sits inside the lower-right corner of the recording. Play/pause stays below the frame, to the left of the three centered indicators. Only the active demo’s name appears, centered directly beneath its seek bar. Swipe, drag or choose a dot to change demos. Hover or focus a dot to see the time. The active dot expands into a seek bar that fills as the video plays. The muted portion and tooltip show the time remaining. The bar stops when paused and follows seeks. Arrow keys on the slider seek through the recording. Each demo advances when it ends, looping back to Chat app after Share chats.
 

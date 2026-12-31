@@ -122,6 +122,11 @@ export const people = {
       name: "incognitothief @whereditgo.diamonds",
       links: ["https://whereditgo.diamonds", "https://bsky.app/profile/whereditgo.diamonds"],
     },
+    {
+      id: "tejask0",
+      name: "Tejas Kalpande @tejask0",
+      links: ["https://tejaskalpande.com/", "https://github.com/tejask0"],
+    },
     { id: "anonymous-sponsor-1", name: "Anonymous sponsor", links: [], anonymous: true },
     { id: "anonymous-sponsor-2", name: "Anonymous sponsor", links: [], anonymous: true },
     { id: "anonymous-sponsor-3", name: "Anonymous sponsor", links: [], anonymous: true },
