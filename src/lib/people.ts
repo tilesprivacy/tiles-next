@@ -126,6 +126,7 @@ export const people = {
     { id: "anonymous-sponsor-2", name: "Anonymous sponsor", links: [], anonymous: true },
     { id: "anonymous-sponsor-3", name: "Anonymous sponsor", links: [], anonymous: true },
     { id: "anonymous-sponsor-4", name: "Anonymous sponsor", links: [], anonymous: true },
+    { id: "tejask0", name: "Tejask @tejask0", links: ["https://github.com/tejask0"] },
   ],
 } satisfies Record<string, PersonIdentity[]>
 
