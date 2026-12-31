@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { ChevronDown } from "@lucide/svelte"
   import PersonAvatar from "#lib/components/PersonAvatar.svelte"
   import { splitPersonDisplayName, type PersonIdentity } from "#lib/people"
 
@@ -33,17 +34,14 @@
           <small class="minimal-sponsor-handle max-w-[44%] shrink-0 text-right">
             <button
               type="button"
-              class="inline-flex min-h-6 max-w-full cursor-pointer items-center gap-1.5 text-inherit"
+              class="inline-flex min-h-6 max-w-full cursor-pointer items-center gap-1 text-inherit"
               aria-label={`${handle} social links`}
               aria-expanded={expanded}
               aria-controls={`sponsor-links-${person.id}`}
               onclick={() => (expandedId = expanded ? null : person.id)}
             >
               <span class="truncate before:content-['@']">{handle.slice(1)}</span>
-              <span
-                aria-hidden="true"
-                class="size-1.5 shrink-0 border-r border-b {expanded ? 'translate-y-px rotate-225' : '-translate-y-px rotate-45'}"
-              ></span>
+              <ChevronDown size={13} class="shrink-0 {expanded ? 'rotate-180' : ''}" aria-hidden="true" />
             </button>
           </small>
         {:else if handle}
