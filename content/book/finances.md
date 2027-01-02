@@ -12,7 +12,7 @@ lastUpdated: "2027-01-02T17:13:42.223Z"
 
 Tiles is developed in the open and funded by its community. We believe a privacy company earns trust through transparency, so our finances are transparent down to individual line items: each month we publish what we earn and what we spend on this page.
 
-Starting in November 2026, the tables use reconciled company bank movements. Vendor payments are shown net of identified refunds. Payroll funding, reimbursements, contributor-pool transfers and other non-expense movements are shown separately. These figures describe cash activity, not audited accrual accounts or unrestricted runway.
+Starting in November 2026, the tables use reconciled company bank movements. Vendor payments are shown net of identified refunds. Payroll funding, reimbursements, contributor-pool transfers and other non-expense movements are shown separately. These figures describe cash activity, not audited accrual accounts or unrestricted runway. The company balances below show the month-end company bank balance from October onwards, and the previously reported cumulative net balance for August and September before the company bank account opened.
 
 ## December 2026
 
@@ -28,6 +28,7 @@ December included the first disbursement of Mozilla Foundation's Human-Scale AI 
 | Total operating cash outflows and funding | ₹26,86,045.68 |
 | Company pool contribution received | ₹5,000 |
 | Company pool returned to contributors | ₹32,224 |
+| **Closing company bank balance** | **₹1,70,57,142.20** |
 
 ### Revenue
 
@@ -111,6 +112,7 @@ November's GitHub Sponsors payout was ₹2,88,213.33. The team continued on the 
 | Insurance funding and reimbursements | ₹42,757 |
 | Total operating cash outflows and funding | ₹55,393.96 |
 | Company pool | No new contribution recorded |
+| **Closing company bank balance** | **₹2,42,242.37** |
 
 ### Revenue
 
@@ -162,6 +164,7 @@ Tiles earned no product revenue in October. Sponsorships brought in ₹1,25,000,
 | Compensation | ₹1,24,500 |
 | Expenses     |    ₹2,800 |
 | Company pool |   −₹2,600 |
+| **Closing company bank balance** | **₹60,000** |
 
 ### Revenue
 
@@ -200,7 +203,7 @@ Each contributor was compensated ₹41,500 in October. Voluntary contributions t
 | Prashant Mishra |     ₹10,000 |
 | **Total**       | **₹20,000** |
 
-The company pool balance is −₹2,600.
+The company pool balance is −₹2,600. Separately, the closing company bank balance was ₹60,000, as confirmed by the opening balance of the November bank statement.
 
 ## September 2026
 
@@ -213,7 +216,7 @@ With no product revenue yet, sponsorships brought in ₹1,35,000 and teammates s
 | Compensation |   ₹1,35,000 |
 | Expenses     |      ₹2,200 |
 | Company pool |     ₹25,000 |
-| **Net**      | **−₹19,800** |
+| **Closing company balance (running net)** | **−₹19,800** |
 
 ### Revenue
 
@@ -261,7 +264,7 @@ With no product revenue yet, sponsorships brought in ₹1,75,000 and teammates s
 | Compensation | ₹1,35,000 |
 | Expenses     | ₹1,07,600 |
 | Company pool |   ₹25,000 |
-| **Net**      | **−₹42,600** |
+| **Closing company balance (running net)** | **−₹42,600** |
 
 ### Revenue
 
