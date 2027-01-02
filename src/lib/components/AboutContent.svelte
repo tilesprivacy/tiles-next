@@ -124,7 +124,6 @@
       <section id="team" class="minimal-section minimal-team-section scroll-mt-28">
         <div class="minimal-sponsor-list-heading !mb-6 flex min-h-7 items-center justify-between">
           <h2>Team</h2>
-          <span>{aboutTeam.length}</span>
         </div>
         <figure class="mb-8 overflow-hidden rounded-xl sm:mb-10">
           <img
@@ -162,7 +161,6 @@
       <section id="advisors" class="minimal-section minimal-advisors-section scroll-mt-28">
         <div class="minimal-sponsor-list-heading !mb-6 flex min-h-7 items-center justify-between">
           <h2>Advisors</h2>
-          <span>{sponsorPageAdvisors.length}</span>
         </div>
         <div class="minimal-advisors-grid">
           {#each sponsorPageAdvisors as advisor (advisor.id)}
