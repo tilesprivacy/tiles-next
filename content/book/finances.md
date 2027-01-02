@@ -20,9 +20,9 @@ December included the first disbursement of Mozilla Foundation's Human-Scale AI 
 
 | Summary | Amount |
 | :--- | ---: |
+| Company revenue (Mozilla Foundation project funding) | ₹1,92,99,000 |
 | Product revenue | ₹0 |
 | Sponsorships and partner receipts | ₹2,31,649.51 |
-| Mozilla Foundation project funding received | ₹1,92,99,000 |
 | Direct vendor, travel and other payments | ₹4,38,688.68 |
 | Payroll, contractor and reimbursement funding | ₹22,47,357 |
 | Total operating cash outflows and funding | ₹26,86,045.68 |
@@ -31,17 +31,21 @@ December included the first disbursement of Mozilla Foundation's Human-Scale AI 
 
 ### Revenue
 
-Paid plans launched in December, but no product sales occurred. Tiles earned ₹0 in product revenue that month.
+Paid plans launched in December, but no product sales occurred. Tiles earned ₹0 in product revenue that month. Company revenue came from the first disbursement of project funding under the [Mozilla Foundation Human-Scale AI Incubator partnership](https://tiles.run/blog/tiles-joins-mozilla-ai-incubator).
 
-### Sponsorships and project funding
+| Source | Amount |
+| :--- | ---: |
+| Mozilla Foundation project funding received on 14 December ($210,000) | ₹1,92,99,000 |
+| Product sales | ₹0 |
+| **Total company revenue (excluding sponsorships below)** | **₹1,92,99,000** |
+
+### Sponsorships
 
 | Source | Amount |
 | :--- | ---: |
 | GitHub Sponsors | ₹61,187.36 |
 | Other international sponsorship and partner receipts | ₹1,70,462.15 |
 | **Total** | **₹2,31,649.51** |
-
-Separately, ₹1,92,99,000 ($210,000) was received from the Mozilla Foundation on 14 December under the previously announced [Human-Scale AI Incubator partnership](https://tiles.run/blog/tiles-joins-mozilla-ai-incubator). This is project funding, not product revenue or unrestricted community sponsorship.
 
 ### Compensation and reimbursements
 
