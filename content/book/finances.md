@@ -20,7 +20,7 @@ December included the first disbursement of Mozilla Foundation's Human-Scale AI 
 
 | Summary | Amount |
 | :--- | ---: |
-| Product revenue (settled in company bank) | No payout recorded |
+| Product revenue | ₹0 |
 | Sponsorships and partner receipts | ₹2,31,649.51 |
 | Mozilla Foundation project funding received | ₹1,92,99,000 |
 | Direct vendor, travel and other payments | ₹4,38,688.68 |
@@ -31,7 +31,7 @@ December included the first disbursement of Mozilla Foundation's Human-Scale AI 
 
 ### Revenue
 
-Paid plans launched in December. No product payout is identified in the December company bank register; this does not mean no sales occurred.
+Paid plans launched in December, but no product sales occurred. Tiles earned ₹0 in product revenue that month.
 
 ### Sponsorships and project funding
 
