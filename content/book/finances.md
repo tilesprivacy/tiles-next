@@ -16,11 +16,11 @@ Starting in November 2026, the tables use reconciled company bank movements. Ven
 
 ## December 2026
 
-December included the first disbursement of Mozilla Foundation's Human-Scale AI Incubator funding, the User & Agents Bengaluru event and sponsorship of AnthillHacks. Tiles also began offering paid relay-based sync. The receipts and payments below are based on the December company bank register; they do not assume that subscription sales, invoices or advances have all settled.
+December included a vendor payment from Mozilla Foundation for work on the charitable Tiles for Learning project, the User & Agents Bengaluru event and sponsorship of AnthillHacks. Tiles also began offering paid relay-based sync. The receipts and payments below are based on the December company bank register; they do not assume that subscription sales, invoices or advances have all settled.
 
 | Summary | Amount |
 | :--- | ---: |
-| Company revenue (Mozilla Foundation project funding) | ₹1,92,99,000 |
+| Company revenue (Tiles for Learning vendor payment) | ₹1,92,99,000 |
 | Product revenue | ₹0 |
 | Sponsorships and partner receipts | ₹2,31,649.51 |
 | Direct vendor, travel and other payments | ₹4,38,688.68 |
@@ -32,11 +32,11 @@ December included the first disbursement of Mozilla Foundation's Human-Scale AI 
 
 ### Revenue
 
-Paid plans launched in December, but no product sales occurred. Tiles earned ₹0 in product revenue that month. Company revenue came from the first disbursement of project funding under the [Mozilla Foundation Human-Scale AI Incubator partnership](https://tiles.run/blog/tiles-joins-mozilla-ai-incubator).
+Paid plans launched in December, but no product sales occurred. Tiles earned ₹0 in product revenue that month. Company revenue came from a vendor payment by Mozilla Foundation for services on the charitable Tiles for Learning project.
 
 | Source | Amount |
 | :--- | ---: |
-| Mozilla Foundation project funding received on 14 December ($210,000) | ₹1,92,99,000 |
+| Mozilla Foundation: Tiles for Learning vendor payment received on 14 December ($210,000) | ₹1,92,99,000 |
 | Product sales | ₹0 |
 | **Total company revenue (excluding sponsorships below)** | **₹1,92,99,000** |
 
@@ -101,7 +101,7 @@ The contribution is shown separately from sponsorship income, and returning earl
 
 ## November 2026
 
-November's GitHub Sponsors payout was ₹2,88,213.33. The team continued on the sponsorship-funded compensation arrangement as the company prepared for December payroll and the Mozilla-funded project.
+November's GitHub Sponsors payout was ₹2,88,213.33. The team continued on the sponsorship-funded compensation arrangement as the company prepared for December payroll and the Tiles for Learning project.
 
 | Summary | Amount |
 | :--- | ---: |

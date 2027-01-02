@@ -99,8 +99,7 @@
           new
           <a href="https://www.mozillafoundation.org/en/what-we-do/grantmaking/incubator/human-scale-ai/" class="!inline"
             >Human-Scale AI incubator cohort</a
-          >, backed by $300,000 in non-dilutive funding to help advance our
-          mission.
+          >.
         </p>
         <p>
           Tiles was born from the discussions in
