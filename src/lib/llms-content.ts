@@ -8,10 +8,10 @@ import { DOWNLOAD_PLATFORM_LINUX_LABEL, DOWNLOAD_PLATFORM_MACOS_LABEL } from "#l
 // description, people, plugins, blog and book content).
 
 export const MOZILLA_BACKING_LINE =
-  "Backed by Mozilla Foundation: https://www.mozillafoundation.org/en/what-we-do/grantmaking/incubator/human-scale-ai/cohort/"
+  "In partnership with Mozilla Foundation: https://www.mozillafoundation.org/en/what-we-do/grantmaking/incubator/human-scale-ai/cohort/"
 
 export const MOZILLA_COHORT_LINES = [
-  "We’re proud to be one of three anchor projects in the Mozilla Foundation’s new Human-Scale AI incubator cohort, backed by $300,000 in non-dilutive funding to help advance our mission.",
+  "We’re proud to be one of three anchor projects in the Mozilla Foundation’s new Human-Scale AI incubator cohort.",
   "Human-Scale AI incubator cohort: https://www.mozillafoundation.org/en/what-we-do/grantmaking/incubator/human-scale-ai/",
 ]
 
