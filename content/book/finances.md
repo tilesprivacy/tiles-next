@@ -10,7 +10,7 @@ lastUpdated: "2027-01-02T17:13:42.223Z"
   import BookFaqItem from "#lib/components/book/BookFaqItem.svelte"
 </script>
 
-Tiles is developed in the open and funded by its community. We believe a privacy company earns trust through transparency, so our finances are transparent down to individual line items: each month we publish what we earn and what we spend on this page.
+Tiles is developed in the open and funded by its community. We believe a privacy company earns trust through transparency, so we publish a monthly breakdown of what we earn and what we spend on this page.
 
 Starting in November 2026, the tables use reconciled company bank movements. Vendor payments are shown net of identified refunds. Payroll funding, reimbursements, contributor-pool transfers and other non-expense movements are shown separately. These figures describe cash activity, not audited accrual accounts or unrestricted runway. The company balances below show the month-end company bank balance from October onwards, and the previously reported cumulative net balance for August and September before the company bank account opened.
 
@@ -63,32 +63,17 @@ These are transfers to the payroll and contractor payment platform, including bo
 
 ### Expenses
 
-| Item | Amount |
+| Category | Amount |
 | :--- | ---: |
-| OpenAI / ChatGPT | ₹58,500 |
-| Notion | ₹78,610.77 |
-| Figma | ₹14,310.52 |
-| Fastmail | ₹2,440.68 |
-| CleanShot | ₹1,308.81 |
-| exe.dev | ₹1,458.27 |
-| Google Workspace (billing and card verification) | ₹1,762 |
-| Cloudflare | ₹608.83 |
-| GitHub infrastructure | ₹294.46 |
-| User & Agents Bengaluru afterparty venue | ₹99,048 |
-| User & Agents Bengaluru DJ | ₹15,000 |
-| User & Agents Bengaluru video production (advance) | ₹51,300 |
-| Event printing and stickers | ₹2,173 |
-| AnthillHacks sponsorship (Janastu) | ₹25,000 |
-| Local-First Conf 2027 registration | ₹39,545.58 |
-| AtmosphereConf 2027 registration | ₹18,484.34 |
-| Uber rides (net of refunds and reversals) | ₹8,462.81 |
-| RedBus travel | ₹482.95 |
-| Airport food | ₹690 |
-| Tax deposits and remittance-related GST | ₹12,145.82 |
-| International card charges and GST | ₹7,061.84 |
+| Software and infrastructure | ₹1,59,294.34 |
+| Events and conference registrations | ₹2,50,550.92 |
+| Travel | ₹8,945.76 |
+| Food | ₹690 |
+| Tax payments | ₹12,145.82 |
+| Bank and payment processing charges | ₹7,061.84 |
 | **Total direct payments** | **₹4,38,688.68** |
 
-Reimbursements for personally paid business costs are included in the separate funding table, rather than adding the underlying receipts again. The approved December reimbursement for event logistics, prior company setup and business travel totalled ₹1,92,558.51: ₹1,18,027.44 for User & Agents, ₹1,546 for a cancelled business booking, and ₹72,985.07 for earlier company formation, office, compliance and travel costs. This is an approved claim breakdown, not an additional bank payment. The November video production invoice is reflected here only through its December advance; the unpaid balance is not included. The AnthillHacks flights and booking charges paid personally in December are scheduled for reimbursement in January and are not included in December's direct payments.
+Reimbursements are included in the separate funding table, not counted again here. Personally paid expenses awaiting reimbursement and unpaid invoice balances are excluded from these cash totals.
 
 ### Company pool
 
@@ -131,23 +116,20 @@ The November sponsorship bonuses were ₹41,500 each for the three core contribu
 
 ### Expenses
 
-| Item | Amount |
+| Category | Amount |
 | :--- | ---: |
-| Figma | ₹3,703.20 |
-| Cloudflare Workers | ₹231.45 |
-| Fastmail (net of credit) | ₹1,092.97 |
-| Hardware accessories (Amazon, net of refund) | ₹6,844 |
-| Leegality e-sign credits | ₹590 |
-| International card charges and GST | ₹175.34 |
+| Software and infrastructure | ₹5,617.62 |
+| Hardware | ₹6,844 |
+| Bank and payment processing charges | ₹175.34 |
 | **Total direct payments** | **₹12,636.96** |
 
 | Other operating funding | Amount |
 | :--- | ---: |
-| Group health insurance funding via RazorpayX | ₹32,757 |
-| Reimbursement of earlier company expenses | ₹10,000 |
+| Group health insurance | ₹32,757 |
+| Reimbursements | ₹10,000 |
 | **Total** | **₹42,757** |
 
-Other payments and transfers pending allocation are not included in these expense totals. The November business travel invoice (₹11,246) was paid personally and approved for later reimbursement. The User & Agents video production invoice (₹1,06,200) was issued in November, with its advance paid in December; neither amount is counted as a separate November company cash payment.
+Personally paid expenses awaiting reimbursement and unpaid invoices are excluded from these cash totals.
 
 ### Company pool
 
@@ -190,10 +172,10 @@ Each contributor was compensated ₹41,500 in October. Voluntary contributions t
 
 ### Expenses
 
-| Item                                                 |     Amount |
-| :--------------------------------------------------- | ---------: |
-| Cloud Infrastructure (Vercel, Cloudflare R2, GitHub) |     ₹2,800 |
-| **Total**                                            | **₹2,800** |
+| Category | Amount |
+| :--- | ---: |
+| Software and infrastructure | ₹2,800 |
+| **Total** | **₹2,800** |
 
 ### Company pool
 
@@ -240,10 +222,10 @@ Tiles earned no revenue in September. Once income from paid plans arrives, it wi
 
 ### Expenses
 
-| Item                                         |     Amount |
-| :------------------------------------------- | ---------: |
-| Cloud Infrastructure (Vercel, Cloudflare R2) |     ₹2,200 |
-| **Total**                                    | **₹2,200** |
+| Category | Amount |
+| :--- | ---: |
+| Software and infrastructure | ₹2,200 |
+| **Total** | **₹2,200** |
 
 ### Company pool
 
@@ -289,15 +271,12 @@ Tiles earned no revenue in August. Once income from paid plans arrives, it will 
 
 ### Expenses
 
-| Item                                   |    Amount |
-| :------------------------------------- | --------: |
-| Yearly virtual office rent             |   ₹41,000 |
-| Incorporation agency fees              |   ₹35,000 |
-| Government fees & compliance           |   ₹18,500 |
-| Yearly Apple Developer Program Membership |  ₹8,700 |
-| Domain renewals                        |    ₹2,200 |
-| Cloud Infrastructure (Vercel, Cloudflare R2) | ₹2,200 |
-| **Total**                              | **₹1,07,600** |
+| Category | Amount |
+| :--- | ---: |
+| Office and administration | ₹41,000 |
+| Incorporation and compliance | ₹53,500 |
+| Software and infrastructure | ₹13,100 |
+| **Total** | **₹1,07,600** |
 
 ### Company pool
 
